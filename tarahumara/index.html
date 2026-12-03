@@ -282,18 +282,38 @@ details.alt .note{color:#3d3500}
 .pa button{justify-self:start;background:#fff;color:var(--r);border:0;border-radius:6px;padding:10px 16px;font:700 13px var(--mono)}
 
 /* Invitar */
-.inv{display:grid;gap:14px;background:var(--panel);border:2px dashed var(--y);border-radius:14px;padding:20px}
-.inv h3{font-size:clamp(32px,6vw,52px);color:var(--y)}
-.inv p{margin:0;font-size:16px;max-width:52ch}
-.inv .btns{display:flex;gap:8px;flex-wrap:wrap}
-.inv a,.inv button{background:var(--y);color:#000;border:0;border-radius:8px;padding:12px 16px;font:700 14px var(--mono);text-decoration:none}
-.inv button{background:transparent;color:var(--y);border:2px solid var(--y)}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) 84px;background:var(--y);color:#000;border-radius:14px}
+.inv .im{padding:16px;display:grid;gap:8px;border-right:2px dashed rgba(0,0,0,.35)}
+.inv .ik{font:700 11px/1 var(--display);letter-spacing:.16em;opacity:.7}
+.inv h3{font:800 clamp(28px,7vw,40px)/1 var(--display);text-transform:uppercase;color:#000}
+.inv p{margin:0;font:700 16px/1.25 var(--display)}
+.inv .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.inv a,.inv button{background:#000;color:var(--y);border:0;border-radius:99px;padding:10px 14px 9px;font:700 14px/1 var(--display);letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.inv button{background:transparent;color:#000;box-shadow:inset 0 0 0 2px #000}
+.inv .is{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.inv .is b{font:800 40px/1 var(--display)}
+.inv .is small{font:700 10px/1.2 var(--display);letter-spacing:.14em;opacity:.7}
 
 /* Checklist */
-.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.chk li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.chk .s{font:700 11px var(--mono);padding:3px 8px;border-radius:3px;white-space:nowrap}
+.pre{display:grid;gap:10px}
+.pbar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;font:800 16px/1 var(--display);letter-spacing:.1em;color:var(--y)}
+.pbar i{display:block;height:8px;border-radius:99px;background:var(--cell);overflow:hidden}
+.pbar b{display:block;height:100%;width:0;background:var(--y);border-radius:99px;transition:width .3s ease}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ck{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:background-color .2s,border-color .2s}
+.ck:focus-visible{outline:2px solid var(--y)}
+.ck .bx{width:26px;height:26px;border-radius:6px;box-shadow:inset 0 0 0 2px #4a4a50;display:grid;place-items:center;transition:background-color .2s,box-shadow .2s}
+.ck .bx::after{content:"";width:12px;height:7px;border-left:3px solid #000;border-bottom:3px solid #000;transform:translateY(-2px) rotate(-45deg) scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.ck.on .bx{background:var(--y);box-shadow:none}.ck.on .bx::after{transform:translateY(-2px) rotate(-45deg) scale(1)}
+.ck .tx b{display:block;font:800 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.ck .tx small{display:block;font:600 14px/1.25 var(--display);color:var(--muted);margin-top:2px}
+.ck.on .tx b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.ck.fixed{cursor:default}
+.s{font:700 11px/1 var(--display);letter-spacing:.1em;padding:5px 7px 4px;border-radius:3px;white-space:nowrap}
 .s.r{background:var(--r);color:#fff}.s.y{background:var(--y);color:#000}.s.g{background:var(--g);color:#000}
+.ok{background:var(--y);color:#000;border-radius:12px;padding:16px;display:grid;gap:4px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.ok b{font:800 30px/1 var(--display);letter-spacing:.04em}.ok span{font:700 16px/1.2 var(--display)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
 footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(safe-area-inset-bottom,0px) + 28px));color:var(--muted);font-size:12px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -448,21 +468,25 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></section>
 
 <section id="invitar" class="s-dark"><div class="in">
-  <div class="inv">
+  <div class="inv"><div class="im">
+    <span class="ik">PASE DE ACOMPAÑANTE</span>
     <h3>¿Falta alguien?</h3>
-    <p>Esta web es solo para el grupo. Para liar a alguien más, mándale la invitación: tiene el plan por encima, la fiesta y las cuentas, pero ni direcciones ni nada de aquí.</p>
-    <div class="btns"><a href="../vente/" target="_blank" rel="noopener">ABRIR INVITACIÓN</a><button type="button" id="copy">COPIAR ENLACE</button></div>
-  </div>
+    <p>Mándale la invitación. Lleva el plan y las cuentas, pero nada de esta web.</p>
+    <div class="btns"><a href="../vente/" target="_blank" rel="noopener">VER INVITACIÓN</a><button type="button" id="copy">COPIAR ENLACE</button></div>
+  </div><div class="is"><b>+1</b><small>PLAZAS<br>LIBRES</small></div></div>
 </div></section>
 
 <section id="checklist" class="s-dark"><div class="in">
   <div class="sign"><span class="g">G7</span><h2>Antes de embarcar</h2></div>
-  <ul class="chk">
-    <li><span class="s r">12 DIC</span><span>Inscribirse: Tarahumara Trail, Sprintrail, BTT o combinada. 28 € y plazas limitadas.</span></li>
-    <li><span class="s r">DESPUÉS</span><span>Comprar el vuelo con descuento de residente.</span></li>
-    <li><span class="s y">POR VER</span><span>Hora de salida y horario de dorsales de 2027.</span></li>
-    <li><span class="s g">HECHO</span><span>Coche y dormir, resueltos.</span></li>
+  <div class="pre"><div class="pbar"><span id="pbt">0/5 LISTO</span><i><b id="pbf"></b></i></div>
+  <ul class="chk" id="chk">
+    <li><button type="button" class="ck" data-k="0" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Inscribirse</b><small>Trail, Sprintrail, BTT o combinada. 28 € y plazas limitadas</small></span><span class="s r">12 DIC</span></button></li>
+    <li><button type="button" class="ck" data-k="1" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Comprar el vuelo</b><small>Con descuento de residente, antes de que suba</small></span><span class="s r">DESPUÉS</span></button></li>
+    <li><button type="button" class="ck" data-k="2" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Decir "dentro" en el grupo</b><small>Sin esto no cuentas</small></span><span class="s y">YA</span></button></li>
+    <li><button type="button" class="ck" data-k="3" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Estrenar las zapatillas antes</b><small>El día de la carrera no es para probar nada</small></span><span class="s y">ABRIL</span></button></li>
+    <li><button type="button" class="ck on fixed" data-k="4" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Coche y dormir</b><small>Resuelto. De nada</small></span><span class="s g">HECHO</span></button></li>
   </ul>
+  <div class="ok" id="okb" hidden><b>EMBARQUE AUTORIZADO</b><span>Nos vemos en la puerta 1.</span></div></div>
 </div></section>
 
 <footer><div class="in">Información de la carrera: <a href="https://tarahumara.es/" target="_blank" rel="noopener">tarahumara.es</a> e Instagram oficial. Web no oficial, hecha para un grupo de amigos.</div></footer>
@@ -559,6 +583,11 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const peek=$('peek');let pkT;
   function pin(){nav.classList.toggle('pinned',scrollY>=nav.offsetTop-1);}pin();
   addEventListener('scroll',()=>{pin();if(!document.body.classList.contains('aboard'))return;clearTimeout(pkT);const top=nav.offsetTop;if(scrollY<top-4)pkT=setTimeout(()=>{if(scrollY<top-4)window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});},1100);},{passive:true});
+  // Checklist antes de embarcar (se recuerda en este móvil)
+  const cks=[...document.querySelectorAll('#chk .ck')];let saved={};try{saved=JSON.parse(localStorage.getItem('fda-chk')||'{}');}catch(_){}
+  cks.forEach(b=>{if(saved[b.dataset.k])b.classList.add('on');});
+  function chk(){const n=cks.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+cks.length+' LISTO';$('pbf').style.width=(n/cks.length*100)+'%';$('okb').hidden=n<cks.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
+  cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk',JSON.stringify(o));}catch(_){}chk();}));chk();
   // Ruta: botón ida / vuelta
   const maps=[...document.querySelectorAll('.maps .map')],segs=[...document.querySelectorAll('.seg button')];
   function showMap(i){maps.forEach((m,j)=>{m.classList.toggle('off',i!==j);m.setAttribute('aria-hidden',i!==j);});segs.forEach((b,j)=>b.setAttribute('aria-selected',i===j));}
