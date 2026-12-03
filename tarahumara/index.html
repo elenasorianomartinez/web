@@ -315,8 +315,8 @@ details.alt .note{color:#3d3500}
 .s{font:700 11px/1 var(--display);letter-spacing:.1em;padding:5px 7px 4px;border-radius:3px;white-space:nowrap}
 .s.r{background:var(--r);color:#fff}.s.y{background:var(--y);color:#000}.s.g{background:var(--g);color:#000}
 .ok[hidden]{display:none}
-.ok{background:var(--y);color:#000;border-radius:12px;padding:16px;display:grid;gap:4px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-.ok b{font:800 30px/1 var(--display);letter-spacing:.04em}.ok span{font:700 16px/1.2 var(--display)}
+.ok{cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--y);color:#000;border-radius:12px;padding:16px;display:grid;gap:4px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.ok b{font:800 30px/1 var(--display);letter-spacing:.04em}.ok i{font:700 11px/1 var(--display);font-style:normal;letter-spacing:.16em;opacity:.6;margin-top:6px}.ok span{font:700 16px/1.2 var(--display)}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(safe-area-inset-bottom,0px) + 28px));color:var(--muted);font-size:12px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -490,7 +490,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     <li><button type="button" class="ck" data-k="3" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Cerveza sin gluten para Pipe</b><small>Sin esto Pipe no embarca</small></span><span class="s r">VITAL</span></button></li>
     <li><button type="button" class="ck on fixed" data-k="4" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Coche y dormir</b><small>Resuelto. De nada</small></span><span class="s g">HECHO</span></button></li>
   </ul>
-  <div class="ok" id="okb" hidden><b>EMBARQUE AUTORIZADO</b><span>Nos vemos en la terreta.</span></div></div>
+  <div class="ok" id="okb" hidden><b>EMBARQUE AUTORIZADO</b><span>Nos vemos en la terreta.</span><i>TOCA PARA VOLVER AL INICIO</i></div></div>
 </div></section>
 
 <footer><div class="in">Información de la carrera: <a href="https://tarahumara.es/" target="_blank" rel="noopener">tarahumara.es</a> e Instagram oficial. Web no oficial, hecha para un grupo de amigos.</div></footer>
@@ -511,7 +511,9 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   window.scrollTo(0,0);
-  $('back').addEventListener('click',e=>{e.preventDefault();document.body.classList.remove('aboard');document.body.classList.add('at-cover');navTick();window.scrollTo({top:0,left:0,behavior:'instant'});});
+  function toCover(fade){document.body.classList.remove('aboard');document.body.classList.add('at-cover');navTick();window.scrollTo({top:0,left:0,behavior:'instant'});if(fade&&!reduce){const c=document.querySelector('.cover');c&&c.animate([{opacity:0,transform:'translateY(-18px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});}}
+  $('back').addEventListener('click',e=>{e.preventDefault();toCover(false);});
+  $('okb').addEventListener('click',()=>toCover(true));
   // Índice: negro hasta que el panel queda atrás, entonces amarillo
   const nav=document.querySelector('nav');
   function navTick(){nav.classList.toggle('stuck',document.body.classList.contains('aboard'));}
