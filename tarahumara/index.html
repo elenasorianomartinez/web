@@ -14,7 +14,7 @@
 :root{--bg:#0b0b0c;--panel:#141416;--cell:#1d1d20;--line:#2a2a2e;--fg:#f2f2ee;--muted:#9a9aa0;--y:#ffd400;--r:#ff4d2e;--g:#4cd97b;--paper:#f4efe4;--ink:#16140f;
 --mono:"Barlow Condensed","Arial Narrow",sans-serif;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%;touch-action:manipulation}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
 .in{max-width:1100px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:.95;text-transform:uppercase;text-wrap:balance}
@@ -111,7 +111,7 @@ nav a:active{background:#000;color:var(--y)}
 nav .logo{font:800 18px var(--display);letter-spacing:.04em;margin-right:6px;padding:3px 10px;background:#000;color:var(--y);text-decoration:none;border-radius:3px}
 
 /* ---------- Secciones ---------- */
-section{padding-block:30px;scroll-margin-top:var(--navh,calc(46px + env(safe-area-inset-top,0px)));scroll-snap-align:start}
+section{padding-block:30px;scroll-margin-top:var(--navh,calc(46px + env(safe-area-inset-top,0px)))}
 section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign{display:flex;justify-self:start;max-width:100%}
 .sign .g{display:none}
@@ -600,6 +600,15 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const peek=$('peek');let pkT;
   function pin(){nav.classList.toggle('pinned',scrollY>=nav.offsetTop-1);}pin();
   addEventListener('scroll',()=>{pin();if(!document.body.classList.contains('aboard'))return;clearTimeout(pkT);const top=nav.offsetTop;if(scrollY<top-4)pkT=setTimeout(()=>{if(scrollY<top-4)window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});},1100);},{passive:true});
+  // Encaje suave: si al parar el scroll un título queda cerca del índice, se coloca solo
+  { let st,touching=false;const secs=[...document.querySelectorAll('#inside section')];
+    addEventListener('touchstart',()=>{touching=true;clearTimeout(st);},{passive:true});
+    addEventListener('touchend',()=>{touching=false;arm();},{passive:true});
+    function arm(){clearTimeout(st);st=setTimeout(settle,260);}
+    function settle(){if(touching||!document.body.classList.contains('aboard'))return;const nav=$('inside').querySelector('nav');if(scrollY<nav.offsetTop)return;
+      const nh=nav.offsetHeight;let best=null;secs.forEach(s=>{const d=s.getBoundingClientRect().top-nh;if(Math.abs(d)<70&&(best===null||Math.abs(d)<Math.abs(best)))best=d;});
+      if(best!==null&&Math.abs(best)>3)window.scrollBy({top:best,behavior:reduce?'auto':'smooth'});}
+    addEventListener('scroll',()=>{if(!touching)arm();},{passive:true}); }
   // Checklist antes de embarcar (se recuerda en este móvil)
   const cks=[...document.querySelectorAll('#chk .ck')];let saved={};try{saved=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}
   cks.forEach(b=>{if(saved[b.dataset.k])b.classList.add('on');});
