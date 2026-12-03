@@ -85,10 +85,16 @@ body.at-cover #inside{display:none}
 body.aboard .cover{display:none}
 .peek{background:var(--bg)}
 .peek>.in{display:grid;justify-items:center;gap:4px;padding-top:max(10px,env(safe-area-inset-top,0px))}
-.peek .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:420px;text-align:center;padding-top:14px}
-.peek .pk b{display:block;font:800 clamp(30px,9vw,44px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
-.peek .pk span{font:700 11px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
-.peek .pkl{font:700 12px/1 var(--display);letter-spacing:.12em;color:var(--y);padding:6px 0 14px}
+.peek .pk{--tw:min(38px,calc((100vw - 32px - 42px - 15px) / 9));display:flex;justify-content:center;gap:14px;width:100%;padding-top:18px}
+.peek .u{display:grid;justify-items:center;gap:7px}
+.peek .tl{display:flex;gap:3px;perspective:300px}
+.peek .t{width:var(--tw);height:calc(var(--tw) * 1.42);border-radius:5px;background:linear-gradient(180deg,#232327 0 50%,#1b1b1e 50%);position:relative;display:grid;place-items:center;font:800 calc(var(--tw) * 1.08)/1 var(--display);color:var(--y);font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.peek .t::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#0b0b0c}
+.peek .t i{font-style:normal;display:block;padding-top:.06em;transform-origin:50% 50%}
+.peek .t.fl i{animation:pkf .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes pkf{0%{transform:rotateX(85deg);opacity:.2}100%{transform:none;opacity:1}}
+.peek .u span{font:700 11px/1 var(--display);letter-spacing:.18em;color:var(--muted)}
+.peek .pkl{font:700 12px/1 var(--display);letter-spacing:.16em;color:var(--fg);padding:14px 0 18px}.peek .pkl em{font-style:normal;color:var(--y)}
 
 /* ---------- Nav ---------- */
 nav{position:sticky;top:0;z-index:20;background:var(--y);color:#000;padding-top:env(safe-area-inset-top,0px);opacity:0;visibility:hidden;transform:translateY(-100%);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
@@ -341,7 +347,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 <div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="brdh">TOCA PARA CONTINUAR</span></div></div>
 
 <div id="inside">
-<div class="peek" id="peek" aria-hidden="true"><div class="in"><div class="pk"><div><b data-u="d">--</b><span>DÍAS</span></div><div><b data-u="h">--</b><span>HORAS</span></div><div><b data-u="m">--</b><span>MIN</span></div><div><b data-u="s">--</b><span>SEG</span></div></div><span class="pkl">PARA LA SALIDA · DOM 11 · 9:00</span></div></div>
+<div class="peek" id="peek" aria-hidden="true"><div class="in"><div class="pk"><div class="u"><div class="tl" data-u="d" data-n="3"></div><span>DÍAS</span></div><div class="u"><div class="tl" data-u="h" data-n="2"></div><span>HORAS</span></div><div class="u"><div class="tl" data-u="m" data-n="2"></div><span>MIN</span></div><div class="u"><div class="tl" data-u="s" data-n="2"></div><span>SEG</span></div></div><span class="pkl">PARA LA SALIDA <em>·</em> DOM 11 <em>·</em> 9:00</span></div></div>
 <nav aria-label="Secciones"><div class="in">
   <a class="logo" href="#top" id="back">FDA</a>
   <a href="#plan">PLAN</a><a href="#vuelos">VUELOS</a><a href="#carrera">CARRERA</a><a href="#dicc">DICCIONARIO</a><a href="#invitar">INVITAR</a>
@@ -490,7 +496,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     <li><button type="button" class="ck" data-k="3" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Cerveza sin gluten para Pipe</b><small>Sin esto Pipe no embarca</small></span><span class="s r">VITAL</span></button></li>
     <li><button type="button" class="ck on fixed" data-k="4" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Coche y dormir</b><small>Resuelto. De nada</small></span><span class="s g">HECHO</span></button></li>
   </ul>
-  <div class="ok" id="okb" hidden><b>EMBARQUE AUTORIZADO</b><span>Nos vemos en la terreta.</span><i>TOCA PARA VOLVER AL INICIO</i></div></div>
+  <div class="ok" id="okb" hidden><b>EMBARQUE AUTORIZADO</b><span>Nos vemos en la terreta.</span></div></div>
 </div></section>
 
 <footer><div class="in">Información de la carrera: <a href="https://tarahumara.es/" target="_blank" rel="noopener">tarahumara.es</a> e Instagram oficial. Web no oficial, hecha para un grupo de amigos.</div></footer>
@@ -521,7 +527,9 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // Cuenta atrás
   const cd=$('cd');
   function cdTick(){let s=Math.floor((Date.parse(cd.dataset.target)-Date.now())/1000);if(s<=0){cd.hidden=true;document.querySelector('.cdl').hidden=true;return;}
-    const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};document.querySelectorAll('#cd b,#peek b').forEach(b=>b.textContent=v[b.dataset.u]);}
+    const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};document.querySelectorAll('#cd b').forEach(b=>b.textContent=v[b.dataset.u]);
+    pkTiles.forEach(g=>{const str=String(v[g.dataset.u]).padStart(+g.dataset.n,'0');[...g.children].forEach((c,i)=>{const ch=str[i];if(c.dataset.c!==ch){const first=c.dataset.c===undefined;c.dataset.c=ch;c.firstChild.textContent=ch;if(!first&&!reduce){c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl');}}});});}
+  const pkTiles=[...document.querySelectorAll('#peek .tl')];pkTiles.forEach(g=>{for(let i=0;i<+g.dataset.n;i++){const c=document.createElement('div');c.className='t';c.appendChild(document.createElement('i'));g.appendChild(c);}});
   cdTick();setInterval(cdTick,1000);
   // La cuenta atrás ocupa justo el ancho de TARAHUMARA
   const h1=document.querySelector('.hero h1');
