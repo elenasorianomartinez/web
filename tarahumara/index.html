@@ -54,7 +54,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 @keyframes bl{60%{opacity:.45}}
 .sbrow.hl .tile.e,.sbpair.hl .tile.e{background:linear-gradient(180deg,#5c4d00 0 calc(50% - .5px),#070707 calc(50% - .5px) calc(50% + .5px),#524400 calc(50% + .5px))}
 /* Pantalla de puerta de embarque (como las de aeropuerto) */
-.gate{all:unset;cursor:pointer;display:block;width:100%;max-width:560px;justify-self:center;margin:0 auto;box-sizing:border-box;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
+.gate{all:unset;cursor:pointer;display:block;width:100%;max-width:560px;justify-self:center;margin:clamp(28px,7vw,48px) auto 0;box-sizing:border-box;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
 .gate:focus-visible{outline:3px solid var(--y);outline-offset:4px;border-radius:10px}
 .gate .gh{display:flex;align-items:center;gap:10px;background:#1b1d22;border-radius:8px 8px 0 0;padding:6px 12px;color:#fff;width:max-content;margin-left:auto;margin-right:auto}
 .gate .gh .ic{width:32px;height:32px;border-radius:4px;background:#f2c200;display:grid;place-items:center}
