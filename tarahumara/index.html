@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cdx>div{display:grid;gap:7px;justify-items:center}
 .cdx b{font:800 clamp(40px,12vw,72px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
 .cdx span{font:700 12px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
-.cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y)}
+.cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y);margin-bottom:8px}
 .brd{position:fixed;inset:0;z-index:60;background:#000;display:grid;align-content:center;cursor:pointer;opacity:1;transition:opacity .3s ease;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .brd[hidden]{display:none}.brd.out{opacity:0;pointer-events:none}
 .brd .in{display:grid;gap:26px;justify-items:center;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
@@ -335,10 +335,10 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   <div class="hero">
     <div class="kick">10 Y 11 DE ABRIL</div>
     <h1>Tarahumara</h1>
+    <div class="cdl">PARA LA SALIDA DE LA CARRERA · DOMINGO 11 · 9:00</div>
     <div class="cdx" id="cd" data-target="2027-04-11T07:00:00Z" aria-label="Cuenta atrás para la salida de la carrera">
       <div><div class="flg" data-u="d" data-n="3"></div><span>DÍAS</span></div><div><div class="flg" data-u="h" data-n="2"></div><span>HORAS</span></div><div><div class="flg" data-u="m" data-n="2"></div><span>MIN</span></div><div><div class="flg" data-u="s" data-n="2"></div><span>SEG</span></div>
     </div>
-    <div class="cdl">PARA LA SALIDA DE LA CARRERA · DOMINGO 11 · 9:00</div>
   </div>
   <button class="gate" id="embark" type="button" aria-label="Embarcar: ver el plan completo">
     <span class="mon"><img src="puerta.jpg" width="1120" height="618" alt="Puerta 1. FR 7201, 17:30, destino Fontanars dels Alforins. Embarcar"></span>
@@ -355,7 +355,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></nav>
 
 <section id="plan" class="s-dark"><div class="in">
-  <div class="sign"><span class="g">A1</span><h2>El plan</h2></div>
+  <div class="sign"><span class="g">A1</span><h2>¿Cuál es el plan?</h2></div>
   <span class="plan-hint">TOCA UN DÍA PARA VERLO</span>
   <div class="days" id="days">
     <article class="day on"><button type="button" aria-expanded="true"><span class="dn">Vie</span><span class="dd">9</span><span class="tg">LLEGADA</span></button><ul>
@@ -479,16 +479,16 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></section>
 
 <section id="invitar" class="s-dark"><div class="in">
+  <div class="sign"><span class="g">+1</span><h2>¿Falta alguien?</h2></div>
   <div class="inv"><div class="im">
     <span class="ik">PASE DE ACOMPAÑANTE</span>
-    <h3>¿Falta alguien?</h3>
     <p>Mándale la invitación. Lleva el plan y las cuentas, pero nada de esta web.</p>
     <div class="btns"><a href="../vente/" target="_blank" rel="noopener">VER INVITACIÓN</a><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">MANDAR POR WHATSAPP</a></div>
   </div><div class="is"><b>+1</b><small>PLAZAS<br>LIBRES</small></div></div>
 </div></section>
 
 <section id="checklist" class="s-dark"><div class="in">
-  <div class="sign"><span class="g">G7</span><h2>Antes de embarcar</h2></div>
+  <div class="sign"><span class="g">G7</span><h2>¿Lo tenéis todo?</h2></div>
   <div class="pre"><div class="pbar"><span id="pbt">0/5 LISTO</span><i><b id="pbf"></b></i></div>
   <ul class="chk" id="chk">
     <li><button type="button" class="ck" data-k="0" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Inscribirse</b><small>Trail, Sprintrail, BTT o combinada. 28 € y plazas limitadas</small></span><span class="s r">12 DIC</span></button></li>
