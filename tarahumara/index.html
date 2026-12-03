@@ -138,7 +138,7 @@ section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 
 /* Vuelos: tarjetas de embarque */
 .passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
-.pass{background:#fff;color:var(--ink);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) 112px;box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative}
+.pass{background:var(--paper);color:var(--ink);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) 112px;box-shadow:none;position:relative}
 .pass .main{padding:16px;display:grid;gap:10px;border-right:2px dashed #cfc7b4}
 .pass .top{display:flex;justify-content:space-between;font:700 11px var(--mono);letter-spacing:.12em;color:#6b6556}
 .pass .top b{background:var(--y);color:#000;padding:1px 7px;border-radius:3px}
@@ -146,29 +146,31 @@ section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .route .c{font:800 clamp(46px,11vw,64px)/.9 var(--display)}
 .route .c small{display:block;font:600 12px var(--body);color:#6b6556;text-transform:none}
 .route .pl{flex:1;height:2px;background:repeating-linear-gradient(90deg,#16140f 0 6px,transparent 6px 11px);position:relative}
-.route .pl::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:20px;background:#fff;padding:0 4px}
+.route .pl::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:20px;background:var(--paper);padding:0 4px}
 .pass .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 18px;font-size:12px;color:#6b6556}
 .pass .meta b{display:block;white-space:nowrap;font:700 16px var(--mono);color:var(--ink)}
 .pass .stub{padding:14px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}
 .pass .stub small{font:700 10px var(--mono);letter-spacing:.1em;color:#6b6556}
 .pass .stub .pr{font:800 40px/1 var(--display);color:var(--ink)}
 .pass .stub s{font:600 12px var(--mono);color:#8c8572}
+@media (max-width:420px){.pass{grid-template-columns:minmax(0,1fr) 92px}.pass .main{padding:14px 12px}.pass .meta{gap:4px 12px}.pass .stub .pr{font-size:30px;white-space:nowrap}.pass .stub s{white-space:nowrap;font-size:11px}.pass .top{font-size:10px;letter-spacing:.06em;gap:6px}.pass .top span{white-space:nowrap}}
 .total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font:800 clamp(26px,5vw,38px)/1 var(--display);text-transform:uppercase}
-.total span{font:600 14px var(--body);text-transform:none;color:#5e5a50}
-details.alt{background:#fff;border:1px solid #ddd5c3;border-radius:12px;overflow:hidden}
+.total span{font:600 14px var(--body);text-transform:none;color:var(--muted)}
+details.alt{background:var(--y);color:#000;border:0;border-radius:12px;overflow:hidden}
 details.alt summary{list-style:none;cursor:pointer;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 22px var(--display);text-transform:uppercase}
 details.alt summary::-webkit-details-marker{display:none}
-details.alt summary i{font-style:normal;font:700 11px var(--mono);background:var(--ink);color:#fff;padding:4px 8px;border-radius:4px;white-space:nowrap}
-details.alt[open] summary i{background:var(--y);color:#000}
+details.alt summary i{font-style:normal;font:700 11px var(--mono);background:#000;color:var(--y);padding:4px 8px;border-radius:4px;white-space:nowrap}
+details.alt[open] summary i{background:#000;color:var(--y)}
+details.alt .note{color:#3d3500}
 .altin{padding:0 16px 16px;display:grid;gap:14px}
-.altin h4{margin:0;font:700 11px var(--mono);letter-spacing:.12em;color:#6b6556}
+.altin h4{margin:0;font:700 11px var(--mono);letter-spacing:.12em;color:#000}
 .opt{list-style:none;margin:0;padding:0;display:grid}
-.opt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid #eee6d6;align-items:center}
+.opt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid rgba(0,0,0,.18);align-items:center}
 .opt .w{font:700 14px var(--mono)}
-.opt .w small{display:block;font:500 12px var(--body);color:#6b6556}
+.opt .w small{display:block;font:500 12px var(--body);color:#3d3500}
 .opt .p{text-align:right;font:800 24px/1 var(--display)}
-.opt .p s{display:block;font:600 11px var(--mono);color:#8c8572}
-.tag{font:700 10px var(--mono);padding:2px 6px;border-radius:3px;background:var(--y);color:#000;white-space:nowrap}
+.opt .p s{display:block;font:600 11px var(--mono);color:#5c5000}
+.tag{font:700 10px var(--mono);padding:2px 6px;border-radius:3px;background:#000;color:var(--y);white-space:nowrap}
 
 /* Mapas */
 .maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -318,8 +320,8 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   </div>
 </div></section>
 
-<section id="vuelos" class="s-paper"><div class="in">
-  <div class="sign"><span class="g">B2</span><h2>Tus vuelos</h2><span class="ar">✈</span></div>
+<section id="vuelos" class="s-panel"><div class="in">
+  <div class="sign"><span class="g">B2</span><h2>Tus vuelos</h2></div>
   <div class="passes">
     <article class="pass"><div class="main">
       <div class="top"><span>IDA · RYANAIR</span><b>RECOMENDADO</b></div>
@@ -333,7 +335,6 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈20 €</span><s>48 € normal</s></div></article>
   </div>
   <div class="total">Ida y vuelta ≈ 32-37 € <span>con descuento de residente (79 € sin descuento)</span></div>
-  <p class="note">El 75 % de residente solo se aplica a la tarifa; las tasas y la gestión se pagan enteras, así que en vuelos tan baratos el descuento real es menor. Estimación con unos 9-11 € fijos por trayecto. El precio exacto sale en ryanair.com marcando "residente". Precios de kiwi.com del 3 de diciembre de 2026.</p>
   <details class="alt">
     <summary>¿Trabajas algún día? <i>VER OTRAS OPCIONES</i></summary>
     <div class="altin">
@@ -356,7 +357,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   </details>
 </div></section>
 
-<section id="ruta" class="s-panel"><div class="in">
+<section id="ruta" class="s-dark"><div class="in">
   <div class="sign"><span class="g">C3</span><h2>Ruta en coche</h2></div>
   <div class="maps">
     <article class="map"><header><span class="k">VIE 9 · NOCHE</span><h3>Aeropuerto → Fontanars</h3></header>
