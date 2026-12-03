@@ -296,7 +296,7 @@ details.alt .note{color:#3d3500}
 .tr{grid-column:1/-1;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .tr .va{font:800 clamp(16px,4.6vw,20px)/1 var(--display);text-transform:uppercase;color:var(--y)}
 .tr form{display:flex;gap:6px}
-.tr input{all:unset;box-sizing:border-box;flex:1;min-width:0;background:#1d1d20;border-radius:8px;padding:0 12px;height:44px;font:600 16px/1 var(--body);color:var(--fg)}
+.tr input{all:unset;box-sizing:border-box;flex:1;min-width:0;background:#1d1d20;border-radius:8px;padding:0 12px;height:44px;font:700 19px/1 var(--display);letter-spacing:.02em;color:var(--fg)}
 .tr input::placeholder{color:var(--muted)}
 .tr .out{font:800 clamp(18px,5vw,22px)/1.15 var(--display);color:var(--fg);min-height:0}
 .tr .out:empty{display:none}
@@ -681,8 +681,10 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     document.querySelectorAll('.map svg').forEach(sv=>{sv.style.height=H+'px';const vw=Math.min(820,W/H*1140);sv.setAttribute('viewBox',(820-vw)+' 60 '+vw+' 1140');});}
   addEventListener('resize',fitMaps);fitMaps();
   $('trf').addEventListener('submit',async e=>{e.preventDefault();const t=$('tri').value.trim(),o=$('tro');if(!t){$('tri').focus();return;}$('tri').blur();o.className='out wait';o.textContent='Traduint…';
-    try{let v=null;for(let k=0;k<6&&!v;k++){try{const r=await fetch('https://www.apertium.org/apy/translate?langpair=spa|cat_valencia&markUnknown=no&q='+encodeURIComponent(t));if(r.ok){const j=await r.json();v=j&&j.responseData&&j.responseData.translatedText;}}catch(_){}if(!v)await new Promise(z=>setTimeout(z,400+k*300));}if(!v)throw 0;o.className='out';o.textContent=v;}
-    catch(_){o.className='out wait';o.textContent='Ara mateix no va. Torna a provar en un moment.';}});
+    const q=encodeURIComponent(t),H=['https://www.apertium.org','https://apertium.org'],get=async u=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);try{const r=await fetch(u,{signal:c.signal});return r.ok?await r.json():null}catch(_){return null}finally{clearTimeout(tm)}};
+    let v=null;for(let k=0;k<6&&!v;k++){const j=await get(H[k%2]+'/apy/translate?langpair=spa|cat_valencia&markUnknown=no&q='+q);v=j&&j.responseData&&j.responseData.translatedText;if(!v)await new Promise(z=>setTimeout(z,300+k*250));}
+    if(!v){const j=await get('https://api.mymemory.translated.net/get?langpair=es|ca&q='+q);v=j&&j.responseStatus==200&&j.responseData&&j.responseData.translatedText;}
+    if(v){o.className='out';o.textContent=v;}else{o.className='out wait';o.textContent='No va. Torna a provar.';}});
   function chk(){const vis=cks.filter(b=>!b.closest('li').hidden),n=vis.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+vis.length+' LISTO';$('pbf').style.width=(n/vis.length*100)+'%';$('okb').hidden=n<vis.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
   cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));applyWho();
   // Ruta: botón ida / vuelta
