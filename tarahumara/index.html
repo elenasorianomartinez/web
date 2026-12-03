@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .brd .in{display:grid;gap:26px;justify-items:center;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
 .brd .sb{width:100%}
 .brdh{font:700 13px/1 var(--display);letter-spacing:.18em;color:var(--muted);animation:bl 1.6s steps(1) infinite}
-.tap{all:unset;cursor:pointer;display:block;margin:18px auto 0;padding:10px 16px;font:700 clamp(12px,3.2vw,15px)/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);animation:bl 1.6s steps(1) infinite}
+.tap{all:unset;cursor:pointer;display:block;margin:-18px auto 0;padding:8px 16px 12px;position:relative;font:700 clamp(12px,3.2vw,15px)/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);animation:bl 1.6s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){.tap{animation:none}}
 body.brd-on{overflow:hidden}
 .who{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(200px + env(safe-area-inset-top,0px)) 16px calc(200px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
