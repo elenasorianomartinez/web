@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y)}
 .brd{background:#000;padding:22px 0 26px;border-bottom:1px solid var(--line)}
 .sb{width:100%;max-width:1040px;margin:0 auto}
-.sbgrid{display:grid;gap:6px;--tw:14px}
+.sbgrid{display:grid;gap:6px;--tw:14px;justify-content:center}
 .sbgrid.two{gap:10px}.sbpair{display:grid;gap:3px}
 .sbrow{display:flex;gap:var(--cg)}
 .sbcol{display:flex;gap:var(--tg)}
@@ -459,29 +459,22 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   // Panel de salidas: una letra por casilla
   const sb=$('sb'),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const ROWS=[
-    {d:'VIE 9', h:'17:30',p:'LPA → VLC',       t:'VALENCIA',      m:'VALENCIA'},
-    {d:'SAB 10',h:'09:00',p:'BTT + E-BIKE',    t:'SENDA DEL MORO',m:'EL MORO'},
-    {d:'SAB 10',h:'22:00',p:'FIESTA',          t:'LA PLAZA',      m:'LA PLAZA'},
-    {d:'DOM 11',h:'09:00',p:'TARAHUMARA TRAIL',t:'META',          m:'META',hl:1},
-    {d:'DOM 11',h:'12:00',p:'FIESTA EN META',  t:'GRUPO SIETE',   m:'G. SIETE'},
-    {d:'LUN 12',h:'06:50',p:'VLC → LPA',       t:'GRAN CANARIA',  m:'CANARIAS'}];
+    {d:'VIE 9', p:'LPA → VLC'},
+    {d:'SAB 10',p:'BTT'},
+    {d:'DOM 11',p:'TRAIL 22K',hl:1},
+    {d:'DOM 11',p:'SPRINTRAIL 14K'},
+    {d:'DOM 11',p:'SENDERISMO'},
+    {d:'LUN 12',p:'VLC → LPA'}];
   const mq=matchMedia('(max-width:700px)');let tiles=[];
   const mkCol=(txt,n,cls,lab)=>{const col=document.createElement('div');col.className='sbcol'+(cls?' '+cls:'');col.setAttribute('role','cell');col.setAttribute('aria-label',lab);
     [...txt.padEnd(n).slice(0,n)].forEach(ch=>{const t=document.createElement('span');t.className='tile'+(ch===' '?' e':'');t.setAttribute('aria-hidden','true');t.dataset.c=ch;t.textContent=ch;col.appendChild(t);tiles.push(t);});return col;};
   const mkHead=cols=>{const hr=document.createElement('div');hr.className='sbrow sbhead';hr.setAttribute('role','row');cols.forEach(c=>{const e=document.createElement('div');e.className='sbcol';e.setAttribute('role','columnheader');e.style.setProperty('--n',c[3]);e.innerHTML=c[0]+'<small>'+c[1]+'</small>';hr.appendChild(e);});return hr;};
   function build(){const m=mq.matches;sb.textContent='';tiles=[];
-    if(m){const L1=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['DESTINO','DESTINATION','m',9]],N=20,tg=1,cg=7;
-      const tw=Math.floor((sb.clientWidth-(N-3)*tg-2*cg)/N);[sb].forEach(e=>{e.style.setProperty('--tw',Math.min(tw,30)+'px');e.style.setProperty('--tg',tg+'px');e.style.setProperty('--cg',cg+'px');});
-      sb.classList.add('two');sb.appendChild(mkHead(L1));
-      ROWS.forEach(r=>{const g=document.createElement('div');g.className='sbpair'+(r.hl?' hl':'');
-        const a=document.createElement('div');a.className='sbrow';a.setAttribute('role','row');a.appendChild(mkCol(r.d,6,'',r.d));a.appendChild(mkCol(r.h,5,'',r.h));a.appendChild(mkCol(r.m,9,'',r.t));
-        const b=document.createElement('div');b.className='sbrow';b.setAttribute('role','row');b.appendChild(mkCol(r.p,N,'pl',r.p));
-        g.appendChild(a);g.appendChild(b);sb.appendChild(g);});
-    }else{const cols=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['VUELO / PRUEBA','FLIGHT / EVENT','p',16],['DESTINO','DESTINATION','t',14]];
-      const n=cols.reduce((a,c)=>a+c[3],0),tg=3,cg=10;const tw=Math.floor((sb.clientWidth-(n-cols.length)*tg-(cols.length-1)*cg)/n);
-      [sb].forEach(e=>{e.style.setProperty('--tw',Math.min(tw,30)+'px');e.style.setProperty('--tg',tg+'px');e.style.setProperty('--cg',cg+'px');});
-      sb.classList.remove('two');sb.appendChild(mkHead(cols));
-      ROWS.forEach(r=>{const row=document.createElement('div');row.className='sbrow'+(r.hl?' hl':'');row.setAttribute('role','row');cols.forEach(c=>row.appendChild(mkCol(r[c[2]],c[3],'',r[c[2]])));sb.appendChild(row);});}
+    const cols=[['DÍA','DAY','d',6],['VUELO / PRUEBA','FLIGHT / EVENT','p',14]];
+    const n=20,tg=m?1:3,cg=m?7:10;const tw=Math.floor((sb.clientWidth-(n-cols.length)*tg-(cols.length-1)*cg)/n);
+    sb.style.setProperty('--tw',Math.min(tw,m?30:26)+'px');sb.style.setProperty('--tg',tg+'px');sb.style.setProperty('--cg',cg+'px');
+    sb.classList.remove('two');sb.appendChild(mkHead(cols));
+    ROWS.forEach(r=>{const row=document.createElement('div');row.className='sbrow'+(r.hl?' hl':'');row.setAttribute('role','row');cols.forEach(c=>row.appendChild(mkCol(r[c[2]],c[3],'',r[c[2]])));sb.appendChild(row);});
   }
   function flap(){if(reduce)return;tiles.forEach((t,k)=>{const c=t.dataset.c;if(c===' ')return;let n=0;const N=4+(k%7);const iv=setInterval(()=>{n++;t.textContent=n>=N?c:CH[Math.floor(Math.random()*CH.length)];if(n>=N)clearInterval(iv);},55);});}
   const inBoard=()=>!document.body.classList.contains('at-cover');
