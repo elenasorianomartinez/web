@@ -19,8 +19,11 @@ h1,h2,h3,p{margin:0}
 section{padding-block:44px}
 .sign{display:flex;justify-self:start;max-width:100%}
 .sign .g{display:none}
-.sign h2{background:var(--y);color:#000;font:800 clamp(19px,5.4vw,24px)/1 var(--display);letter-spacing:.07em;text-transform:uppercase;padding:9px 18px 7px;border-radius:99px;white-space:nowrap}
-@supports (text-box:trim-both cap alphabetic){.sign h2{text-box:trim-both cap alphabetic;padding:13px 20px}}
+.sign h2{color:var(--fg);font:900 clamp(34px,10.5vw,50px)/.9 var(--display);letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;margin:0}
+.sign h2 .y{color:var(--y)}
+@supports (text-box:trim-both cap alphabetic){.sign h2{text-box:trim-both cap alphabetic}}
+.tbt{}
+@supports (text-box:trim-both cap alphabetic){.alert,.go,.btn,.links a,.ticket .top b,.stamp,.og b,.og small{text-box:trim-both cap alphabetic}.alert{padding:8px 12px}.go{padding:17px 28px}.btn{padding:14px 20px}.links a{padding:11px 18px}.ticket .top b{padding:5px 7px}.stamp{padding:9px 12px}}
 .sign .ar{display:none}
 .stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .lead{font:700 18px/1.3 var(--display);letter-spacing:.02em;color:var(--muted)}
@@ -46,6 +49,17 @@ section{padding-block:44px}
 .cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y)}
 .go{all:unset;cursor:pointer;margin-top:8px;background:var(--y);color:#000;font:800 22px/1 var(--display);letter-spacing:.06em;padding:16px 28px 14px;border-radius:99px;text-transform:uppercase}
 .go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* De dónde vienes */
+.org{min-height:100svh;display:grid;align-content:center;padding-block:40px}
+.org .in{display:grid;gap:18px;width:100%}
+.og{display:grid;gap:10px}
+.og button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px;transition:background-color .2s,border-color .2s,transform .15s}
+.og button:active{transform:scale(.98)}
+.og b{font:900 clamp(32px,9vw,44px)/.9 var(--display);text-transform:uppercase;color:var(--fg)}
+.og small{font:700 13px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
+.og button.on{background:var(--y);border-color:var(--y)}.og button.on b,.og button.on small{color:#000}
+main[hidden]{display:none}
 
 /* Megafonía */
 .pa{background:var(--r);color:#fff;border-radius:14px;padding:18px;display:grid;gap:10px}
@@ -102,7 +116,7 @@ section{padding-block:44px}
 .scan .lights{display:flex;gap:6px}.scan .lights i{width:9px;height:9px;border-radius:50%;background:#2c2c31;transition:background-color .2s,box-shadow .2s}
 .scan.run .lights i:first-child{background:var(--y);box-shadow:0 0 10px var(--y)}
 .scan.hit .lights i:last-child{background:var(--r);box-shadow:0 0 10px var(--r)}
-.scan .scr{position:relative;margin:14px;border-radius:10px;padding:22px 18px 20px;min-height:200px;display:grid;align-content:center;gap:12px;overflow:hidden;
+.scan .scr{position:relative;margin:14px;border-radius:10px;padding:26px 22px 78px;min-height:230px;display:grid;align-content:center;gap:12px;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 40%,#10241a 0,#08120c 70%),#08120c;
   background-image:linear-gradient(rgba(76,217,123,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(76,217,123,.09) 1px,transparent 1px),radial-gradient(120% 90% at 50% 40%,#10241a 0,#08120c 70%);background-size:22px 22px,22px 22px,auto}
 .scan .scr::before,.scan .scr::after{content:"";position:absolute;width:22px;height:22px;border:2px solid #4cd97b;opacity:.7}
@@ -114,11 +128,11 @@ section{padding-block:44px}
 .scan .laser{position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(180deg,transparent,rgba(255,77,46,.18) 70%,rgba(255,77,46,.9) 96%,transparent);opacity:0;pointer-events:none}
 .scan.run .laser{animation:sweep .6s ease-in-out}
 @keyframes sweep{0%{top:-46px;opacity:1}100%{top:100%;opacity:1}}
-.stamp{position:absolute;right:16px;bottom:16px;font:800 22px/1 var(--display);letter-spacing:.12em;color:var(--r);border:3px solid var(--r);border-radius:6px;padding:6px 10px 4px;transform:rotate(-9deg) scale(1.8);opacity:0;transition:opacity .12s,transform .22s cubic-bezier(.3,1.6,.5,1);background:rgba(11,11,12,.55);mix-blend-mode:normal}
-.scan.hit .stamp{opacity:1;transform:rotate(-9deg) scale(1)}
-.scan .ver{padding:2px 16px 0;display:grid;gap:6px}
+.stamp{position:absolute;left:50%;bottom:22px;white-space:nowrap;font:800 22px/1 var(--display);letter-spacing:.12em;color:var(--r);border:3px solid var(--r);border-radius:6px;padding:6px 10px 4px;transform:translateX(-50%) rotate(-7deg) scale(1.8);opacity:0;transition:opacity .12s,transform .22s cubic-bezier(.3,1.6,.5,1);background:rgba(11,11,12,.55);mix-blend-mode:normal}
+.scan.hit .stamp{opacity:1;transform:translateX(-50%) rotate(-7deg) scale(1)}
+.scan .ver{margin:0 14px;padding:14px 16px;display:grid;gap:8px;background:#18181b;border-radius:10px;border-left:4px solid var(--r)}
 .scan .ver small{font:700 11px/1 var(--display);letter-spacing:.2em;color:var(--r)}
-.scan .a{font:700 20px/1.25 var(--display);color:var(--fg);min-height:2.5em}
+.scan .a{font:800 22px/1.15 var(--display);color:var(--fg);min-height:2.3em}
 .scan .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 16px}
 .scan .cnt{font:700 12px/1.2 var(--display);letter-spacing:.14em;color:var(--muted)}.scan .cnt b{color:var(--fg);font-size:16px}
 .btn{all:unset;cursor:pointer;justify-self:start;background:var(--y);color:#000;font:800 18px/1 var(--display);letter-spacing:.06em;padding:13px 20px 11px;border-radius:99px;text-transform:uppercase}
@@ -127,7 +141,7 @@ section{padding-block:44px}
 /* Embarque final */
 .board{background:var(--y);color:#000;border-radius:18px;padding:clamp(22px,5vw,36px);display:grid;gap:12px;text-align:center;justify-items:center}
 .board .k{font:700 13px/1 var(--display);letter-spacing:.2em}
-.board h2{font:800 clamp(48px,14vw,96px)/.88 var(--display);text-transform:uppercase}
+.board h2 .y{color:inherit}.board h2{font:800 clamp(48px,14vw,96px)/.88 var(--display);text-transform:uppercase}
 .board p{font:700 19px/1.3 var(--display);max-width:30ch}
 .board .gate{display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px;margin-top:6px;font:700 11px/1 var(--display);letter-spacing:.16em}
 .board .gate b{display:block;font:800 26px/1.05 var(--display);letter-spacing:.02em;margin-top:4px}
@@ -140,7 +154,7 @@ footer{color:var(--muted);font-size:12px;padding-block:8px max(40px,calc(env(saf
 <header class="cover"><div class="in">
   <span class="alert">ÚLTIMA LLAMADA</span>
   <h1>Faltas tú</h1>
-  <p class="sub">Vuelo <b>Tarahumara 27</b> · Destino <b>Fontanars dels Alforins</b><br>10 y 11 de abril</p>
+  <p class="sub"><b>Tarahumara 2027</b><br>Edición Fontanars dels Alforins<br>10 y 11 de abril</p>
   <div class="cd" id="cd" data-target="2027-04-11T07:00:00Z" aria-label="Cuenta atrás para la salida de la carrera">
     <div><div class="flg" data-u="d" data-n="3"></div><span>DÍAS</span></div><div><div class="flg" data-u="h" data-n="2"></div><span>HORAS</span></div><div><div class="flg" data-u="m" data-n="2"></div><span>MIN</span></div><div><div class="flg" data-u="s" data-n="2"></div><span>SEG</span></div>
   </div>
@@ -148,15 +162,21 @@ footer{color:var(--muted);font-size:12px;padding-block:8px max(40px,calc(env(saf
   <button class="go" id="go" type="button">Ver por qué</button>
 </div></header>
 
-<main>
+<section class="org" id="origen"><div class="in">
+  <div class="sign"><h2>De dónde vienes?</h2></div>
+  <p class="lead">Elige y te enseñamos tu versión del plan.</p>
+  <div class="og"><button type="button" data-o="c"><b>Islas Canarias</b><small>VIENES EN AVIÓN</small></button><button type="button" data-o="p"><b>Península</b><small>VIENES EN COCHE, TREN O BUS</small></button></div>
+</div></section>
+
+<main id="main" hidden>
 <section id="aviso"><div class="in stack">
   <div class="pa" role="status"><span class="t">◉ AVISO POR MEGAFONÍA</span>
-    <p class="x">Se ruega a la persona que está leyendo esto que deje de hacer scroll y se presente en la puerta de embarque. Vuelo directo a la terreta.</p></div>
+    <p class="x" id="pax">Se ruega a la persona que está leyendo esto que deje de hacer scroll y se presente en la puerta de embarque. Vuelo directo a la terreta.</p></div>
 </div></section>
 
 <section><div class="in stack">
   <div class="sign"><span class="g">01</span><h2>Salidas</h2></div>
-  <p class="lead">Todo el mundo ha embarcado. Bueno, casi todo el mundo.</p>
+  <p class="lead" id="sbl">Todo el mundo ha embarcado. Bueno, casi todo el mundo.</p>
   <div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div>
 </div></section>
 
@@ -174,20 +194,14 @@ footer{color:var(--muted);font-size:12px;padding-block:8px max(40px,calc(env(saf
 </div></section>
 
 <section><div class="in stack">
-  <div class="sign"><span class="g">03</span><h2>¿Cuánto me cuesta?</h2></div>
+  <div class="sign"><span class="g">03</span><h2>Cuánto me cuesta?</h2></div>
   <p class="lead">Más barato que un finde cualquiera haciendo planes random.</p>
-  <div class="ticket"><div class="main">
-    <div class="top"><span>BILLETE · RESIDENTE</span><b>CHOLLO</b></div>
-    <div class="row"><span>Vuelo ida y vuelta<small>Con descuento de residente</small></span><b>≈ 32-37 €</b></div>
-    <div class="row"><span>Inscripción<small>Abre el 12 de diciembre</small></span><b>28 €</b></div>
-    <div class="row free"><span>Dormir y moverte*<small>Moverte, resuelto</small></span><b>0 €*</b></div>
-    <div class="row"><span>Vino, fiesta y croquetas<small>Bajo tu responsabilidad</small></span><b>?</b></div>
-  </div><div class="stub"><small>TOTAL</small><b>≈62 €</b><small>MÁS O MENOS</small><div class="bars" aria-hidden="true"></div></div></div>
+  <div class="ticket" id="tk"></div>
   <p class="fn">*Dormir lo cuadramos según cuántos seáis. Si no hay hueco para todos, os buscamos algo apañado y baratito.</p>
 </div></section>
 
 <section><div class="in stack">
-  <div class="sign"><span class="g">04</span><h2>¿Alguna excusa?</h2></div>
+  <div class="sign"><span class="g">04</span><h2>Alguna excusa?</h2></div>
   <div class="scan" id="scan">
     <div class="bar"><span>CONTROL DE SEGURIDAD · CARRIL EXCUSAS</span><span class="lights" aria-hidden="true"><i></i><i></i></span></div>
     <div class="scr"><span class="laser" aria-hidden="true"></span><span class="tagd">OBJETO DETECTADO</span><p class="q" id="q">“No estoy en forma”</p><span class="stamp" aria-hidden="true">RECHAZADA</span></div>
@@ -198,10 +212,10 @@ footer{color:var(--muted);font-size:12px;padding-block:8px max(40px,calc(env(saf
 
 <section><div class="in">
   <div class="board">
-    <span class="k">EMBARQUE ABIERTO</span>
-    <h2>¿Embarcas?</h2>
+    <span class="k" id="bk">EMBARQUE ABIERTO</span>
+    <h2 id="bh">Embarcas?</h2>
     <p>Escríbele a quien te ha mandado esto. Te pasa el plan completo y te guarda sitio.</p>
-    <div class="gate"><span>VUELO<b>TH 27</b></span><span>ASIENTO<b>EL TUYO</b></span><span>CIERRE<b>12 DIC</b></span></div>
+    <div class="gate"><span id="bg1">VUELO<b>TH 27</b></span><span>ASIENTO<b>EL TUYO</b></span><span>CIERRE<b>12 DIC</b></span></div>
   </div>
 </div></section>
 </main>
@@ -216,26 +230,47 @@ footer{color:var(--muted);font-size:12px;padding-block:8px max(40px,calc(env(saf
     const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};gs.forEach(g=>{const str=String(v[g.dataset.u]).padStart(+g.dataset.n,'0');[...g.children].forEach((c,i)=>{const ch=str[i];if(c.dataset.c!==ch){const first=c.dataset.c===undefined;c.dataset.c=ch;c.firstChild.textContent=ch;if(!first&&!reduce){c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl');}}});});}
   const gs=[...cd.querySelectorAll('.flg')];gs.forEach(g=>{for(let i=0;i<+g.dataset.n;i++){const c=document.createElement('div');c.className='fc';c.appendChild(document.createElement('i'));g.appendChild(c);}});
   tick();setInterval(tick,1000);
-  $('go').addEventListener('click',()=>$('aviso').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+  $('go').addEventListener('click',()=>$('origen').scrollIntoView({behavior:reduce?'auto':'smooth'}));
   // Panel de letras con una fila para ti
-  const ROWS=[{d:'VIE 9',p:'LPA → VLC'},{d:'SAB 10',p:'BTT'},{d:'SAB 10',p:'SENDERISMO'},{d:'DOM 11',p:'TRAIL 22K'},{d:'DOM 11',p:'SPRINTRAIL 14K'},{d:'LUN 12',p:'VLC → LPA'},{d:'???',p:'TU SIN EMBARCAR',you:1}];
+  const ROWS_C=[{d:'VIE 9',p:'LPA → VLC'},{d:'SAB 10',p:'BTT'},{d:'SAB 10',p:'SENDERISMO'},{d:'DOM 11',p:'TRAIL 22K'},{d:'DOM 11',p:'SPRINTRAIL 14K'},{d:'LUN 12',p:'VLC → LPA'},{d:'???',p:'TU SIN EMBARCAR',you:1}];
+  const ROWS_P=[{d:'VIE 9',p:'TU CASA → VLC'},{d:'SAB 10',p:'BTT'},{d:'SAB 10',p:'SENDERISMO'},{d:'DOM 11',p:'TRAIL 22K'},{d:'DOM 11',p:'SPRINTRAIL 14K'},{d:'DOM 11',p:'VLC → TU CASA'},{d:'???',p:'TU EN EL SOFA',you:1}];
+  let ROWS=ROWS_C,O=null;
   const sb=$('sb'),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';let tiles=[];
   function build(){sb.textContent='';tiles=[];const m=innerWidth<=700,n=22,tg=m?1:3,cg=m?7:10;
     const tw=Math.min(Math.floor((sb.clientWidth-(n-2)*tg-cg)/n),m?30:30);sb.style.setProperty('--tw',tw+'px');sb.style.setProperty('--tg',tg+'px');sb.style.setProperty('--cg',cg+'px');
-    const cols=[['DÍA','d',6],['VUELO / PRUEBA','p',16]];
+    const cols=[['DÍA','d',6],[O==='p'?'VIAJE / PRUEBA':'VUELO / PRUEBA','p',16]];
     const hr=document.createElement('div');hr.className='sbrow sbhead';cols.forEach(c=>{const e=document.createElement('div');e.className='sbcol';e.style.setProperty('--n',c[2]);e.textContent=c[0];hr.appendChild(e);});sb.appendChild(hr);
     ROWS.forEach(r=>{const row=document.createElement('div');row.className='sbrow'+(r.you?' you':'');row.setAttribute('role','row');
       cols.forEach(c=>{const col=document.createElement('div');col.className='sbcol';col.setAttribute('role','cell');col.setAttribute('aria-label',r[c[1]]);
         [...r[c[1]].padEnd(c[2]).slice(0,c[2])].forEach(ch=>{const t=document.createElement('span');t.className='tile'+(ch===' '?' e':'');t.setAttribute('aria-hidden','true');t.dataset.c=ch;t.textContent=ch;col.appendChild(t);tiles.push(t);});row.appendChild(col);});sb.appendChild(row);});}
   function flap(){if(reduce)return;tiles.forEach((t,k)=>{const c=t.dataset.c;if(c===' ')return;let i=0;const N=4+(k%7);const iv=setInterval(()=>{i++;t.textContent=i>=N?c:CH[Math.floor(Math.random()*CH.length)];if(i>=N)clearInterval(iv);},55);});}
-  build();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120);});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120);});
   let seen=false;new IntersectionObserver(es=>{if(es[0].isIntersecting){flap();seen=true;}}).observe(sb);
   setInterval(()=>{const r=sb.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)flap();},8000);
   // Control de excusas
-  const ex=[['No estoy en forma','Nadie lo está. Para eso existe el Sprintrail.'],['Es muy lejos','Menos de tres horas de avión. Menos que tu tiempo de pantalla de un martes.'],['Es caro','Unos 62 € con todo. Echa cuentas de tu último finde.'],['No tengo el mood','El mood llega solo en la fiesta de meta.'],['No conozco a nadie','Conoces a quien te ha mandado esto. Vas sobrado.'],['Las cuestas no son lo mío','Tranqui, las bajadas tampoco.'],['Me da pereza','Normal. Por eso hay fiesta al final.'],['Lo pienso','Piénsalo antes del 12 de diciembre, que las plazas vuelan.'],['No sé correr por el monte','Hay senderismo y nadie mira el reloj.'],['Ese finde no puedo','Aún no sabes qué haces ese finde. Ahora sí.']];
+  const EXC=[['No estoy en forma','Spoiler: nadie. Para eso está el Sprintrail de 14K.'],['Es muy lejos',{c:'Dos horas y media de avión. Un capítulo y medio de serie y ya.',p:'Pon un podcast. Llegas antes de que acabe el drama.'}],['Es caro',{c:'Unos 62 € con todo. Menos que tu última cena tranqui.',p:'28 € de inscripción. Lo que se va en Glovo un domingo malo.'}],['No tengo el mood','El mood se pilla en la fiesta de meta. Comprobado.'],['No conozco a nadie','Conoces a quien te ha pasado esto. Con eso vas sobrado.'],['Las cuestas no son lo mío','A nadie le gustan. Por eso se sufren en grupo.'],['Me da pereza','Pereza es ver las stories de los demás el lunes.'],['Me lo pienso','Piénsalo rápido, que el 12 de diciembre abren y vuelan.'],['No sé correr por el monte','Hay senderismo. Nadie mira tu ritmo, solo tus fotos.'],['Ese finde no puedo','Aún no sabes qué haces ese finde. Ahora sí.']];
+  const ex=EXC.map(e=>[e[0],typeof e[1]==='string'?e[1]:e[1].c]);
   let i=0;const scan=$('scan');
   $('exb').addEventListener('click',()=>{i=(i+1)%ex.length;scan.classList.remove('hit','run');void scan.offsetWidth;scan.classList.add('run');
     $('q').textContent='“'+ex[i][0]+'”';$('a').textContent='';$('exn').textContent=i+1;setTimeout(()=>{$('a').textContent=ex[i][1];scan.classList.add('hit');},reduce?0:550);});
+  function setEx(){EXC.forEach((e,k)=>{ex[k][1]=typeof e[1]==='string'?e[1]:e[1][O||'c'];});$('a').textContent=ex[i][1];}
+  // Origen: Canarias o Península
+  const TK={c:'<div class="main"><div class="top"><span>BILLETE · RESIDENTE</span><b>CHOLLO</b></div><div class="row"><span>Vuelo ida y vuelta<small>Con descuento de residente</small></span><b>≈ 32-37 €</b></div><div class="row"><span>Inscripción<small>Abre el 12 de diciembre</small></span><b>28 €</b></div><div class="row free"><span>Dormir y moverte*<small>Moverte, resuelto</small></span><b>0 €*</b></div><div class="row"><span>Vino, fiesta y croquetas<small>Bajo tu responsabilidad</small></span><b>?</b></div></div><div class="stub"><small>TOTAL</small><b>≈62 €</b><small>MÁS O MENOS</small><div class="bars" aria-hidden="true"></div></div>',
+    p:'<div class="main"><div class="top"><span>BILLETE · PENÍNSULA</span><b>CHOLLO</b></div><div class="row"><span>Inscripción<small>Abre el 12 de diciembre</small></span><b>28 €</b></div><div class="row"><span>Ida y vuelta<small>Coche, tren o bus. Depende de dónde vengas</small></span><b>Según</b></div><div class="row free"><span>Dormir y moverte*<small>Moverte, resuelto</small></span><b>0 €*</b></div><div class="row"><span>Vino, fiesta y croquetas<small>Bajo tu responsabilidad</small></span><b>?</b></div></div><div class="stub"><small>TOTAL</small><b>28 €</b><small>+ TU VIAJE</small><div class="bars" aria-hidden="true"></div></div>'};
+  const TX={c:{pax:'Se ruega a la persona que está leyendo esto que deje de hacer scroll y se presente en la puerta de embarque. Vuelo directo a la terreta.',sbl:'Todo el mundo ha embarcado. Bueno, casi todo el mundo.',bk:'EMBARQUE ABIERTO',bh:'Embarcas?',bg1:'VUELO<b>TH 27</b>'},
+    p:{pax:'Se ruega a la persona que está leyendo esto que deje de hacer scroll y se ponga en marcha. Destino: la terreta. Sin escalas.',sbl:'Todo el mundo está de camino. Bueno, casi todo el mundo.',bk:'SALIDA ABIERTA',bh:'Te vienes?',bg1:'DESDE<b>TU CASA</b>'}};
+  const obs=[...document.querySelectorAll('.og button')];
+  function setO(o,go){O=o;try{localStorage.setItem('vente-o',o);}catch(_){}obs.forEach(b=>b.classList.toggle('on',b.dataset.o===o));
+    ROWS=o==='p'?ROWS_P:ROWS_C;const t=TX[o];$('pax').textContent=t.pax;$('sbl').textContent=t.sbl;$('bk').textContent=t.bk;$('bh').textContent=t.bh;$('bg1').innerHTML=t.bg1;$('tk').innerHTML=TK[o];
+    $('main').hidden=false;document.querySelectorAll('.sign h2').forEach(fit);build();flap();setEx();
+    if(go)setTimeout(()=>$('aviso').scrollIntoView({behavior:reduce?'auto':'smooth'}),reduce?0:180);}
+  obs.forEach(b=>b.addEventListener('click',()=>setO(b.dataset.o,true)));
+  let so=null;try{so=localStorage.getItem('vente-o');}catch(_){}if(so==='c'||so==='p')setO(so,false);
+  // Títulos a dos colores (última palabra en amarillo) que caben en una línea
+  function tint(h){const t=h.textContent.trim(),k=t.lastIndexOf(' ');h.textContent='';const y=document.createElement('span');y.className='y';if(k<0){y.textContent=t;h.append(y);return;}h.append(t.slice(0,k+1));y.textContent=t.slice(k+1);h.append(y);}
+  function fit(h){h.style.fontSize='';const bx=h.parentElement.parentElement,cs=getComputedStyle(bx);const box=bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!h.offsetWidth||box<=0)return;let f=parseFloat(getComputedStyle(h).fontSize);while(h.offsetWidth>box&&f>13){f-=.5;h.style.fontSize=f+'px';}}
+  document.querySelectorAll('.sign h2').forEach(h=>{tint(h);fit(h);});
+  addEventListener('resize',()=>document.querySelectorAll('.sign h2').forEach(fit));document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.sign h2').forEach(fit));
   setTimeout(()=>scan.classList.add('hit'),300);
 })();
 </script>

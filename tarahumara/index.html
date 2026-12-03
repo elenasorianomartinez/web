@@ -130,6 +130,9 @@ nav a:active{background:#000;color:var(--y)}
 nav .logo{font:800 18px var(--display);letter-spacing:.04em;margin-right:6px;padding:3px 10px;background:#000;color:var(--y);text-decoration:none;border-radius:3px}
 
 /* ---------- Secciones ---------- */
+#plan{min-height:calc(100svh - var(--navh,46px) - 64px);box-sizing:border-box;display:grid;align-content:center}
+#plan>.in{width:100%;box-sizing:border-box}
+.dict+.dict{margin-top:6px}
 section{padding-block:30px;scroll-margin-top:var(--navh,calc(46px + env(safe-area-inset-top,0px)))}
 section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign{display:flex;justify-self:start;max-width:100%}
@@ -284,6 +287,12 @@ details.alt .note{color:#3d3500}
 .poster .links a{color:var(--y);background:#000;border-radius:99px;padding:9px 16px;font:700 16px var(--display);letter-spacing:.06em;text-decoration:none}
 
 /* Diccionario */
+.tr{grid-column:1/-1;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tr .va{font:800 clamp(16px,4.6vw,20px)/1 var(--display);text-transform:uppercase;color:var(--y)}
+.tr form{display:flex;gap:6px}
+.tr input{all:unset;box-sizing:border-box;flex:1;min-width:0;background:#1d1d20;border-radius:8px;padding:0 12px;height:44px;font:600 16px/1 var(--body);color:var(--fg)}
+.tr input::placeholder{color:var(--muted)}
+.tr button{all:unset;cursor:pointer;flex:none;background:var(--y);color:#000;border-radius:8px;padding:0 16px;height:44px;display:grid;place-items:center;font:800 16px/1 var(--display);letter-spacing:.08em}
 .dict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:108px;gap:6px}
 @media (min-width:640px){.dict{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:116px}}
 @media (min-width:960px){.dict{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -490,6 +499,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   <div class="sign"><span class="g">E5</span><h2 data-br="2">Valencià nivel paella sin chorizo</h2></div>
   <p class="note">Valenciano mínimo para no quedar de guiri peninsular. Toca una palabra para ver cuándo usarla.</p>
   <div class="dict" id="dict"></div>
+  <div class="dict"><div class="tr"><span class="va">Traductor de lo que sea</span><form id="trf"><input id="tri" type="text" enterkeyhint="go" autocomplete="off" placeholder="Escribe aquí" aria-label="Frase en castellano"><button type="submit">TRADUCIR</button></form></div></div>
 </div></section>
 
 <section class="s-dark"><div class="in">
@@ -611,7 +621,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   [0,5,10,15,20].forEach(k=>gr.appendChild(el('text',{x:X(k),y:288,'text-anchor':k?'middle':'start',class:'ax'},k+(k===20?' km':''))));
   const altAt=k=>{const f=k/KM*(ALT.length-1),i=Math.floor(f),t=f-i;return ALT[i]+(ALT[Math.min(i+1,ALT.length-1)]-ALT[i])*t;};
   const imax=ALT.indexOf(Math.max(...ALT));$('wps').appendChild(el('text',{x:X(kmOf(imax)),y:Y(ALT[imax])-12,'text-anchor':'middle',class:'wp'},'≈950 m'));
-  const moods=[[0,'Salida. Jorge y Gabri aún se hablan.'],[2.3,'Primera subida. ¿Quién eligió esto?'],[4,'Primer techo. Vistas top.'],[5,'Bajada. Tus rodillas opinan.'],[7.2,'Otra subida. Carla no elige bando.'],[9.8,'Respiro. No te acostumbres.'],[12.5,'Avituallamiento. Te quedas a vivir.'],[14,'Gabri negocia consigo mismo.'],[15.6,'Sigues subiendo. Sorpresa.'],[17.2,'El techo. Se oye a Nande.'],[18.8,'Desde aquí, todo baja.'],[21,'Se oye la xaranga. Disimula.'],[21.8,'META. Elena y Pipe, de fiesta.']];
+  const moods=[[0,'Salida. Jorge y Gabri aún se hablan.'],[2.3,'Primera subida. ¿Quién eligió esto?'],[4,'Primer techo. Vistas top.'],[5,'Bajada. Tus rodillas opinan.'],[7.2,'Otra subida. Nadie avisó.'],[9.8,'Respiro. No te acostumbres.'],[12.5,'Avituallamiento. Te quedas a vivir.'],[14,'Gabri negocia consigo mismo.'],[15.6,'Sigues subiendo. Sorpresa.'],[17.2,'El techo. Se oye a Nande.'],[18.8,'Desde aquí, todo baja.'],[21,'Se oye la xaranga. Disimula.'],[21.8,'META. Elena y Pipe, de fiesta.']];
   const prof=$('prof'),pl=$('pl'),pc=$('pc');
   function show(x){x=Math.max(X0,Math.min(X1,x));const k=(x-X0)/(X1-X0)*KM,a=altAt(k);pl.setAttribute('x1',x);pl.setAttribute('x2',x);pc.setAttribute('cx',x);pc.setAttribute('cy',Y(a));let m=moods[0][1];moods.forEach(o=>{if(k>=o[0])m=o[1];});$('rdk').textContent='km '+Math.round(k)+' · ≈'+Math.round(a/10)*10+' m';$('rdm').textContent=m;}
   const px=e=>{const r=prof.getBoundingClientRect();return (e.clientX-r.left)/r.width*640;};
@@ -645,7 +655,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const PER={r:['Zapatillas usadas, no de estreno','El domingo no se estrena nada','DOM 11','r'],v:['Decidir si corres de una vez','Que la carrera no espera y las plazas tampoco','12 DIC','r'],a:['Pancarta hecha','Y garganta para gritar 22 km seguidos','CARDIO','y'],l:['Confirmar que vienes','Estado actual: interrogante','¿?','r']};
   function applyWho(){const has=!!who;$('yo').hidden=!has;$('pli').hidden=!has;
     const p1=document.querySelector('[data-p1]'),p2=document.querySelector('[data-p2]');
-    const ph=$('planh');ph.textContent=has?'Cuál es el plan, '+WHO[who][0]+'?':'Cuál es el plan?';tint(ph);fitPill(ph);
+    const ph=$('planh');ph.textContent=has?'Cuál es el plan '+WHO[who][0]+'?':'Cuál es el plan?';if(has)ph.dataset.br='4';else delete ph.dataset.br;tint(ph);fitPill(ph);
     if(!has){p1&&(p1.textContent='Tú. Sí, tú.');p2&&(p2.textContent='Tú, pero con medalla');chk();return;}
     const [nm,rl]=WHO[who],it=PER[rl];$('yon').textContent=nm;$('plb').textContent=it[0];$('pls').textContent=it[1];const t=$('plt');t.textContent=it[2];t.className='s '+it[3];
     const pb=$('pli').querySelector('.ck');pb.dataset.k='p_'+who;let sv={};try{sv=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}pb.classList.toggle('on',!!sv[pb.dataset.k]);
@@ -661,6 +671,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   function fitMaps(){const art=document.querySelector('.maps');if(!art)return;const W=art.clientWidth;if(!W)return;const H=Math.min(W*1140/720,Math.max(innerHeight-250,W*1140/820));
     document.querySelectorAll('.map svg').forEach(sv=>{sv.style.height=H+'px';const vw=Math.min(820,W/H*1140);sv.setAttribute('viewBox',(820-vw)+' 60 '+vw+' 1140');});}
   addEventListener('resize',fitMaps);fitMaps();
+  $('trf').addEventListener('submit',e=>{e.preventDefault();const t=$('tri').value.trim();if(!t){$('tri').focus();return;}window.open('https://translate.google.com/?sl=es&tl=ca&op=translate&text='+encodeURIComponent(t),'_blank','noopener');});
   function chk(){const vis=cks.filter(b=>!b.closest('li').hidden),n=vis.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+vis.length+' LISTO';$('pbf').style.width=(n/vis.length*100)+'%';$('okb').hidden=n<vis.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
   cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));applyWho();
   // Ruta: botón ida / vuelta
