@@ -91,7 +91,8 @@ body.aboard .cover{display:none}
 .flg{display:flex;gap:3px;perspective:300px}
 .fc{width:var(--tw);height:calc(var(--tw) * 1.42);border-radius:5px;background:linear-gradient(180deg,#232327 0 50%,#1b1b1e 50%);position:relative;display:grid;place-items:center;font:800 calc(var(--tw) * 1.08)/1 var(--display);color:var(--y);font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
 .fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#0b0b0c}
-.fc i{font-style:normal;display:block;padding-top:.06em;transform-origin:50% 50%}
+.fc i{font-style:normal;display:block;line-height:1}
+@supports (text-box:trim-both cap alphabetic){.fc i{text-box:trim-both cap alphabetic}}
 .fc.fl i{animation:pkf .32s cubic-bezier(.2,.7,.3,1)}
 @keyframes pkf{0%{transform:rotateX(85deg);opacity:.2}100%{transform:none;opacity:1}}
 .peek .u span{font:700 11px/1 var(--display);letter-spacing:.18em;color:var(--muted)}
@@ -532,7 +533,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // La cuenta atrás ocupa justo el ancho de TARAHUMARA
   const h1=document.querySelector('.hero h1');
   const setNavH=()=>{const n=document.querySelector('#inside nav')||document.querySelector('nav');if(n&&n.offsetHeight)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');};setNavH();addEventListener('resize',setNavH);
-  function alignGate(){const l=document.querySelector('.hero .cdl'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w)g.style.maxWidth=Math.round(w)+'px';}
+  function alignGate(){const l=document.querySelector('.hero h1'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w)g.style.maxWidth=Math.round(w)+'px';}
   addEventListener('resize',alignGate);if(document.fonts)document.fonts.ready.then(alignGate);setTimeout(alignGate,0);
   function alignCd(){const rg=document.createRange();rg.selectNodeContents(h1);const w=rg.getBoundingClientRect().width;if(w){cd.style.width=Math.round(w)+'px';cd.style.maxWidth='none';cd.style.setProperty('--tw',Math.min(64,Math.floor((w-3*12-5*3)/9))+'px');}}
   alignCd();addEventListener('resize',alignCd);if(document.fonts)document.fonts.ready.then(alignCd);
