@@ -43,7 +43,8 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .brdh{font:700 13px/1 var(--display);letter-spacing:.18em;color:var(--muted);animation:bl 1.6s steps(1) infinite}
 body.brd-on{overflow:hidden}
 .who{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(200px + env(safe-area-inset-top,0px)) 16px calc(200px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
-.who[hidden]{display:none}.who.out{opacity:0;pointer-events:none}
+.who[hidden]{display:none}
+body.who-on>#top,body.who-on>#inside,body.who-on>#brd{visibility:hidden}.who.out{opacity:0;pointer-events:none}
 .who .wi{width:100%;max-width:520px;display:grid;gap:22px}
 .who .sign{justify-self:center}
 .who .wh{font:700 13px/1.2 var(--display);letter-spacing:.14em;color:var(--muted);text-align:center;text-transform:uppercase;margin-top:-8px}
@@ -57,9 +58,9 @@ body.brd-on{overflow:hidden}
 .wp small{font:700 clamp(10px,2.9vw,12px)/1 var(--display);letter-spacing:.08em;color:var(--muted);white-space:nowrap;margin-top:-3px}
 .wp:focus-visible .av::after,.wp.sel .av::after{box-shadow:inset 0 0 0 3px var(--y)}
 .wp.sel .av{transform:scale(1.08)}.wp.sel b{color:var(--y)}
-.yo{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 16px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.yo{margin-bottom:-6px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 16px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
 .yo span{color:var(--muted)}.yo span b{color:var(--fg)}
-.yo button{all:unset;cursor:pointer;font:800 13px/1 var(--display);letter-spacing:.12em;color:var(--y);padding:8px 0}
+.yo button{all:unset;cursor:pointer;font:800 13px/1 var(--display);letter-spacing:.12em;color:var(--y);padding:4px 0}
 
 .sb{width:100%;max-width:1040px;margin:0 auto}
 .sbgrid{display:grid;gap:6px;--tw:14px;justify-content:center}
@@ -132,7 +133,7 @@ nav .logo{font:800 18px var(--display);letter-spacing:.04em;margin-right:6px;pad
 /* ---------- Secciones ---------- */
 #plan{min-height:calc(100svh - var(--navh,46px) - 64px);box-sizing:border-box;display:grid;align-content:center}
 #plan>.in{width:100%;box-sizing:border-box}
-.dict+.dict{margin-top:6px}
+.dict+.dict{margin-top:-12px;grid-auto-rows:auto}
 section{padding-block:44px 30px;scroll-margin-top:var(--navh,calc(46px + env(safe-area-inset-top,0px)))}
 section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign{display:flex;justify-self:start;max-width:100%}
@@ -292,6 +293,9 @@ details.alt .note{color:#3d3500}
 .tr form{display:flex;gap:6px}
 .tr input{all:unset;box-sizing:border-box;flex:1;min-width:0;background:#1d1d20;border-radius:8px;padding:0 12px;height:44px;font:600 16px/1 var(--body);color:var(--fg)}
 .tr input::placeholder{color:var(--muted)}
+.tr .out{font:800 clamp(18px,5vw,22px)/1.15 var(--display);color:var(--fg);min-height:0}
+.tr .out:empty{display:none}
+.tr .out.wait{color:var(--muted)}
 .tr button{all:unset;cursor:pointer;flex:none;background:var(--y);color:#000;border-radius:8px;padding:0 16px;height:44px;display:grid;place-items:center;font:800 16px/1 var(--display);letter-spacing:.08em}
 .dict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:108px;gap:6px}
 @media (min-width:640px){.dict{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:116px}}
@@ -499,7 +503,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   <div class="sign"><span class="g">E5</span><h2 data-br="2">Valencià nivel paella sin chorizo</h2></div>
   <p class="note">Valenciano mínimo para no quedar de guiri peninsular. Toca una palabra para ver cuándo usarla.</p>
   <div class="dict" id="dict"></div>
-  <div class="dict"><div class="tr"><span class="va">Traductor de lo que sea</span><form id="trf"><input id="tri" type="text" enterkeyhint="go" autocomplete="off" placeholder="Escribe aquí" aria-label="Frase en castellano"><button type="submit">TRADUCIR</button></form></div></div>
+  <div class="dict"><div class="tr"><span class="va">Traductor al valencià</span><form id="trf"><input id="tri" type="text" enterkeyhint="go" autocomplete="off" placeholder="Escribe aquí" aria-label="Frase en castellano"><button type="submit">TRADUCIR</button></form><p class="out" id="tro" aria-live="polite"></p></div></div>
 </div></section>
 
 <section id="invitar" class="s-dark"><div class="in">
@@ -547,8 +551,8 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const WHO={jorge:['Jorge','r'],gabri:['Gabri','r'],carla:['Carla','r'],victor:['Víctor','v'],nande:['Nande','a'],elena:['Elena','a'],pipe:['Pipe','a'],lea:['Lea','l']};
   let who=null;try{who=localStorage.getItem('fda-who');}catch(_){}if(!WHO[who])who=null;
   const whoEl=$('who');let whoThen=null;
-  let whoY=0;function openWho(then){whoY=scrollY;window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(fitAll);whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('brd-on');}
-  function closeWho(){whoEl.classList.add('out');setTimeout(()=>{whoEl.hidden=true;},reduce?0:320);if(!whoThen){document.body.classList.remove('brd-on');window.scrollTo({top:whoY,left:0,behavior:'instant'});}const t=whoThen;whoThen=null;t&&t();}
+  let whoY=0;function openWho(then){whoY=scrollY;window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(fitAll);whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('who-on');document.body.classList.add('brd-on');}
+  function closeWho(){document.body.classList.remove('who-on');whoEl.classList.add('out');setTimeout(()=>{whoEl.hidden=true;},reduce?0:320);if(!whoThen){document.body.classList.remove('brd-on');window.scrollTo({top:whoY,left:0,behavior:'instant'});}const t=whoThen;whoThen=null;t&&t();}
   document.querySelectorAll('.wp').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();who=b.dataset.w;try{localStorage.setItem('fda-who',who);}catch(_){}document.querySelectorAll('.wp').forEach(x=>x.classList.toggle('sel',x===b));applyWho();setTimeout(closeWho,reduce?0:380);}));
   function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;if(whoEl.hidden){openWho(goPlan);return;}goPlan();}
   function goPlan(){if(brd.hidden||brd.classList.contains('out'))return;requestAnimationFrame(()=>{fitMaps();fitAll();});document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
@@ -671,7 +675,9 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   function fitMaps(){const art=document.querySelector('.maps');if(!art)return;const W=art.clientWidth;if(!W)return;const H=Math.min(W*1140/720,Math.max(innerHeight-250,W*1140/820));
     document.querySelectorAll('.map svg').forEach(sv=>{sv.style.height=H+'px';const vw=Math.min(820,W/H*1140);sv.setAttribute('viewBox',(820-vw)+' 60 '+vw+' 1140');});}
   addEventListener('resize',fitMaps);fitMaps();
-  $('trf').addEventListener('submit',e=>{e.preventDefault();const t=$('tri').value.trim();if(!t){$('tri').focus();return;}window.open('https://translate.google.com/?sl=es&tl=ca&op=translate&text='+encodeURIComponent(t),'_blank','noopener');});
+  $('trf').addEventListener('submit',async e=>{e.preventDefault();const t=$('tri').value.trim(),o=$('tro');if(!t){$('tri').focus();return;}$('tri').blur();o.className='out wait';o.textContent='Traduint…';
+    try{const r=await fetch('https://www.apertium.org/apy/translate?langpair=spa|cat_valencia&markUnknown=no&q='+encodeURIComponent(t));const j=await r.json();const v=j&&j.responseData&&j.responseData.translatedText;if(!v)throw 0;o.className='out';o.textContent=v;}
+    catch(_){o.className='out wait';o.textContent='Ara mateix no va. Torna a provar en un moment.';}});
   function chk(){const vis=cks.filter(b=>!b.closest('li').hidden),n=vis.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+vis.length+' LISTO';$('pbf').style.width=(n/vis.length*100)+'%';$('okb').hidden=n<vis.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
   cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));applyWho();
   // Ruta: botón ida / vuelta
