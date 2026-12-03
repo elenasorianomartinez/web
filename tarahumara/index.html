@@ -289,7 +289,7 @@ details.alt .note{color:#3d3500}
 .inv p{margin:0;font:700 16px/1.25 var(--display)}
 .inv .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .inv a,.inv button{background:#000;color:var(--y);border:0;border-radius:99px;padding:10px 14px 9px;font:700 14px/1 var(--display);letter-spacing:.08em;text-decoration:none;cursor:pointer}
-.inv button{background:transparent;color:#000;box-shadow:inset 0 0 0 2px #000}
+.inv #wa{background:transparent;color:#000;box-shadow:inset 0 0 0 2px #000}
 .inv .is{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
 .inv .is b{font:800 40px/1 var(--display)}
 .inv .is small{font:700 10px/1.2 var(--display);letter-spacing:.14em;opacity:.7}
@@ -472,7 +472,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     <span class="ik">PASE DE ACOMPAÑANTE</span>
     <h3>¿Falta alguien?</h3>
     <p>Mándale la invitación. Lleva el plan y las cuentas, pero nada de esta web.</p>
-    <div class="btns"><a href="../vente/" target="_blank" rel="noopener">VER INVITACIÓN</a><button type="button" id="copy">COPIAR ENLACE</button></div>
+    <div class="btns"><a href="../vente/" target="_blank" rel="noopener">VER INVITACIÓN</a><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">MANDAR POR WHATSAPP</a></div>
   </div><div class="is"><b>+1</b><small>PLAZAS<br>LIBRES</small></div></div>
 </div></section>
 
@@ -636,7 +636,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const avisos=['Se ruega a los pasajeros que no han entrenado que se dirijan a la puerta del Sprintrail.','Último aviso para quien dijo "este año sí entreno". Su vuelo sale sin usted.','Pasajero con batería social al 3 %: le esperamos igualmente en la fiesta de meta.','Se informa de que la bajada técnica no es un buen sitio para grabar stories.','Recordamos que el vino de la bolsa del corredor no se abre antes del km 22.','Embarque prioritario para los que traen las zapatillas ya estrenadas.','Se ha encontrado una excusa abandonada en la puerta B2. Su dueño puede pasar a recogerla.'];
   let ai=0;$('pab').addEventListener('click',()=>{ai=(ai+1)%avisos.length;$('pa').textContent=avisos[ai];});
   // Copiar enlace de invitación
-  $('copy').addEventListener('click',async()=>{const u=new URL(document.querySelector('.inv a').getAttribute('href'),location.href).href;try{await navigator.clipboard.writeText(u);$('copy').textContent='COPIADO ✓';}catch(_){$('copy').textContent='MANTÉN PULSADO EL OTRO BOTÓN';}setTimeout(()=>$('copy').textContent='COPIAR ENLACE',2500);});
+  { const u=new URL(document.querySelector('.inv a').getAttribute('href'),location.href).href; $('wa').href='https://wa.me/?text='+encodeURIComponent('¿Te vienes al Tarahumara? Mira esto: '+u); }
 })();
 </script>
 </body>
