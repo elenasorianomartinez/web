@@ -49,10 +49,13 @@ body.brd-on{overflow:hidden}
 .who .wh{font:700 13px/1.2 var(--display);letter-spacing:.14em;color:var(--muted);text-align:center;text-transform:uppercase;margin-top:-8px}
 .wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px}
 .wp{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;justify-items:center;gap:8px;min-width:0}
-.wp .av{width:100%;aspect-ratio:1;border-radius:50%;background:#1b1b1e center/cover no-repeat;box-shadow:inset 0 0 0 2px #2c2c31;transition:box-shadow .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.wp .av{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:#1b1b1e;overflow:hidden;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.wp .av::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px #2c2c31;transition:box-shadow .2s}
+.wp .av img{position:absolute;left:-6%;top:-4%;width:112%;height:112%;object-fit:contain;transition:opacity .25s ease}
+.wp .av img+img{opacity:0}.wp.sel .av img{opacity:0}.wp.sel .av img+img{opacity:1}
 .wp b{font:800 clamp(15px,4.4vw,19px)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .wp small{font:700 clamp(10px,2.9vw,12px)/1 var(--display);letter-spacing:.08em;color:var(--muted);white-space:nowrap;margin-top:-3px}
-.wp:focus-visible .av,.wp.sel .av{box-shadow:inset 0 0 0 3px var(--y)}
+.wp:focus-visible .av::after,.wp.sel .av::after{box-shadow:inset 0 0 0 3px var(--y)}
 .wp.sel .av{transform:scale(1.08)}.wp.sel b{color:var(--y)}
 .yo{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 16px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
 .yo span{color:var(--muted)}.yo span b{color:var(--fg)}
@@ -131,9 +134,9 @@ section{padding-block:30px;scroll-margin-top:var(--navh,calc(46px + env(safe-are
 section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign{display:flex;justify-self:start;max-width:100%}
 .sign .g{display:none}
-.sign h2{background:var(--y);color:#000;font:800 clamp(19px,5.4vw,24px)/1 var(--display);letter-spacing:.07em;text-transform:uppercase;padding:9px 18px 7px;border-radius:99px;white-space:nowrap}
-#dicc .sign h2{font-size:clamp(15px,4.8vw,24px)}
-@supports (text-box:trim-both cap alphabetic){.sign h2{text-box:trim-both cap alphabetic;padding:13px 20px}}
+.sign h2{color:var(--fg);font:900 clamp(34px,10.5vw,50px)/.9 var(--display);letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;margin:0}
+.sign h2 .y{color:var(--y)}
+@supports (text-box:trim-both cap alphabetic){.sign h2{text-box:trim-both cap alphabetic}}
 .sign .ar{display:none}
 .note{color:var(--muted);font-size:13px;margin:0}
 .s-dark{background:var(--bg)}
@@ -167,7 +170,7 @@ section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .day li span{font:600 21px/1.12 var(--display);color:var(--fg)}
 .day li small{display:block;font:500 16px/1.2 var(--display);color:var(--muted);margin-top:3px}
 .day.race li time{background:#000;color:var(--y)}.day.race li span{color:#000}.day.race li small{color:rgba(0,0,0,.62)}
-.sign+.plan-hint,.sign+.pass-hint,.sign+.note{margin-top:-8px;line-height:1.2}
+.sign+.plan-hint,.sign+.pass-hint,.sign+.note{margin-top:-6px;line-height:1.2}
 .plan-hint{font:700 11px var(--mono);color:var(--muted);letter-spacing:.1em}
 
 /* Vuelos: tarjetas de embarque */
@@ -369,7 +372,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   </button>
 </div></header>
 
-<div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>¿Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
+<div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>¿Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"><img src="caras/jorge-t.webp" alt="" decoding="async"><img src="caras/jorge-c.webp" alt="" decoding="async"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"><img src="caras/gabri-t.webp" alt="" decoding="async"><img src="caras/gabri-c.webp" alt="" decoding="async"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"><img src="caras/carla-t.webp" alt="" decoding="async"><img src="caras/carla-c.webp" alt="" decoding="async"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"><img src="caras/victor-t.webp" alt="" decoding="async"><img src="caras/victor-c.webp" alt="" decoding="async"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"><img src="caras/nande-t.webp" alt="" decoding="async"><img src="caras/nande-c.webp" alt="" decoding="async"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"><img src="caras/elena-t.webp" alt="" decoding="async"><img src="caras/elena-c.webp" alt="" decoding="async"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"><img src="caras/pipe-t.webp" alt="" decoding="async"><img src="caras/pipe-c.webp" alt="" decoding="async"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"><img src="caras/lea-t.webp" alt="" decoding="async"><img src="caras/lea-c.webp" alt="" decoding="async"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
 <div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="brdh">TOCA PARA CONTINUAR</span></div></div>
 
 <div id="inside">
@@ -531,11 +534,11 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const WHO={jorge:['Jorge','r'],gabri:['Gabri','r'],carla:['Carla','r'],victor:['Víctor','v'],nande:['Nande','a'],elena:['Elena','a'],pipe:['Pipe','a'],lea:['Lea','l']};
   let who=null;try{who=localStorage.getItem('fda-who');}catch(_){}if(!WHO[who])who=null;
   const whoEl=$('who');let whoThen=null;
-  function openWho(then){whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('brd-on');}
+  function openWho(then){requestAnimationFrame(fitAll);whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('brd-on');}
   function closeWho(){whoEl.classList.add('out');setTimeout(()=>{whoEl.hidden=true;},reduce?0:320);if(!whoThen)document.body.classList.remove('brd-on');const t=whoThen;whoThen=null;t&&t();}
   document.querySelectorAll('.wp').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();who=b.dataset.w;try{localStorage.setItem('fda-who',who);}catch(_){}document.querySelectorAll('.wp').forEach(x=>x.classList.toggle('sel',x===b));applyWho();setTimeout(closeWho,reduce?0:380);}));
   function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;if(whoEl.hidden){openWho(goPlan);return;}goPlan();}
-  function goPlan(){if(brd.hidden||brd.classList.contains('out'))return;requestAnimationFrame(()=>{fitMaps();fitPill($('planh'));});document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
+  function goPlan(){if(brd.hidden||brd.classList.contains('out'))return;requestAnimationFrame(()=>{fitMaps();fitAll();});document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
   $('embark').addEventListener('click',embark);brd.addEventListener('click',toPlan);
   addEventListener('keydown',e=>{if(!brd.hidden&&whoEl.hidden&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();toPlan();}});
   // Al recargar siempre se vuelve a la portada
@@ -639,14 +642,17 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const PER={r:['Zapatillas usadas, no de estreno','El domingo no se estrena nada','DOM 11','r'],v:['Decidir si corres de una vez','Que la carrera no espera y las plazas tampoco','12 DIC','r'],a:['Pancarta hecha','Y garganta para gritar 22 km seguidos','CARDIO','y'],l:['Confirmar que vienes','Estado actual: interrogante','¿?','r']};
   function applyWho(){const has=!!who;$('yo').hidden=!has;$('pli').hidden=!has;
     const p1=document.querySelector('[data-p1]'),p2=document.querySelector('[data-p2]');
-    const ph=$('planh');ph.textContent=has?'¿Cuál es el plan, '+WHO[who][0]+'?':'¿Cuál es el plan?';fitPill(ph);
+    const ph=$('planh');ph.textContent=has?'¿Cuál es el plan, '+WHO[who][0]+'?':'¿Cuál es el plan?';tint(ph);fitPill(ph);
     if(!has){p1&&(p1.textContent='Tú. Sí, tú.');p2&&(p2.textContent='Tú, pero con medalla');chk();return;}
     const [nm,rl]=WHO[who],it=PER[rl];$('yon').textContent=nm;$('plb').textContent=it[0];$('pls').textContent=it[1];const t=$('plt');t.textContent=it[2];t.className='s '+it[3];
     const pb=$('pli').querySelector('.ck');pb.dataset.k='p_'+who;let sv={};try{sv=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}pb.classList.toggle('on',!!sv[pb.dataset.k]);
     p1&&(p1.textContent=nm+'. Sí, tú.');p2&&(p2.textContent=rl==='a'?nm+', sin voz':nm+', pero con medalla');chk();}
   $('yoc').addEventListener('click',()=>openWho(null));
-  function fitPill(h){h.style.fontSize='';const box=h.parentElement.parentElement.clientWidth;if(!box)return;let f=parseFloat(getComputedStyle(h).fontSize);while(h.offsetWidth>box&&f>13){f-=.5;h.style.fontSize=f+'px';}}
-  addEventListener('resize',()=>fitPill($('planh')));
+  function tint(h){const t=h.textContent.trim();const i=t.lastIndexOf(' ');h.textContent='';if(i<0){const y=document.createElement('span');y.className='y';y.textContent=t;h.append(y);return;}h.append(t.slice(0,i+1));const y=document.createElement('span');y.className='y';y.textContent=t.slice(i+1);h.append(y);}
+  function fitAll(){document.querySelectorAll('.sign h2').forEach(fitPill);}
+  document.querySelectorAll('.sign h2').forEach(tint);
+  function fitPill(h){h.style.fontSize='';const rh=h.closest('.rhead');const bx=rh||h.parentElement.parentElement,cs=getComputedStyle(bx);let box=bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(rh){const sg=rh.querySelector('.seg');box-=sg.offsetWidth+10;}if(!box||box<0)return;let f=parseFloat(getComputedStyle(h).fontSize);while(h.offsetWidth>box&&f>13){f-=.5;h.style.fontSize=f+'px';}}
+  addEventListener('resize',fitAll);document.fonts&&document.fonts.ready.then(fitAll);
   // Mapas: rellenan la caja sin bandas a los lados
   function fitMaps(){const art=document.querySelector('.maps');if(!art)return;const W=art.clientWidth;if(!W)return;const H=Math.min(W*1140/720,Math.max(innerHeight-250,W*1140/820));
     document.querySelectorAll('.map svg').forEach(sv=>{sv.style.height=H+'px';const vw=Math.min(820,W/H*1140);sv.setAttribute('viewBox',(820-vw)+' 60 '+vw+' 1140');});}
