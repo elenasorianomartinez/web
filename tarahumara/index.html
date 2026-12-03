@@ -136,6 +136,9 @@ section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign .g{display:none}
 .sign h2{color:var(--fg);font:900 clamp(34px,10.5vw,50px)/.9 var(--display);letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;margin:0}
 .sign h2 .y{color:var(--y)}
+.sign h2[data-br]{line-height:.86}
+@supports (text-box:trim-both cap alphabetic){.sign h2[data-br]{line-height:.98}}
+.sign h2 .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
 @supports (text-box:trim-both cap alphabetic){.sign h2{text-box:trim-both cap alphabetic}}
 .sign .ar{display:none}
 .note{color:var(--muted);font-size:13px;margin:0}
@@ -372,7 +375,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   </button>
 </div></header>
 
-<div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>¿Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"><img src="caras/jorge-t.webp?v=3" alt="" decoding="async"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"><img src="caras/gabri-t.webp?v=3" alt="" decoding="async"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"><img src="caras/carla-t.webp?v=3" alt="" decoding="async"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"><img src="caras/victor-t.webp?v=3" alt="" decoding="async"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"><img src="caras/nande-t.webp?v=3" alt="" decoding="async"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"><img src="caras/elena-t.webp?v=3" alt="" decoding="async"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"><img src="caras/pipe-t.webp?v=3" alt="" decoding="async"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"><img src="caras/lea-t.webp?v=3" alt="" decoding="async"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
+<div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"><img src="caras/jorge-t.webp?v=3" alt="" decoding="async"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"><img src="caras/gabri-t.webp?v=3" alt="" decoding="async"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"><img src="caras/carla-t.webp?v=3" alt="" decoding="async"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"><img src="caras/victor-t.webp?v=3" alt="" decoding="async"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"><img src="caras/nande-t.webp?v=3" alt="" decoding="async"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"><img src="caras/elena-t.webp?v=3" alt="" decoding="async"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"><img src="caras/pipe-t.webp?v=3" alt="" decoding="async"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"><img src="caras/lea-t.webp?v=3" alt="" decoding="async"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
 <div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="brdh">TOCA PARA CONTINUAR</span></div></div>
 
 <div id="inside">
@@ -383,7 +386,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></nav>
 
 <section id="plan" class="s-dark"><div class="in">
-  <div class="sign"><span class="g">A1</span><h2 id="planh">¿Cuál es el plan?</h2></div>
+  <div class="sign"><span class="g">A1</span><h2 id="planh">Cuál es el plan?</h2></div>
   <span class="plan-hint">TOCA UN DÍA PARA VERLO</span>
   <div class="days" id="days">
     <article class="day on"><button type="button" aria-expanded="true"><span class="dn">Vie</span><span class="dd">9</span><span class="tg">LLEGADA</span></button><ul>
@@ -484,7 +487,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></section>
 
 <section id="dicc" class="s-dark"><div class="in">
-  <div class="sign"><span class="g">E5</span><h2>Valencià nivel paella sin chorizo</h2></div>
+  <div class="sign"><span class="g">E5</span><h2 data-br="2">Valencià nivel paella sin chorizo</h2></div>
   <p class="note">Valenciano mínimo para no quedar de guiri peninsular. Toca una palabra para ver cuándo usarla.</p>
   <div class="dict" id="dict"></div>
 </div></section>
@@ -498,7 +501,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></section>
 
 <section id="invitar" class="s-dark"><div class="in">
-  <div class="sign"><span class="g">+1</span><h2>¿Falta alguien?</h2></div>
+  <div class="sign"><span class="g">+1</span><h2>Falta alguien?</h2></div>
   <div class="inv"><div class="im">
     <span class="ik">PASE DE ACOMPAÑANTE</span>
     <p>Mándale la invitación. Lleva el plan y las cuentas, pero nada de esta web.</p>
@@ -507,7 +510,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></section>
 
 <section id="checklist" class="s-dark"><div class="in">
-  <div class="sign"><span class="g">G7</span><h2>¿Lo tenéis todo?</h2></div>
+  <div class="sign"><span class="g">G7</span><h2>Lo tenéis todo?</h2></div>
   <div class="pre"><div class="yo" id="yo" hidden><span>PASAJERO: <b id="yon"></b></span><button type="button" id="yoc">CAMBIAR</button></div><div class="pbar"><span id="pbt">0/5 LISTO</span><i><b id="pbf"></b></i></div>
   <ul class="chk" id="chk">
     <li><button type="button" class="ck" data-k="0" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Inscribirse</b><small>Trail, Sprintrail, BTT o combinada. 28 € y plazas limitadas</small></span><span class="s r">12 DIC</span></button></li>
@@ -642,14 +645,15 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const PER={r:['Zapatillas usadas, no de estreno','El domingo no se estrena nada','DOM 11','r'],v:['Decidir si corres de una vez','Que la carrera no espera y las plazas tampoco','12 DIC','r'],a:['Pancarta hecha','Y garganta para gritar 22 km seguidos','CARDIO','y'],l:['Confirmar que vienes','Estado actual: interrogante','¿?','r']};
   function applyWho(){const has=!!who;$('yo').hidden=!has;$('pli').hidden=!has;
     const p1=document.querySelector('[data-p1]'),p2=document.querySelector('[data-p2]');
-    const ph=$('planh');ph.textContent=has?'¿Cuál es el plan, '+WHO[who][0]+'?':'¿Cuál es el plan?';tint(ph);fitPill(ph);
+    const ph=$('planh');ph.textContent=has?'Cuál es el plan, '+WHO[who][0]+'?':'Cuál es el plan?';tint(ph);fitPill(ph);
     if(!has){p1&&(p1.textContent='Tú. Sí, tú.');p2&&(p2.textContent='Tú, pero con medalla');chk();return;}
     const [nm,rl]=WHO[who],it=PER[rl];$('yon').textContent=nm;$('plb').textContent=it[0];$('pls').textContent=it[1];const t=$('plt');t.textContent=it[2];t.className='s '+it[3];
     const pb=$('pli').querySelector('.ck');pb.dataset.k='p_'+who;let sv={};try{sv=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}pb.classList.toggle('on',!!sv[pb.dataset.k]);
     p1&&(p1.textContent=nm+'. Sí, tú.');p2&&(p2.textContent=rl==='a'?nm+', sin voz':nm+', pero con medalla');chk();}
   $('yoc').addEventListener('click',()=>openWho(null));
-  function tint(h){const t=h.textContent.trim();const i=t.lastIndexOf(' ');h.textContent='';if(i<0){const y=document.createElement('span');y.className='y';y.textContent=t;h.append(y);return;}h.append(t.slice(0,i+1));const y=document.createElement('span');y.className='y';y.textContent=t.slice(i+1);h.append(y);}
-  function fitAll(){document.querySelectorAll('.sign h2').forEach(fitPill);}
+  function tint(h){const t=h.textContent.trim();if(h.dataset.br){const w=t.split(/\s+/),k=+h.dataset.br;h.textContent='';h.append(w.slice(0,k).join(' '),document.createElement('br'),w.slice(k,-1).join(' ')+' ');const y=document.createElement('span');y.className='y';y.textContent=w[w.length-1];h.append(y);return;}const i=t.lastIndexOf(' ');h.textContent='';if(i<0){const y=document.createElement('span');y.className='y';y.textContent=t;h.append(y);return;}h.append(t.slice(0,i+1));const y=document.createElement('span');y.className='y';y.textContent=t.slice(i+1);h.append(y);}
+  function alignSeg(){const rh=document.querySelector('.rhead');if(!rh)return;const h=rh.querySelector('h2'),sg=rh.querySelector('.seg');if(!h.offsetWidth)return;let pr=h.querySelector('.bl');if(!pr){pr=document.createElement('i');pr.className='bl';pr.setAttribute('aria-hidden','true');h.append(pr);}sg.style.marginBottom='0px';const d=h.getBoundingClientRect().bottom-pr.getBoundingClientRect().bottom;sg.style.marginBottom=Math.max(0,Math.round(d*2)/2)+'px';}
+  function fitAll(){document.querySelectorAll('.sign h2').forEach(fitPill);alignSeg();}
   document.querySelectorAll('.sign h2').forEach(tint);
   function fitPill(h){h.style.fontSize='';const rh=h.closest('.rhead');const bx=rh||h.parentElement.parentElement,cs=getComputedStyle(bx);let box=bx.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(rh){const sg=rh.querySelector('.seg');box-=sg.offsetWidth+10;}if(!box||box<0)return;let f=parseFloat(getComputedStyle(h).fontSize);while(h.offsetWidth>box&&f>13){f-=.5;h.style.fontSize=f+'px';}}
   addEventListener('resize',fitAll);document.fonts&&document.fonts.ready.then(fitAll);
