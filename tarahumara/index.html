@@ -36,7 +36,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cdx b{font:800 clamp(40px,12vw,72px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
 .cdx span{font:700 12px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
 .cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y);margin-bottom:8px}
-.brd{position:fixed;inset:0;z-index:60;background:#000;display:grid;align-content:center;cursor:pointer;opacity:1;transition:opacity .3s ease;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.brd{position:fixed;left:0;right:0;top:-120px;bottom:-120px;z-index:60;background:#000;display:grid;align-content:center;cursor:pointer;opacity:1;transition:opacity .3s ease;padding-top:calc(120px + env(safe-area-inset-top,0px));padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .brd[hidden]{display:none}.brd.out{opacity:0;pointer-events:none}
 .brd .in{display:grid;gap:26px;justify-items:center;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
 .brd .sb{width:100%}
@@ -510,7 +510,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const $ = id => document.getElementById(id);
   // Portada / embarque
   const brd=$('brd');
-  function embark(){document.body.classList.remove('at-cover');document.body.classList.add('brd-on');brd.classList.remove('out');brd.hidden=false;}
+  function embark(){window.scrollTo({top:0,left:0,behavior:'instant'});document.body.classList.remove('at-cover');document.body.classList.add('brd-on');brd.classList.remove('out');brd.hidden=false;}
   function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
   $('embark').addEventListener('click',embark);brd.addEventListener('click',toPlan);
   addEventListener('keydown',e=>{if(!brd.hidden&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();toPlan();}});
