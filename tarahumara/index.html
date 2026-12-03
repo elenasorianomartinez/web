@@ -42,6 +42,22 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .brd .sb{width:100%}
 .brdh{font:700 13px/1 var(--display);letter-spacing:.18em;color:var(--muted);animation:bl 1.6s steps(1) infinite}
 body.brd-on{overflow:hidden}
+.who{position:fixed;left:0;right:0;top:-120px;bottom:-120px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(120px + env(safe-area-inset-top,0px)) 16px calc(120px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
+.who[hidden]{display:none}.who.out{opacity:0;pointer-events:none}
+.who .wi{width:100%;max-width:520px;display:grid;gap:22px}
+.who .sign{justify-self:center}
+.who .wh{font:700 13px/1.2 var(--display);letter-spacing:.14em;color:var(--muted);text-align:center;text-transform:uppercase;margin-top:-8px}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px}
+.wp{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;justify-items:center;gap:8px;min-width:0}
+.wp .av{width:100%;aspect-ratio:1;border-radius:50%;background:#1b1b1e center/cover no-repeat;box-shadow:inset 0 0 0 2px #2c2c31;transition:box-shadow .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.wp b{font:800 clamp(15px,4.4vw,19px)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.wp small{font:700 clamp(10px,2.9vw,12px)/1 var(--display);letter-spacing:.08em;color:var(--muted);white-space:nowrap;margin-top:-3px}
+.wp:focus-visible .av,.wp.sel .av{box-shadow:inset 0 0 0 3px var(--y)}
+.wp.sel .av{transform:scale(1.08)}.wp.sel b{color:var(--y)}
+.yo{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 16px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.yo span{color:var(--muted)}.yo span b{color:var(--fg)}
+.yo button{all:unset;cursor:pointer;font:800 13px/1 var(--display);letter-spacing:.12em;color:var(--y);padding:8px 0}
+
 .sb{width:100%;max-width:1040px;margin:0 auto}
 .sbgrid{display:grid;gap:6px;--tw:14px;justify-content:center}
 .sbgrid.two{gap:10px}.sbpair{display:grid;gap:3px}
@@ -111,7 +127,7 @@ nav a:active{background:#000;color:var(--y)}
 nav .logo{font:800 18px var(--display);letter-spacing:.04em;margin-right:6px;padding:3px 10px;background:#000;color:var(--y);text-decoration:none;border-radius:3px}
 
 /* ---------- Secciones ---------- */
-section{padding-block:30px;scroll-margin-top:var(--navh,calc(46px + env(safe-area-inset-top,0px)))}
+section{padding-block:30px;scroll-margin-top:var(--navh,calc(46px + env(safe-area-inset-top,0px)));min-height:calc(100svh - var(--navh,46px));box-sizing:border-box}
 section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign{display:flex;justify-self:start;max-width:100%}
 .sign .g{display:none}
@@ -354,6 +370,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   </button>
 </div></header>
 
+<div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>¿Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
 <div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="brdh">TOCA PARA CONTINUAR</span></div></div>
 
 <div id="inside">
@@ -393,12 +410,12 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
       <div class="top"><span>IDA · RYANAIR</span><b>RECOMENDADO</b></div>
       <div class="route"><div class="c">LPA<small>Gran Canaria</small></div><div class="pl"></div><div class="c">VLC<small>Valencia</small></div></div>
       <div class="meta"><span>FECHA<b>VIE 9 ABR</b></span><span>SALE<b>17:30</b></span><span>LLEGA<b>21:20</b></span></div>
-    </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈15 €</span><s>31 € normal</s></div></div><div class="face back"><div class="top"><span>IDA · CARA B</span><b>TOCA PARA VOLVER</b></div><dl><div><dt>PASAJERO</dt><dd>Tú. Sí, tú.</dd></div><div><dt>ASIENTO</dt><dd>Ventanilla, por despedirte del Teide</dd></div><div><dt>A BORDO</dt><dd>Último rato de cobertura sin agujetas</dd></div><div><dt>AL LLEGAR</dt><dd>Te recogen en coche. Cena por el camino</dd></div></dl><div class="bars" aria-hidden="true"></div></div></div></article>
+    </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈15 €</span><s>31 € normal</s></div></div><div class="face back"><div class="top"><span>IDA · CARA B</span><b>TOCA PARA VOLVER</b></div><dl><div><dt>PASAJERO</dt><dd data-p1>Tú. Sí, tú.</dd></div><div><dt>ASIENTO</dt><dd>Ventanilla, por despedirte del Teide</dd></div><div><dt>A BORDO</dt><dd>Último rato de cobertura sin agujetas</dd></div><div><dt>AL LLEGAR</dt><dd>Te recogen en coche. Cena por el camino</dd></div></dl><div class="bars" aria-hidden="true"></div></div></div></article>
     <article class="pass" tabindex="0" role="button" aria-label="Tarjeta de vuelta. Toca para darle la vuelta"><div class="flip"><div class="face front"><div class="main">
       <div class="top"><span>VUELTA · VUELING</span><b>RECOMENDADO</b></div>
       <div class="route"><div class="c">VLC<small>Valencia</small></div><div class="pl"></div><div class="c">LPA<small>Gran Canaria</small></div></div>
       <div class="meta"><span>FECHA<b>LUN 12 ABR</b></span><span>SALE<b>06:50</b></span><span>LLEGA<b>08:55</b></span></div>
-    </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈20 €</span><s>48 € normal</s></div></div><div class="face back"><div class="top"><span>VUELTA · CARA B</span><b>TOCA PARA VOLVER</b></div><dl><div><dt>PASAJERO</dt><dd>Tú, pero con medalla</dd></div><div><dt>ASIENTO</dt><dd>Cualquiera en el que se pueda dormir</dd></div><div><dt>ESTADO</dt><dd>Bajando escaleras de lado</dd></div><div><dt>OJO</dt><dd>Sale a las 06:50. De la mañana</dd></div></dl><div class="bars" aria-hidden="true"></div></div></div></article>
+    </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈20 €</span><s>48 € normal</s></div></div><div class="face back"><div class="top"><span>VUELTA · CARA B</span><b>TOCA PARA VOLVER</b></div><dl><div><dt>PASAJERO</dt><dd data-p2>Tú, pero con medalla</dd></div><div><dt>ASIENTO</dt><dd>Cualquiera en el que se pueda dormir</dd></div><div><dt>ESTADO</dt><dd>Bajando escaleras de lado</dd></div><div><dt>OJO</dt><dd>Sale a las 06:50. De la mañana</dd></div></dl><div class="bars" aria-hidden="true"></div></div></div></article>
   </div>
   <div class="total">Ida y vuelta ≈ 32-37 € <span>con descuento de residente (79 € sin descuento)</span></div>
   <details class="alt">
@@ -489,11 +506,12 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 
 <section id="checklist" class="s-dark"><div class="in">
   <div class="sign"><span class="g">G7</span><h2>¿Lo tenéis todo?</h2></div>
-  <div class="pre"><div class="pbar"><span id="pbt">0/5 LISTO</span><i><b id="pbf"></b></i></div>
+  <div class="pre"><div class="yo" id="yo" hidden><span>PASAJERO: <b id="yon"></b></span><button type="button" id="yoc">CAMBIAR</button></div><div class="pbar"><span id="pbt">0/5 LISTO</span><i><b id="pbf"></b></i></div>
   <ul class="chk" id="chk">
     <li><button type="button" class="ck" data-k="0" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Inscribirse</b><small>Trail, Sprintrail, BTT o combinada. 28 € y plazas limitadas</small></span><span class="s r">12 DIC</span></button></li>
     <li><button type="button" class="ck" data-k="1" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Comprar el vuelo</b><small>Con descuento de residente, antes de que suba</small></span><span class="s r">DESPUÉS</span></button></li>
     <li><button type="button" class="ck" data-k="2" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Decir "dentro" en el grupo</b><small>Sin esto no cuentas</small></span><span class="s y">YA</span></button></li>
+    <li id="pli" hidden><button type="button" class="ck" data-k="p"><span class="bx" aria-hidden="true"></span><span class="tx"><b id="plb"></b><small id="pls"></small></span><span class="s" id="plt"></span></button></li>
     <li><button type="button" class="ck" data-k="3" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Cerveza sin gluten para Pipe</b><small>Sin esto Pipe no embarca</small></span><span class="s r">VITAL</span></button></li>
     <li><button type="button" class="ck on fixed" data-k="4" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Coche y dormir</b><small>Resuelto. De nada</small></span><span class="s g">HECHO</span></button></li>
   </ul>
@@ -511,9 +529,16 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // Portada / embarque
   const brd=$('brd');
   function embark(){window.scrollTo({top:0,left:0,behavior:'instant'});document.body.classList.remove('at-cover');document.body.classList.add('brd-on');brd.classList.remove('out');brd.hidden=false;}
-  function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
+  const WHO={jorge:['Jorge','r'],gabri:['Gabri','r'],carla:['Carla','r'],victor:['Víctor','v'],nande:['Nande','a'],elena:['Elena','a'],pipe:['Pipe','a'],lea:['Lea','l']};
+  let who=null;try{who=localStorage.getItem('fda-who');}catch(_){}if(!WHO[who])who=null;
+  const whoEl=$('who');let whoThen=null;
+  function openWho(then){whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('brd-on');}
+  function closeWho(){whoEl.classList.add('out');setTimeout(()=>{whoEl.hidden=true;},reduce?0:320);if(!whoThen)document.body.classList.remove('brd-on');const t=whoThen;whoThen=null;t&&t();}
+  document.querySelectorAll('.wp').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();who=b.dataset.w;try{localStorage.setItem('fda-who',who);}catch(_){}document.querySelectorAll('.wp').forEach(x=>x.classList.toggle('sel',x===b));applyWho();setTimeout(closeWho,reduce?0:380);}));
+  function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;if(!who&&whoEl.hidden){openWho(goPlan);return;}goPlan();}
+  function goPlan(){if(brd.hidden||brd.classList.contains('out'))return;document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
   $('embark').addEventListener('click',embark);brd.addEventListener('click',toPlan);
-  addEventListener('keydown',e=>{if(!brd.hidden&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();toPlan();}});
+  addEventListener('keydown',e=>{if(!brd.hidden&&whoEl.hidden&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();toPlan();}});
   // Al recargar siempre se vuelve a la portada
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
@@ -612,8 +637,16 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // Checklist antes de embarcar (se recuerda en este móvil)
   const cks=[...document.querySelectorAll('#chk .ck')];let saved={};try{saved=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}
   cks.forEach(b=>{if(saved[b.dataset.k])b.classList.add('on');});
-  function chk(){const n=cks.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+cks.length+' LISTO';$('pbf').style.width=(n/cks.length*100)+'%';$('okb').hidden=n<cks.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
-  cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));chk();
+  const PER={r:['Zapatillas usadas, no de estreno','El domingo no se estrena nada','DOM 11','r'],v:['Decidir si corres de una vez','Que la carrera no espera y las plazas tampoco','12 DIC','r'],a:['Pancarta hecha','Y garganta para gritar 22 km seguidos','CARDIO','y'],l:['Confirmar que vienes','Estado actual: interrogante','¿?','r']};
+  function applyWho(){const has=!!who;$('yo').hidden=!has;$('pli').hidden=!has;
+    const p1=document.querySelector('[data-p1]'),p2=document.querySelector('[data-p2]');
+    if(!has){p1&&(p1.textContent='Tú. Sí, tú.');p2&&(p2.textContent='Tú, pero con medalla');chk();return;}
+    const [nm,rl]=WHO[who],it=PER[rl];$('yon').textContent=nm;$('plb').textContent=it[0];$('pls').textContent=it[1];const t=$('plt');t.textContent=it[2];t.className='s '+it[3];
+    const pb=$('pli').querySelector('.ck');pb.dataset.k='p_'+who;let sv={};try{sv=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}pb.classList.toggle('on',!!sv[pb.dataset.k]);
+    p1&&(p1.textContent=nm+'. Sí, tú.');p2&&(p2.textContent=rl==='a'?nm+', sin voz':nm+', pero con medalla');chk();}
+  $('yoc').addEventListener('click',()=>openWho(null));
+  function chk(){const vis=cks.filter(b=>!b.closest('li').hidden),n=vis.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+vis.length+' LISTO';$('pbf').style.width=(n/vis.length*100)+'%';$('okb').hidden=n<vis.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
+  cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));applyWho();
   // Ruta: botón ida / vuelta
   const maps=[...document.querySelectorAll('.maps .map')],segs=[...document.querySelectorAll('.seg button')];
   function showMap(i){maps.forEach((m,j)=>{m.classList.toggle('off',i!==j);m.setAttribute('aria-hidden',i!==j);});segs.forEach((b,j)=>b.setAttribute('aria-selected',i===j));}
