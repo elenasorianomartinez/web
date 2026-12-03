@@ -14,7 +14,7 @@
 :root{--bg:#0b0b0c;--panel:#141416;--cell:#1d1d20;--line:#2a2a2e;--fg:#f2f2ee;--muted:#9a9aa0;--y:#ffd400;--r:#ff4d2e;--g:#4cd97b;--paper:#f4efe4;--ink:#16140f;
 --mono:"JetBrains Mono",ui-monospace,monospace;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
 .in{max-width:1100px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:.95;text-transform:uppercase;text-wrap:balance}
@@ -30,8 +30,8 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .hero{display:grid;gap:10px;text-align:center;justify-items:center}
 .hero .kick{font:700 clamp(12px,3.2vw,15px)/1.2 var(--display);letter-spacing:.16em;color:var(--muted)}
 .hero h1{font:800 clamp(60px,18.5vw,170px)/.82 var(--display);white-space:nowrap;color:var(--y);text-transform:uppercase;letter-spacing:.01em}
-.cdx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:520px;margin-top:6px}
-.cdx div{display:grid;gap:2px}
+.cdx{display:flex;justify-content:space-between;gap:8px;width:100%;max-width:520px;margin-top:6px}
+.cdx div{display:grid;gap:2px;justify-items:center}
 .cdx b{font:800 clamp(40px,12vw,72px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
 .cdx span{font:700 12px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
 .cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y)}
@@ -66,7 +66,7 @@ body.brd-on{overflow:hidden}
 .gate .gh .ic svg{width:26px;height:26px}
 .gate .gh .t{line-height:1.05;font-size:17px}.gate .gh .t span{display:block;color:#f2c200}
 .gate .gh .n{font-size:34px;color:#f2c200;line-height:1;margin-left:6px}
-.gate span{display:block}.gate .gh{display:flex}.gate .mon{background:#111;border-radius:10px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.gate span{display:block}.gate .gh{display:flex}.gate .mon{background:none;padding:0;box-shadow:none}
 .gate .mon img{display:block;width:100%;height:auto;border-radius:4px}
 .gate .scr{background:#17213a;border-radius:3px;overflow:hidden;display:grid}
 .gate .r1{display:grid;grid-template-columns:42% 58%}
@@ -498,6 +498,10 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   function cdTick(){let s=Math.floor((Date.parse(cd.dataset.target)-Date.now())/1000);if(s<=0){cd.hidden=true;document.querySelector('.cdl').hidden=true;return;}
     const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};document.querySelectorAll('#cd b,#peek b').forEach(b=>b.textContent=v[b.dataset.u]);}
   cdTick();setInterval(cdTick,1000);
+  // La cuenta atrás ocupa justo el ancho de TARAHUMARA
+  const h1=document.querySelector('.hero h1');
+  function alignCd(){const rg=document.createRange();rg.selectNodeContents(h1);const w=rg.getBoundingClientRect().width;if(w){cd.style.width=Math.round(w)+'px';cd.style.maxWidth='none';}}
+  alignCd();addEventListener('resize',alignCd);if(document.fonts)document.fonts.ready.then(alignCd);
   // Panel de salidas: una letra por casilla
   const sb=$('sb'),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const ROWS=[
