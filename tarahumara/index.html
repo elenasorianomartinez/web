@@ -27,25 +27,30 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
   background:linear-gradient(180deg,rgba(11,11,12,.93),rgba(11,11,12,.97) 60%,#0b0b0c),url(relief.jpg) center/cover;
   padding-top:max(20px, env(safe-area-inset-top, 0px));padding-bottom:max(20px, env(safe-area-inset-bottom, 0px))}
 .cover .in{display:grid;gap:clamp(12px,2.4vh,20px);width:100%}
-.bhd{display:flex;justify-content:space-between;align-items:end;gap:12px}
-.bhd .sub{font:700 12px var(--mono);color:var(--muted);letter-spacing:.14em}
-.bhd h1{white-space:nowrap;font-size:clamp(40px,11vw,110px);font-weight:800;color:var(--y);letter-spacing:.01em}
-.bhd .clock{font:700 clamp(22px,5vw,40px) var(--mono);background:var(--cell);padding:4px 10px;border-radius:6px;flex:none}
-.flap{width:100%;border-collapse:separate;border-spacing:4px;font-family:var(--mono);table-layout:auto}
-.flap th{font:700 10px var(--mono);color:var(--muted);text-align:left;letter-spacing:.14em;padding:0 6px}
-.flap td{background:linear-gradient(180deg,var(--cell) calc(50% - 1px),#050506 calc(50% - 1px) calc(50% + 1px),var(--cell) calc(50% + 1px));color:var(--y);padding:10px 8px;font-size:clamp(11px,1.8vw,17px);letter-spacing:.06em;white-space:nowrap;border-radius:4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
-.flap tr.hl td{background:linear-gradient(180deg,var(--y) calc(50% - 1px),#b39500 calc(50% - 1px) calc(50% + 1px),var(--y) calc(50% + 1px));color:#000}
-.flap .st-ok{color:var(--g)}.flap .st-bad{color:var(--r)}
-.flap tr.hl td.st-ok{color:#000}
-.blink{animation:bl 1.2s steps(1) infinite}@keyframes bl{50%{opacity:.25}}
-@media (max-width:600px){.flap{border-spacing:3px}.flap th:nth-child(4),.flap td:nth-child(4){display:none}.flap td{padding:8px 5px;letter-spacing:.02em}}
-.cdwrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.cdwrap .lbl{font:700 11px var(--mono);color:var(--muted);letter-spacing:.12em;flex-basis:100%}
-.cdwrap .d{background:var(--cell);border-radius:5px;padding:6px 10px;text-align:center;min-width:64px}
-.cdwrap b{display:block;font:700 clamp(24px,4vw,36px) var(--mono);color:var(--y);line-height:1}
-.cdwrap small{font:600 10px var(--mono);color:var(--muted);letter-spacing:.1em}
+.sb{background:#0b0b0b;border:3px solid #1c1c1c;border-radius:12px;padding:14px clamp(6px,1.6vw,10px) 16px;box-shadow:inset 0 0 0 2px #000,0 20px 50px rgba(0,0,0,.6);display:grid;gap:12px}
+.sbtop{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 4px}
+.sbtop .kick{font:700 10px var(--mono);color:#8c7a2a;letter-spacing:.12em;margin-bottom:4px}
+.sbtop h1{font:800 clamp(30px,8.4vw,72px)/1 var(--display);letter-spacing:.03em;color:var(--y);text-shadow:0 0 12px rgba(255,212,0,.35);text-transform:uppercase}
+.sbclock{font:800 clamp(18px,4.6vw,34px)/1 var(--mono);color:var(--y);letter-spacing:.06em}
+.sbgrid{display:grid;gap:5px;--tw:14px}
+.sbgrid.two{gap:9px}.sbpair{display:grid;gap:3px}
+.sbrow{display:flex;gap:var(--cg)}
+.sbcol{display:flex;gap:var(--tg)}
+.sbhead .sbcol{width:calc(var(--n) * var(--tw) + (var(--n) - 1) * var(--tg));font:700 clamp(8px,1.1vw,10px)/1.15 var(--mono);color:#d8b41a;letter-spacing:.04em;display:block;white-space:nowrap;overflow:hidden}
+.sbhead small{display:block;color:#8c7a2a;font-size:.85em}
+.tile{width:var(--tw);height:calc(var(--tw) * 1.5);display:flex;align-items:center;justify-content:center;flex:none;border-radius:2px;
+  background:linear-gradient(180deg,#1f1f1f 0 calc(50% - .5px),#000 calc(50% - .5px) calc(50% + .5px),#191919 calc(50% + .5px));
+  font:800 calc(var(--tw) * .74)/1 var(--mono);color:var(--y);text-shadow:0 0 6px rgba(255,212,0,.45)}
+.ok .tile{color:#7dff9a;text-shadow:0 0 6px rgba(125,255,154,.4)}
+.bad .tile{color:var(--r);text-shadow:0 0 6px rgba(255,77,46,.45)}
+.sbrow.hl .tile,.sbpair.hl .tile{background:linear-gradient(180deg,#3a3000 0 calc(50% - .5px),#000 calc(50% - .5px) calc(50% + .5px),#322a00 calc(50% + .5px))}
+.sbpair.hl .st .tile,.sbrow.hl .st .tile{animation:bl 1.3s steps(1) infinite}
+@keyframes bl{60%{opacity:.3}}
+.sbcd{display:grid;gap:6px;padding:4px 4px 0}
+.sbcd .l{font:700 10px var(--mono);color:#8c7a2a;letter-spacing:.12em}
+.sbcd .tiles{display:flex;gap:var(--tg)}
 /* Pantalla de puerta de embarque (como las de aeropuerto) */
-.gate{all:unset;cursor:pointer;display:block;width:100%;max-width:560px;justify-self:center;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
+.gate{all:unset;cursor:pointer;display:block;width:100%;max-width:560px;justify-self:center;margin:0 auto;box-sizing:border-box;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
 .gate:focus-visible{outline:3px solid var(--y);outline-offset:4px;border-radius:10px}
 .gate .gh{display:flex;align-items:center;gap:10px;background:#1b1d22;border-radius:8px 8px 0 0;padding:6px 12px;color:#fff;width:max-content;margin-left:auto;margin-right:auto}
 .gate .gh .ic{width:32px;height:32px;border-radius:4px;background:#f2c200;display:grid;place-items:center}
@@ -78,7 +83,7 @@ nav .logo{font:800 18px var(--display);letter-spacing:.04em;margin-right:6px;pad
 
 /* ---------- Secciones ---------- */
 section{padding-block:44px;scroll-margin-top:calc(46px + env(safe-area-inset-top,0px))}
-section .in{display:grid;gap:18px}
+section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sign{display:flex;align-items:stretch;gap:0;justify-self:start;border-radius:6px;overflow:hidden}
 .sign .g{background:#000;color:var(--y);font:800 22px var(--display);padding:6px 12px;display:flex;align-items:center;letter-spacing:.04em}
 .sign h2{background:var(--y);color:#000;font-size:clamp(28px,6vw,48px);padding:6px 14px 4px}
@@ -96,26 +101,25 @@ section .in{display:grid;gap:18px}
 .s-yellow .sign .g{background:var(--paper);color:#000}
 
 /* Plan: 4 columnas siempre, la elegida se abre */
-.days{display:grid;grid-template-columns:var(--cols,1fr var(--k) var(--k) var(--k));gap:6px;transition:grid-template-columns .35s ease;--k:clamp(46px,12vw,150px);min-height:300px}
-.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.day>button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px;border-bottom:1px solid var(--line)}
+.days{display:flex;gap:6px;min-height:330px;--k:clamp(54px,13.5vw,150px)}
+.day{flex:0 0 var(--k);min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:flex-grow .5s cubic-bezier(.25,.8,.25,1),background-color .3s,border-color .3s}
+.day.on{flex-grow:1;border-color:#3a3a3e}
+.day>button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:14px 4px 12px;text-align:center}
 .day>button:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
-.day h3{font-size:30px;color:var(--y);white-space:nowrap}
-.day .tg{font:700 11px var(--mono);color:var(--muted);letter-spacing:.1em}
-.day.race{border-color:var(--y)}
-.day.race>button{background:var(--y)}.day.race h3,.day.race .tg{color:#000}
-.day ul{list-style:none;margin:0;padding:12px;display:grid;gap:12px;align-content:start}
-.day li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;font-size:15px}
-.day li time{font:700 12px var(--mono);color:var(--y);padding-top:3px}
-@media (max-width:600px){.day li{grid-template-columns:minmax(0,1fr);gap:2px}}
-.day li small{display:block;color:var(--muted);font-size:13px}
-.day:not(.on) ul{display:none}
-.day:not(.on)>button{flex:1;align-items:center;justify-content:flex-start;padding:16px 2px;border-bottom:0;text-align:center}
-.day:not(.on) h3{font-size:clamp(17px,4.4vw,24px);white-space:normal;color:var(--fg)}
-.day:not(.on) h3 .dd{display:block;font-size:1.9em;color:var(--y);margin-top:2px}
-.day:not(.on) .tg{display:none}
-.day.race:not(.on){background:var(--y)}.day.race:not(.on) h3,.day.race:not(.on) h3 .dd{color:#000}
-.day.on h3 .dd{color:inherit}
+.day .dn{font:700 clamp(16px,4vw,20px)/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.day .dd{font:800 clamp(38px,9vw,52px)/1 var(--display);color:var(--y)}
+.day .tg{font:700 14px/1 var(--display);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;max-height:0;opacity:0;overflow:hidden;transition:opacity .3s,max-height .3s}
+.day.on .tg{max-height:20px;opacity:1;margin-top:4px}
+.day.race{background:var(--y);border-color:var(--y)}
+.day.race .dn,.day.race .dd,.day.race .tg{color:#000}
+.day ul{list-style:none;margin:0;padding:6px 14px 16px;display:grid;gap:14px;align-content:start;width:var(--ow,260px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.day.on ul{opacity:1;visibility:visible;transition:opacity .35s ease .22s,visibility 0s}
+.day li{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.day.race li{border-color:rgba(0,0,0,.2)}
+.day li time{font:700 17px/1 var(--display);letter-spacing:.06em;color:var(--y);text-transform:uppercase}
+.day li span{font:600 21px/1.12 var(--display);color:var(--fg)}
+.day li small{display:block;font:500 16px/1.2 var(--display);color:var(--muted);margin-top:3px}
+.day.race li time,.day.race li span{color:#000}.day.race li small{color:rgba(0,0,0,.62)}
 .plan-hint{font:700 11px var(--mono);color:var(--muted);letter-spacing:.1em}
 
 /* Vuelos: tarjetas de embarque */
@@ -135,8 +139,6 @@ section .in{display:grid;gap:18px}
 .pass .stub small{font:700 10px var(--mono);letter-spacing:.1em;color:#6b6556}
 .pass .stub .pr{font:800 40px/1 var(--display);color:var(--ink)}
 .pass .stub s{font:600 12px var(--mono);color:#8c8572}
-.pass::before,.pass::after{content:"";position:absolute;right:104px;width:16px;height:16px;border-radius:50%;background:var(--paper)}
-.pass::before{top:-8px}.pass::after{bottom:-8px}
 .total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font:800 clamp(26px,5vw,38px)/1 var(--display);text-transform:uppercase}
 .total span{font:600 14px var(--body);text-transform:none;color:#5e5a50}
 details.alt{background:#fff;border:1px solid #ddd5c3;border-radius:12px;overflow:hidden}
@@ -180,8 +182,8 @@ details.alt[open] summary i{background:var(--y);color:#000}
 .stats span{font:700 9px var(--mono);color:var(--muted);letter-spacing:.08em}
 .altbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px 8px;display:grid;gap:6px}
 .altbox svg{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block;user-select:none;-webkit-user-select:none}
-.altbox .ax{font:600 20px var(--mono);fill:#8d8d93}
-.altbox .wp{font:700 20px var(--mono);fill:#fff}
+.altbox .ax{font:600 13px var(--mono);fill:#8d8d93}
+.altbox .wp{font:700 14px var(--mono);fill:#fff}
 .rd{padding:0 4px;min-height:3.4em}
 .rd b{display:block;font:700 clamp(20px,5vw,28px) var(--mono);color:var(--y)}
 .rd span{display:block;font:500 15px var(--body);color:var(--fg)}
@@ -191,10 +193,10 @@ details.alt[open] summary i{background:var(--y);color:#000}
 .t1{font:800 clamp(46px,12.5vw,140px)/.88 var(--display);text-transform:uppercase;letter-spacing:-.01em}
 .t1 small{display:block;font:700 clamp(18px,4vw,26px)/1 var(--display);letter-spacing:.06em;margin-top:10px}
 .t2{font:800 clamp(28px,7vw,64px)/1 var(--display);text-transform:uppercase}
-.t3{font:800 clamp(22px,5.2vw,42px)/1.05 var(--display);text-transform:uppercase}
-.t4{font:700 clamp(16px,3.6vw,22px)/1.3 var(--display);text-transform:uppercase;letter-spacing:.03em;max-width:40ch;justify-self:center}
+.t3{font:800 clamp(19px,4.4vw,34px)/1 var(--display);text-transform:uppercase}
+.t4{font:700 clamp(14px,3.2vw,19px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.03em;max-width:40ch;justify-self:center}
 .poster .i{white-space:nowrap}
-.t2,.t3,.t4{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.55em;row-gap:.15em}.t4{column-gap:.9em;max-width:none}.t4 .i{opacity:.85}
+.t2,.t3,.t4{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.55em;row-gap:.1em}.t3{column-gap:.45em;row-gap:0;margin-top:-6px}.t4{row-gap:.1em;margin-top:-6px}.t4{column-gap:0;max-width:none}.t4 .i::before{content:"·";padding:0 .45em;opacity:.55}.t4 .i.ls::before{content:none}
 .poster .dot{opacity:.45;padding:0 .2em}
 .poster sup{font:700 .32em var(--mono);letter-spacing:.08em;vertical-align:super;margin-left:.2em;background:#000;color:var(--y);padding:1px 4px;border-radius:2px}
 .poster hr{border:0;border-top:2px solid #000;width:60px;margin:0 auto}
@@ -202,16 +204,16 @@ details.alt[open] summary i{background:var(--y);color:#000}
 .poster .links a{color:var(--y);background:#000;border-radius:99px;padding:9px 16px;font:700 16px var(--display);letter-spacing:.06em;text-decoration:none}
 
 /* Diccionario */
-.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:start}
-.wd{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.dict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+@media (min-width:640px){.dict{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.dict{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wd{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;height:100%}
 .wd:focus-visible{outline:2px solid var(--y)}
 .wd .va{font:800 26px/1 var(--display);text-transform:uppercase;color:var(--y)}
-.wd .es{font:700 12px var(--mono);color:var(--muted);letter-spacing:.06em}
-.wd .use{font-size:14px;color:var(--fg);display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .3s ease}
-.wd .hint{font:700 10px var(--mono);color:var(--muted);letter-spacing:.12em;position:absolute;right:12px;top:14px}
-.wd.open{background:#1d1c12;border-color:var(--y)}
-.wd.open .use{max-height:8em;opacity:1}
-.wd.open .hint{display:none}
+.wd .es{font:600 17px/1.15 var(--display);color:var(--muted)}
+.wd .use{position:absolute;inset:0;padding:14px;background:#1d1c12;border-radius:12px;display:flex;align-items:center;font:600 18px/1.2 var(--display);color:var(--fg);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.wd.open{border-color:var(--y)}
+.wd.open .use{opacity:1}
 .dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .dtop button{background:var(--y);color:#000;border:0;border-radius:6px;padding:9px 14px;font:700 12px var(--mono)}
 
@@ -226,8 +228,12 @@ details.alt[open] summary i{background:var(--y);color:#000}
 .phone .sys{align-self:center;background:#fff3c4;font-size:11px;padding:3px 9px;border-radius:6px;text-align:center}
 .phone .typing{align-self:flex-start;font-size:12px;color:#666}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
-.phone .bar{display:flex;padding:10px;background:#f0ebe3}
-.phone .bar button{flex:1;border:0;border-radius:99px;background:#0f5e4f;color:#fff;padding:12px;font-weight:700}
+.phone .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#f0ebe3}
+.phone .inp{flex:1;min-width:0;background:#fff;border-radius:22px;padding:10px 14px;font-size:15px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;-webkit-user-select:none}
+.phone .inp.ph{color:#8a8a8a}
+.phone .bar button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#0f5e4f;color:#fff;display:grid;place-items:center;padding:0}
+.phone .bar button:disabled{background:#9fb8b2}
+.phone .bar button svg{width:22px;height:22px}
 
 /* Megafonía */
 .pa{border:3px solid #fff;border-radius:12px;padding:18px;display:grid;gap:12px}
@@ -255,17 +261,11 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
 </head>
 <body class="at-cover">
 <header class="cover" id="top"><div class="in">
-  <div class="bhd">
-    <div><div class="sub">SALIDAS · DEPARTURES · EIXIDES</div><h1>Tarahumara 27</h1></div>
-    <div class="clock" id="clock" aria-label="Hora local">--:--</div>
+  <div class="sb">
+    <div class="sbtop"><div><div class="kick">TARAHUMARA 27 · FONTANARS DELS ALFORINS</div><h1>Salidas · Departures</h1></div><div class="sbclock" id="clock">--:--</div></div>
+    <div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div>
+    <div class="sbcd" id="cd" data-target="2027-04-11T07:00:00Z"><span class="l">SALIDA DE LA CARRERA EN</span><div class="tiles" id="cdt" aria-live="off"></div></div>
   </div>
-  <table class="flap" id="flap" aria-label="Panel de salidas del finde">
-    <thead><tr><th>DÍA</th><th>HORA</th><th>VUELO / PRUEBA</th><th>DESTINO</th><th>ESTADO</th></tr></thead>
-    <tbody></tbody>
-  </table>
-  <div class="cdwrap" id="cd" data-target="2027-04-11T07:00:00Z">
-    <span class="lbl">SALIDA DE LA CARRERA EN</span>
-    <div class="d"><b data-u="d">--</b><small>DÍAS</small></div><div class="d"><b data-u="h">--</b><small>HORAS</small></div><div class="d"><b data-u="m">--</b><small>MIN</small></div><div class="d"><b data-u="s">--</b><small>SEG</small></div>
   </div>
   <button class="gate" id="embark" type="button" aria-label="Embarcar: ver el plan completo">
     <span class="gh"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M2 19h20v2H2zm1.4-6.6 1.2-1.8 3.3 1.9 3.7-1.1-5.6-4.9 2-.6 7.9 3.9 3.5-1c1-.3 2 .3 2.3 1.2.2.9-.3 1.8-1.2 2.1L5.9 15.2z"/></svg></span><span class="t">Gate<span>Puerta</span></span><span class="n">1</span></span>
@@ -288,19 +288,19 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   <div class="sign"><span class="g">A1</span><h2>El plan</h2><span class="ar">↓</span></div>
   <span class="plan-hint">TOCA UN DÍA PARA VERLO</span>
   <div class="days" id="days">
-    <article class="day on"><button type="button" aria-expanded="true"><h3><span class="dn">Vie</span> <span class="dd">9</span></h3><span class="tg">LLEGADA</span></button><ul>
+    <article class="day on"><button type="button" aria-expanded="true"><span class="dn">Vie</span><span class="dd">9</span><span class="tg">LLEGADA</span></button><ul>
       <li><time>17:30</time><span>Vuelo Gran Canaria → Valencia<small>Llega a las 21:20, hora peninsular</small></span></li>
       <li><time>21:45</time><span>Recogida en coche en el aeropuerto</span></li>
       <li><time>23:00</time><span>Llegada a Fontanars y a dormir</span></li></ul></article>
-    <article class="day"><button type="button" aria-expanded="false"><h3><span class="dn">Sáb</span> <span class="dd">10</span></h3><span class="tg">BICIS</span></button><ul>
+    <article class="day"><button type="button" aria-expanded="false"><span class="dn">Sáb</span><span class="dd">10</span><span class="tg">BICIS</span></button><ul>
       <li><time>Mañana</time><span>BTT, e-bike y marcha senderista<small>Con Peligro Zero en directo</small></span></li>
       <li><time>Tarde</time><span>Fiesta en el pueblo y recoger dorsales</span></li>
       <li><time>Noche</time><span>Cenar pronto. Mañana se corre</span></li></ul></article>
-    <article class="day race"><button type="button" aria-expanded="false"><h3><span class="dn">Dom</span> <span class="dd">11</span></h3><span class="tg">DÍA D</span></button><ul>
+    <article class="day race"><button type="button" aria-expanded="false"><span class="dn">Dom</span><span class="dd">11</span><span class="tg">DÍA D</span></button><ul>
       <li><time>09:00</time><span>Tarahumara Trail y Sprintrail<small>Hora de 2026, falta confirmar la de 2027</small></span></li>
       <li><time>Mediodía</time><span>Fiesta en meta<small>Grupo Siete y Xaranga Xeqfort</small></span></li>
       <li><time>Tarde</time><span>Vuelta en coche a Valencia</span></li></ul></article>
-    <article class="day"><button type="button" aria-expanded="false"><h3><span class="dn">Lun</span> <span class="dd">12</span></h3><span class="tg">VUELTA</span></button><ul>
+    <article class="day"><button type="button" aria-expanded="false"><span class="dn">Lun</span><span class="dd">12</span><span class="tg">VUELTA</span></button><ul>
       <li><time>05:15</time><span>Al aeropuerto</span></li>
       <li><time>06:50</time><span>Vuelo Valencia → Gran Canaria<small>A las 8:55 estás en casa</small></span></li></ul></article>
   </div>
@@ -310,12 +310,12 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   <div class="sign"><span class="g">B2</span><h2>Tus vuelos</h2><span class="ar">✈</span></div>
   <div class="passes">
     <article class="pass"><div class="main">
-      <div class="top"><span>IDA · RYANAIR FR 7201</span><b>RECOMENDADO</b></div>
+      <div class="top"><span>IDA · RYANAIR</span><b>RECOMENDADO</b></div>
       <div class="route"><div class="c">LPA<small>Gran Canaria</small></div><div class="pl"></div><div class="c">VLC<small>Valencia</small></div></div>
       <div class="meta"><span>FECHA<b>VIE 9 ABR</b></span><span>SALE<b>17:30</b></span><span>LLEGA<b>21:20</b></span></div>
     </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈15 €</span><s>31 € normal</s></div></article>
     <article class="pass"><div class="main">
-      <div class="top"><span>VUELTA · VUELING VY 3209</span><b>RECOMENDADO</b></div>
+      <div class="top"><span>VUELTA · VUELING</span><b>RECOMENDADO</b></div>
       <div class="route"><div class="c">VLC<small>Valencia</small></div><div class="pl"></div><div class="c">LPA<small>Gran Canaria</small></div></div>
       <div class="meta"><span>FECHA<b>LUN 12 ABR</b></span><span>SALE<b>06:50</b></span><span>LLEGA<b>08:55</b></span></div>
     </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈20 €</span><s>48 € normal</s></div></article>
@@ -347,22 +347,22 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
 <section id="ruta" class="s-panel"><div class="in">
   <div class="sign"><span class="g">C3</span><h2>Ruta en coche</h2><span class="ar">↗</span></div>
   <div class="maps">
-    <article class="map"><header><span class="k">VIE 9 · NOCHE</span><h3>Aeropuerto → Fontanars</h3><button class="go" id="go-ida" type="button">▶ ARRANCAR LA FURGO</button></header>
-      <svg viewBox="100 60 720 1140" role="img" aria-label="Mapa en relieve de la ida: del aeropuerto de Valencia a Fontanars dels Alforins por la A-7 y la A-35, pasando por Xàtiva y Moixent"><defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#3b2a1a" stop-opacity=".22"/></radialGradient></defs><image href="relief.jpg" x="0" y="0" width="820" height="1280"/><rect x="100" y="60" width="720" height="1140" fill="url(#vig)"/><text x="735" y="610" class="lbl water" transform="rotate(76 735 610)">MAR MEDITERRÁNEO</text><text x="650" y="395" class="lbl water">L'Albufera</text><path d="M100,560 Q 260,250 520,165" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><text x="122" y="548" class="lbl minor" style="fill:#111">✈ desde Gran Canaria</text><path d="M538.2,155.0 C539.4,159.5 541.8,169.8 545.3,182.0 C548.8,194.2 555.7,211.9 559.3,228.2 C562.9,244.5 565.1,260.8 566.9,279.9 C568.7,299.0 571.4,319.4 570.1,342.7 C568.8,366.0 562.5,395.1 559.3,419.5 C556.1,443.9 551.8,463.6 550.7,489.2 C549.6,514.8 552.4,547.4 552.8,572.9 C553.1,598.4 556.8,617.0 552.8,642.5 C548.8,668.0 537.0,698.2 529.1,726.0 C521.2,753.8 512.5,788.5 505.3,809.4 C498.1,830.2 497.2,838.4 485.9,851.1 C474.6,863.8 454.4,873.1 437.3,885.8 C420.2,898.5 402.2,912.5 383.3,927.5 C364.4,942.5 342.8,963.3 323.9,976.0 C305.0,988.7 284.3,995.9 269.9,1003.8 C255.5,1011.7 245.6,1012.8 237.5,1023.2 C229.4,1033.6 225.3,1051.0 221.4,1066.2 C217.5,1081.5 215.7,1102.7 213.8,1114.7 C212.0,1126.8 210.9,1134.5 210.3,1138.5" fill="none" stroke="#3b2a1a" stroke-opacity=".18" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M538.2,155.0 C539.4,159.5 541.8,169.8 545.3,182.0 C548.8,194.2 555.7,211.9 559.3,228.2 C562.9,244.5 565.1,260.8 566.9,279.9 C568.7,299.0 571.4,319.4 570.1,342.7 C568.8,366.0 562.5,395.1 559.3,419.5 C556.1,443.9 551.8,463.6 550.7,489.2 C549.6,514.8 552.4,547.4 552.8,572.9 C553.1,598.4 556.8,617.0 552.8,642.5 C548.8,668.0 537.0,698.2 529.1,726.0 C521.2,753.8 512.5,788.5 505.3,809.4 C498.1,830.2 497.2,838.4 485.9,851.1 C474.6,863.8 454.4,873.1 437.3,885.8 C420.2,898.5 402.2,912.5 383.3,927.5 C364.4,942.5 342.8,963.3 323.9,976.0 C305.0,988.7 284.3,995.9 269.9,1003.8 C255.5,1011.7 245.6,1012.8 237.5,1023.2 C229.4,1033.6 225.3,1051.0 221.4,1066.2 C217.5,1081.5 215.7,1102.7 213.8,1114.7 C212.0,1126.8 210.9,1134.5 210.3,1138.5" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="r-ida" d="M538.2,155.0 C539.4,159.5 541.8,169.8 545.3,182.0 C548.8,194.2 555.7,211.9 559.3,228.2 C562.9,244.5 565.1,260.8 566.9,279.9 C568.7,299.0 571.4,319.4 570.1,342.7 C568.8,366.0 562.5,395.1 559.3,419.5 C556.1,443.9 551.8,463.6 550.7,489.2 C549.6,514.8 552.4,547.4 552.8,572.9 C553.1,598.4 556.8,617.0 552.8,642.5 C548.8,668.0 537.0,698.2 529.1,726.0 C521.2,753.8 512.5,788.5 505.3,809.4 C498.1,830.2 497.2,838.4 485.9,851.1 C474.6,863.8 454.4,873.1 437.3,885.8 C420.2,898.5 402.2,912.5 383.3,927.5 C364.4,942.5 342.8,963.3 323.9,976.0 C305.0,988.7 284.3,995.9 269.9,1003.8 C255.5,1011.7 245.6,1012.8 237.5,1023.2 C229.4,1033.6 225.3,1051.0 221.4,1066.2 C217.5,1081.5 215.7,1102.7 213.8,1114.7 C212.0,1126.8 210.9,1134.5 210.3,1138.5" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="498.8" cy="851.1" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="510.8" y="856.1" class="lbl " text-anchor="start">Xàtiva</text><circle cx="246.2" cy="1013.5" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="236.2" y="1005.5" class="lbl minor" text-anchor="end">Moixent</text><circle cx="403.8" cy="1085.6" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="415.8" y="1090.6" class="lbl minor" text-anchor="start">Ontinyent</text><circle cx="588.5" cy="627.2" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="600.5" y="632.2" class="lbl minor" text-anchor="start">Alzira</text><circle cx="556.1" cy="228.2" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="568.1" y="233.2" class="lbl minor" text-anchor="start">Torrent</text><g transform="translate(600 330)"><rect x="-22.0" y="-13" width="44" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="1" fill="#fff" font-family="var(--display)" font-weight="700" font-size="17" text-anchor="middle" dominant-baseline="central">A-7</text></g><g transform="translate(380 905)"><rect x="-27.0" y="-13" width="54" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="1" fill="#fff" font-family="var(--display)" font-weight="700" font-size="17" text-anchor="middle" dominant-baseline="central">A-35</text></g><g transform="translate(538.2 155)"><circle r="37" fill="#000" opacity=".18" cy="3"/><circle r="34" fill="#ffd400"/><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#111" transform="scale(1.629) translate(-12 -12)"/></g><text x="512" y="118" class="lbl big" text-anchor="end">Aeropuerto</text><text x="512" y="140" class="lbl tag" text-anchor="end">vie · 21:45</text><g transform="translate(210.3 1138.5)"><circle r="31" fill="#000" opacity=".18" cy="3"/><circle r="28" fill="#111"/><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" fill="#ffd400" transform="scale(1.342) translate(-12 -12)"/></g><text x="252" y="1128" class="lbl big" text-anchor="start">Fontanars</text><text x="252" y="1150" class="lbl tag" text-anchor="start">≈ 23:00 · 1h10</text><g transform="translate(560 1160)"><rect x="-10" y="-26" width="270" height="44" rx="8" fill="#fffdf8" opacity=".85"/><rect x="0" y="0" width="125" height="6" fill="#2a2622"/><rect x="125" y="0" width="125" height="6" fill="#fffdf8" stroke="#2a2622" stroke-width="1.5"/><text x="0" y="-8" class="sc">0</text><text x="125" y="-8" class="sc" text-anchor="middle">10</text><text x="250" y="-8" class="sc" text-anchor="end">20 km</text></g><g transform="translate(788 1095)"><circle r="22" fill="#fffdf8" opacity=".85"/><path d="M0,-16 L7,6 L0,1 L-7,6Z" fill="#2a2622"/><text y="16" class="sc" text-anchor="middle" dominant-baseline="central">N</text></g><g id="car-ida" class="car" transform="translate(538.2 155)"><circle r="21" fill="#111"/><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" fill="#ffd400" transform="scale(1.15) translate(-12 -12.5)"/></g></svg>
+    <article class="map"><header><span class="k">VIE 9 · NOCHE</span><h3>Aeropuerto → Fontanars</h3></header>
+      <svg viewBox="100 60 720 1140" role="img" aria-label="Mapa en relieve de la ida: del aeropuerto de Valencia a Fontanars dels Alforins por la A-7 y la A-35, pasando por Xàtiva y Moixent"><defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#3b2a1a" stop-opacity=".22"/></radialGradient></defs><image href="relief.jpg" x="0" y="0" width="820" height="1280"/><rect x="100" y="60" width="720" height="1140" fill="url(#vig)"/><text x="735" y="610" class="lbl water" transform="rotate(76 735 610)">MAR MEDITERRÁNEO</text><text x="650" y="395" class="lbl water">L'Albufera</text><path d="M538.2,155.0 C539.4,159.5 541.8,169.8 545.3,182.0 C548.8,194.2 555.7,211.9 559.3,228.2 C562.9,244.5 565.1,260.8 566.9,279.9 C568.7,299.0 571.4,319.4 570.1,342.7 C568.8,366.0 562.5,395.1 559.3,419.5 C556.1,443.9 551.8,463.6 550.7,489.2 C549.6,514.8 552.4,547.4 552.8,572.9 C553.1,598.4 556.8,617.0 552.8,642.5 C548.8,668.0 537.0,698.2 529.1,726.0 C521.2,753.8 512.5,788.5 505.3,809.4 C498.1,830.2 497.2,838.4 485.9,851.1 C474.6,863.8 454.4,873.1 437.3,885.8 C420.2,898.5 402.2,912.5 383.3,927.5 C364.4,942.5 342.8,963.3 323.9,976.0 C305.0,988.7 284.3,995.9 269.9,1003.8 C255.5,1011.7 245.6,1012.8 237.5,1023.2 C229.4,1033.6 225.3,1051.0 221.4,1066.2 C217.5,1081.5 215.7,1102.7 213.8,1114.7 C212.0,1126.8 210.9,1134.5 210.3,1138.5" fill="none" stroke="#3b2a1a" stroke-opacity=".18" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M538.2,155.0 C539.4,159.5 541.8,169.8 545.3,182.0 C548.8,194.2 555.7,211.9 559.3,228.2 C562.9,244.5 565.1,260.8 566.9,279.9 C568.7,299.0 571.4,319.4 570.1,342.7 C568.8,366.0 562.5,395.1 559.3,419.5 C556.1,443.9 551.8,463.6 550.7,489.2 C549.6,514.8 552.4,547.4 552.8,572.9 C553.1,598.4 556.8,617.0 552.8,642.5 C548.8,668.0 537.0,698.2 529.1,726.0 C521.2,753.8 512.5,788.5 505.3,809.4 C498.1,830.2 497.2,838.4 485.9,851.1 C474.6,863.8 454.4,873.1 437.3,885.8 C420.2,898.5 402.2,912.5 383.3,927.5 C364.4,942.5 342.8,963.3 323.9,976.0 C305.0,988.7 284.3,995.9 269.9,1003.8 C255.5,1011.7 245.6,1012.8 237.5,1023.2 C229.4,1033.6 225.3,1051.0 221.4,1066.2 C217.5,1081.5 215.7,1102.7 213.8,1114.7 C212.0,1126.8 210.9,1134.5 210.3,1138.5" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="r-ida" d="M538.2,155.0 C539.4,159.5 541.8,169.8 545.3,182.0 C548.8,194.2 555.7,211.9 559.3,228.2 C562.9,244.5 565.1,260.8 566.9,279.9 C568.7,299.0 571.4,319.4 570.1,342.7 C568.8,366.0 562.5,395.1 559.3,419.5 C556.1,443.9 551.8,463.6 550.7,489.2 C549.6,514.8 552.4,547.4 552.8,572.9 C553.1,598.4 556.8,617.0 552.8,642.5 C548.8,668.0 537.0,698.2 529.1,726.0 C521.2,753.8 512.5,788.5 505.3,809.4 C498.1,830.2 497.2,838.4 485.9,851.1 C474.6,863.8 454.4,873.1 437.3,885.8 C420.2,898.5 402.2,912.5 383.3,927.5 C364.4,942.5 342.8,963.3 323.9,976.0 C305.0,988.7 284.3,995.9 269.9,1003.8 C255.5,1011.7 245.6,1012.8 237.5,1023.2 C229.4,1033.6 225.3,1051.0 221.4,1066.2 C217.5,1081.5 215.7,1102.7 213.8,1114.7 C212.0,1126.8 210.9,1134.5 210.3,1138.5" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="498.8" cy="851.1" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="510.8" y="856.1" class="lbl " text-anchor="start">Xàtiva</text><circle cx="246.2" cy="1013.5" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="236.2" y="1005.5" class="lbl minor" text-anchor="end">Moixent</text><circle cx="403.8" cy="1085.6" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="415.8" y="1090.6" class="lbl minor" text-anchor="start">Ontinyent</text><circle cx="588.5" cy="627.2" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="600.5" y="632.2" class="lbl minor" text-anchor="start">Alzira</text><circle cx="556.1" cy="228.2" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="568.1" y="233.2" class="lbl minor" text-anchor="start">Torrent</text><g transform="translate(600 330)"><rect x="-22.0" y="-13" width="44" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="0" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">A-7</text></g><g transform="translate(380 905)"><rect x="-27.0" y="-13" width="54" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="0" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">A-35</text></g><g transform="translate(538.2 155)"><circle r="37" fill="#000" opacity=".18" cy="3"/><circle r="34" fill="#ffd400"/><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#111" transform="scale(1.629) translate(-12 -12)"/></g><text x="512" y="118" class="lbl big" text-anchor="end">Aeropuerto</text><text x="512" y="140" class="lbl tag" text-anchor="end">vie · 21:45</text><g transform="translate(210.3 1138.5)"><circle r="31" fill="#000" opacity=".18" cy="3"/><circle r="28" fill="#111"/><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" fill="#ffd400" transform="scale(1.342) translate(-12 -12)"/></g><text x="252" y="1128" class="lbl big" text-anchor="start">Fontanars</text><text x="252" y="1150" class="lbl tag" text-anchor="start">≈ 23:00 · 1h10</text><g transform="translate(560 1160)"><rect x="-14" y="-31" width="278" height="48" rx="8" fill="#fffdf8" opacity=".85"/><rect x="0" y="0" width="125" height="6" fill="#2a2622"/><rect x="125" y="0" width="125" height="6" fill="#fffdf8" stroke="#2a2622" stroke-width="1.5"/><text x="0" y="-8" class="sc">0</text><text x="125" y="-8" class="sc" text-anchor="middle">10</text><text x="250" y="-8" class="sc" text-anchor="end">20 km</text></g><g transform="translate(788 1095)"><circle r="22" fill="#fffdf8" opacity=".85"/><path d="M0,-16 L7,6 L0,1 L-7,6Z" fill="#2a2622"/><text y="16" class="sc" text-anchor="middle" dominant-baseline="central">N</text></g><g id="car-ida" class="car" transform="translate(538.2 155)"><circle r="21" fill="#111"/><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" fill="#ffd400" transform="scale(1.15) translate(-12 -12.5)"/></g></svg>
       <ul class="legs"><li>≈ 100 km · 1h10 por la A-7 y la A-35</li></ul></article>
-    <article class="map"><header><span class="k">DOM 11 Y LUN 12</span><h3>Fontanars → Valencia → aeropuerto</h3><button class="go" id="go-vuelta" type="button">▶ VOLVER (CON AGUJETAS)</button></header>
-      <svg viewBox="100 60 720 1140" role="img" aria-label="Mapa en relieve de la vuelta: de Fontanars a Valencia el domingo, y de Valencia al aeropuerto el lunes de madrugada"><defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#3b2a1a" stop-opacity=".22"/></radialGradient></defs><image href="relief.jpg" x="0" y="0" width="820" height="1280"/><rect x="100" y="60" width="720" height="1140" fill="url(#vig)"/><text x="735" y="610" class="lbl water" transform="rotate(76 735 610)">MAR MEDITERRÁNEO</text><text x="650" y="395" class="lbl water">L'Albufera</text><path d="M520,165 Q 260,250 100,560" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><text x="122" y="548" class="lbl minor" style="fill:#111">✈ a Gran Canaria</text><path d="M210.3,1138.5 C210.9,1134.5 212.0,1126.8 213.8,1114.7 C215.7,1102.7 217.5,1081.5 221.4,1066.2 C225.3,1051.0 229.4,1033.6 237.5,1023.2 C245.6,1012.8 255.5,1011.7 269.9,1003.8 C284.3,995.9 305.0,988.7 323.9,976.0 C342.8,963.3 364.4,942.5 383.3,927.5 C402.2,912.5 420.2,898.5 437.3,885.8 C454.4,873.1 474.6,863.8 485.9,851.1 C497.2,838.4 498.1,830.2 505.3,809.4 C512.5,788.5 521.2,753.8 529.1,726.0 C537.0,698.2 548.8,668.0 552.8,642.5 C556.8,617.0 553.1,598.4 552.8,572.9 C552.4,547.4 549.6,514.8 550.7,489.2 C551.8,463.6 556.1,443.9 559.3,419.5 C562.5,395.1 563.4,361.3 570.1,342.7 C576.8,324.1 590.8,322.9 599.3,307.8 C607.8,292.7 614.6,269.4 620.9,251.9 C627.2,234.4 632.6,215.8 637.1,203.0 C641.6,190.2 642.9,183.1 647.9,175.0 C652.9,166.9 664.1,158.1 667.3,154.7" fill="none" stroke="#3b2a1a" stroke-opacity=".18" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M210.3,1138.5 C210.9,1134.5 212.0,1126.8 213.8,1114.7 C215.7,1102.7 217.5,1081.5 221.4,1066.2 C225.3,1051.0 229.4,1033.6 237.5,1023.2 C245.6,1012.8 255.5,1011.7 269.9,1003.8 C284.3,995.9 305.0,988.7 323.9,976.0 C342.8,963.3 364.4,942.5 383.3,927.5 C402.2,912.5 420.2,898.5 437.3,885.8 C454.4,873.1 474.6,863.8 485.9,851.1 C497.2,838.4 498.1,830.2 505.3,809.4 C512.5,788.5 521.2,753.8 529.1,726.0 C537.0,698.2 548.8,668.0 552.8,642.5 C556.8,617.0 553.1,598.4 552.8,572.9 C552.4,547.4 549.6,514.8 550.7,489.2 C551.8,463.6 556.1,443.9 559.3,419.5 C562.5,395.1 563.4,361.3 570.1,342.7 C576.8,324.1 590.8,322.9 599.3,307.8 C607.8,292.7 614.6,269.4 620.9,251.9 C627.2,234.4 632.6,215.8 637.1,203.0 C641.6,190.2 642.9,183.1 647.9,175.0 C652.9,166.9 664.1,158.1 667.3,154.7" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="r-vuelta" d="M210.3,1138.5 C210.9,1134.5 212.0,1126.8 213.8,1114.7 C215.7,1102.7 217.5,1081.5 221.4,1066.2 C225.3,1051.0 229.4,1033.6 237.5,1023.2 C245.6,1012.8 255.5,1011.7 269.9,1003.8 C284.3,995.9 305.0,988.7 323.9,976.0 C342.8,963.3 364.4,942.5 383.3,927.5 C402.2,912.5 420.2,898.5 437.3,885.8 C454.4,873.1 474.6,863.8 485.9,851.1 C497.2,838.4 498.1,830.2 505.3,809.4 C512.5,788.5 521.2,753.8 529.1,726.0 C537.0,698.2 548.8,668.0 552.8,642.5 C556.8,617.0 553.1,598.4 552.8,572.9 C552.4,547.4 549.6,514.8 550.7,489.2 C551.8,463.6 556.1,443.9 559.3,419.5 C562.5,395.1 563.4,361.3 570.1,342.7 C576.8,324.1 590.8,322.9 599.3,307.8 C607.8,292.7 614.6,269.4 620.9,251.9 C627.2,234.4 632.6,215.8 637.1,203.0 C641.6,190.2 642.9,183.1 647.9,175.0 C652.9,166.9 664.1,158.1 667.3,154.7" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M667.3,154.7 C663.2,153.4 651.1,148.8 642.5,147.0 C633.9,145.2 625.4,144.2 615.5,144.2 C605.6,144.2 593.0,145.8 583.1,147.0 C573.2,148.2 563.6,149.9 556.1,151.2 C548.6,152.5 541.2,154.4 538.2,155.0" fill="none" stroke="#3b2a1a" stroke-opacity=".18" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M667.3,154.7 C663.2,153.4 651.1,148.8 642.5,147.0 C633.9,145.2 625.4,144.2 615.5,144.2 C605.6,144.2 593.0,145.8 583.1,147.0 C573.2,148.2 563.6,149.9 556.1,151.2 C548.6,152.5 541.2,154.4 538.2,155.0" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="r-lunes" d="M667.3,154.7 C663.2,153.4 651.1,148.8 642.5,147.0 C633.9,145.2 625.4,144.2 615.5,144.2 C605.6,144.2 593.0,145.8 583.1,147.0 C573.2,148.2 563.6,149.9 556.1,151.2 C548.6,152.5 541.2,154.4 538.2,155.0" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10"/><circle cx="498.8" cy="851.1" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="510.8" y="856.1" class="lbl " text-anchor="start">Xàtiva</text><circle cx="246.2" cy="1013.5" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="236.2" y="1005.5" class="lbl minor" text-anchor="end">Moixent</text><circle cx="403.8" cy="1085.6" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="415.8" y="1090.6" class="lbl minor" text-anchor="start">Ontinyent</text><circle cx="588.5" cy="627.2" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="600.5" y="632.2" class="lbl minor" text-anchor="start">Alzira</text><g transform="translate(622 300)"><rect x="-27.0" y="-13" width="54" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="1" fill="#fff" font-family="var(--display)" font-weight="700" font-size="17" text-anchor="middle" dominant-baseline="central">V-31</text></g><g transform="translate(380 905)"><rect x="-27.0" y="-13" width="54" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="1" fill="#fff" font-family="var(--display)" font-weight="700" font-size="17" text-anchor="middle" dominant-baseline="central">A-35</text></g><g transform="translate(538.2 155)"><circle r="37" fill="#000" opacity=".18" cy="3"/><circle r="34" fill="#ffd400"/><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#111" transform="scale(1.629) translate(-12 -12)"/></g><text x="512" y="118" class="lbl big" text-anchor="end">Aeropuerto</text><text x="512" y="140" class="lbl tag" text-anchor="end">lun · 6:50</text><g transform="translate(667.3 154.7)"><circle r="31" fill="#000" opacity=".18" cy="3"/><circle r="28" fill="#111"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="#ffd400" transform="scale(1.342) translate(-12 -12)"/></g><text x="706" y="128" class="lbl big" text-anchor="start">Valencia</text><text x="706" y="150" class="lbl tag" text-anchor="start">dom noche</text><g transform="translate(210.3 1138.5)"><circle r="31" fill="#000" opacity=".18" cy="3"/><circle r="28" fill="#111"/><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" fill="#ffd400" transform="scale(1.342) translate(-12 -12)"/></g><text x="252" y="1128" class="lbl big" text-anchor="start">Fontanars</text><text x="252" y="1150" class="lbl tag" text-anchor="start">dom tarde · 1h15</text><g transform="translate(560 1160)"><rect x="-10" y="-26" width="270" height="44" rx="8" fill="#fffdf8" opacity=".85"/><rect x="0" y="0" width="125" height="6" fill="#2a2622"/><rect x="125" y="0" width="125" height="6" fill="#fffdf8" stroke="#2a2622" stroke-width="1.5"/><text x="0" y="-8" class="sc">0</text><text x="125" y="-8" class="sc" text-anchor="middle">10</text><text x="250" y="-8" class="sc" text-anchor="end">20 km</text></g><g transform="translate(788 1095)"><circle r="22" fill="#fffdf8" opacity=".85"/><path d="M0,-16 L7,6 L0,1 L-7,6Z" fill="#2a2622"/><text y="16" class="sc" text-anchor="middle" dominant-baseline="central">N</text></g><g id="car-vuelta" class="car" transform="translate(210.3 1138.5)"><circle r="21" fill="#111"/><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" fill="#ffd400" transform="scale(1.15) translate(-12 -12.5)"/></g></svg>
+    <article class="map"><header><span class="k">DOM 11 Y LUN 12</span><h3>Fontanars → Valencia → aeropuerto</h3></header>
+      <svg viewBox="100 60 720 1140" role="img" aria-label="Mapa en relieve de la vuelta: de Fontanars a Valencia el domingo, y de Valencia al aeropuerto el lunes de madrugada"><defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#3b2a1a" stop-opacity=".22"/></radialGradient></defs><image href="relief.jpg" x="0" y="0" width="820" height="1280"/><rect x="100" y="60" width="720" height="1140" fill="url(#vig)"/><text x="735" y="610" class="lbl water" transform="rotate(76 735 610)">MAR MEDITERRÁNEO</text><text x="650" y="395" class="lbl water">L'Albufera</text><path d="M210.3,1138.5 C210.9,1134.5 212.0,1126.8 213.8,1114.7 C215.7,1102.7 217.5,1081.5 221.4,1066.2 C225.3,1051.0 229.4,1033.6 237.5,1023.2 C245.6,1012.8 255.5,1011.7 269.9,1003.8 C284.3,995.9 305.0,988.7 323.9,976.0 C342.8,963.3 364.4,942.5 383.3,927.5 C402.2,912.5 420.2,898.5 437.3,885.8 C454.4,873.1 474.6,863.8 485.9,851.1 C497.2,838.4 498.1,830.2 505.3,809.4 C512.5,788.5 521.2,753.8 529.1,726.0 C537.0,698.2 548.8,668.0 552.8,642.5 C556.8,617.0 553.1,598.4 552.8,572.9 C552.4,547.4 549.6,514.8 550.7,489.2 C551.8,463.6 556.1,443.9 559.3,419.5 C562.5,395.1 563.4,361.3 570.1,342.7 C576.8,324.1 590.8,322.9 599.3,307.8 C607.8,292.7 614.6,269.4 620.9,251.9 C627.2,234.4 632.6,215.8 637.1,203.0 C641.6,190.2 642.9,183.1 647.9,175.0 C652.9,166.9 664.1,158.1 667.3,154.7" fill="none" stroke="#3b2a1a" stroke-opacity=".18" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M210.3,1138.5 C210.9,1134.5 212.0,1126.8 213.8,1114.7 C215.7,1102.7 217.5,1081.5 221.4,1066.2 C225.3,1051.0 229.4,1033.6 237.5,1023.2 C245.6,1012.8 255.5,1011.7 269.9,1003.8 C284.3,995.9 305.0,988.7 323.9,976.0 C342.8,963.3 364.4,942.5 383.3,927.5 C402.2,912.5 420.2,898.5 437.3,885.8 C454.4,873.1 474.6,863.8 485.9,851.1 C497.2,838.4 498.1,830.2 505.3,809.4 C512.5,788.5 521.2,753.8 529.1,726.0 C537.0,698.2 548.8,668.0 552.8,642.5 C556.8,617.0 553.1,598.4 552.8,572.9 C552.4,547.4 549.6,514.8 550.7,489.2 C551.8,463.6 556.1,443.9 559.3,419.5 C562.5,395.1 563.4,361.3 570.1,342.7 C576.8,324.1 590.8,322.9 599.3,307.8 C607.8,292.7 614.6,269.4 620.9,251.9 C627.2,234.4 632.6,215.8 637.1,203.0 C641.6,190.2 642.9,183.1 647.9,175.0 C652.9,166.9 664.1,158.1 667.3,154.7" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="r-vuelta" d="M210.3,1138.5 C210.9,1134.5 212.0,1126.8 213.8,1114.7 C215.7,1102.7 217.5,1081.5 221.4,1066.2 C225.3,1051.0 229.4,1033.6 237.5,1023.2 C245.6,1012.8 255.5,1011.7 269.9,1003.8 C284.3,995.9 305.0,988.7 323.9,976.0 C342.8,963.3 364.4,942.5 383.3,927.5 C402.2,912.5 420.2,898.5 437.3,885.8 C454.4,873.1 474.6,863.8 485.9,851.1 C497.2,838.4 498.1,830.2 505.3,809.4 C512.5,788.5 521.2,753.8 529.1,726.0 C537.0,698.2 548.8,668.0 552.8,642.5 C556.8,617.0 553.1,598.4 552.8,572.9 C552.4,547.4 549.6,514.8 550.7,489.2 C551.8,463.6 556.1,443.9 559.3,419.5 C562.5,395.1 563.4,361.3 570.1,342.7 C576.8,324.1 590.8,322.9 599.3,307.8 C607.8,292.7 614.6,269.4 620.9,251.9 C627.2,234.4 632.6,215.8 637.1,203.0 C641.6,190.2 642.9,183.1 647.9,175.0 C652.9,166.9 664.1,158.1 667.3,154.7" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M667.3,154.7 C663.2,153.4 651.1,148.8 642.5,147.0 C633.9,145.2 625.4,144.2 615.5,144.2 C605.6,144.2 593.0,145.8 583.1,147.0 C573.2,148.2 563.6,149.9 556.1,151.2 C548.6,152.5 541.2,154.4 538.2,155.0" fill="none" stroke="#3b2a1a" stroke-opacity=".18" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M667.3,154.7 C663.2,153.4 651.1,148.8 642.5,147.0 C633.9,145.2 625.4,144.2 615.5,144.2 C605.6,144.2 593.0,145.8 583.1,147.0 C573.2,148.2 563.6,149.9 556.1,151.2 C548.6,152.5 541.2,154.4 538.2,155.0" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="r-lunes" d="M667.3,154.7 C663.2,153.4 651.1,148.8 642.5,147.0 C633.9,145.2 625.4,144.2 615.5,144.2 C605.6,144.2 593.0,145.8 583.1,147.0 C573.2,148.2 563.6,149.9 556.1,151.2 C548.6,152.5 541.2,154.4 538.2,155.0" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10"/><circle cx="498.8" cy="851.1" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="510.8" y="856.1" class="lbl " text-anchor="start">Xàtiva</text><circle cx="246.2" cy="1013.5" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="236.2" y="1005.5" class="lbl minor" text-anchor="end">Moixent</text><circle cx="403.8" cy="1085.6" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="415.8" y="1090.6" class="lbl minor" text-anchor="start">Ontinyent</text><circle cx="588.5" cy="627.2" r="4.5" fill="#fffdf8" stroke="#5d5850" stroke-width="2"/><text x="600.5" y="632.2" class="lbl minor" text-anchor="start">Alzira</text><g transform="translate(622 300)"><rect x="-27.0" y="-13" width="54" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="0" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">V-31</text></g><g transform="translate(380 905)"><rect x="-27.0" y="-13" width="54" height="26" rx="5" fill="#1d4f9c"/><text x="0" y="0" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">A-35</text></g><g transform="translate(538.2 155)"><circle r="37" fill="#000" opacity=".18" cy="3"/><circle r="34" fill="#ffd400"/><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#111" transform="scale(1.629) translate(-12 -12)"/></g><text x="512" y="118" class="lbl big" text-anchor="end">Aeropuerto</text><text x="512" y="140" class="lbl tag" text-anchor="end">lun · 6:50</text><g transform="translate(667.3 154.7)"><circle r="31" fill="#000" opacity=".18" cy="3"/><circle r="28" fill="#111"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="#ffd400" transform="scale(1.342) translate(-12 -12)"/></g><text x="706" y="128" class="lbl big" text-anchor="start">Valencia</text><text x="706" y="150" class="lbl tag" text-anchor="start">dom noche</text><g transform="translate(210.3 1138.5)"><circle r="31" fill="#000" opacity=".18" cy="3"/><circle r="28" fill="#111"/><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" fill="#ffd400" transform="scale(1.342) translate(-12 -12)"/></g><text x="252" y="1128" class="lbl big" text-anchor="start">Fontanars</text><text x="252" y="1150" class="lbl tag" text-anchor="start">dom tarde · 1h15</text><g transform="translate(560 1160)"><rect x="-14" y="-31" width="278" height="48" rx="8" fill="#fffdf8" opacity=".85"/><rect x="0" y="0" width="125" height="6" fill="#2a2622"/><rect x="125" y="0" width="125" height="6" fill="#fffdf8" stroke="#2a2622" stroke-width="1.5"/><text x="0" y="-8" class="sc">0</text><text x="125" y="-8" class="sc" text-anchor="middle">10</text><text x="250" y="-8" class="sc" text-anchor="end">20 km</text></g><g transform="translate(788 1095)"><circle r="22" fill="#fffdf8" opacity=".85"/><path d="M0,-16 L7,6 L0,1 L-7,6Z" fill="#2a2622"/><text y="16" class="sc" text-anchor="middle" dominant-baseline="central">N</text></g><g id="car-vuelta" class="car" transform="translate(210.3 1138.5)"><circle r="21" fill="#111"/><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" fill="#ffd400" transform="scale(1.15) translate(-12 -12.5)"/></g></svg>
       <ul class="legs"><li>Domingo: ≈ 105 km · 1h15 a Valencia</li><li>Lunes 05:15: 15-20 min al aeropuerto</li></ul></article>
   </div>
   <p class="note">Relieve con datos de elevación reales. Trazado de carreteras y tiempos aproximados.</p>
 </div></section>
 
 <section id="perfil" class="s-panel"><div class="in">
-  <div class="sign"><span class="g">D4</span><h2>El perfil de verdad</h2></div>
-  <div class="stats"><div><b>23,7</b><span>KM</span></div><div><b>+859</b><span>M DESNIVEL</span></div><div><b>958</b><span>M MÁXIMO</span></div><div><b>611</b><span>M MÍNIMO</span></div></div>
+  <div class="sign"><span class="g">D4</span><h2>El perfil, más o menos</h2></div>
+  <div class="stats"><div><b>≈22</b><span>KM</span></div><div><b>≈+850</b><span>M DESNIVEL</span></div><div><b>≈950</b><span>M ARRIBA</span></div><div><b>≈610</b><span>M SALIDA</span></div></div>
   <div class="altbox">
-    <div class="rd" id="rd"><b id="rdk">km 0,0 · 616 m</b><span id="rdm">Arrastra el dedo por el perfil.</span></div>
-    <svg viewBox="0 0 640 310" id="prof" role="img" aria-label="Perfil de altitud real del Tarahumara Trail: 23,7 km con 859 m de desnivel positivo y máximo de 958 m. Recórrelo para ver la altitud en cada punto.">
+    <div class="rd" id="rd"><b id="rdk">km 0 · ≈620 m</b><span id="rdm">Arrastra el dedo por el perfil.</span></div>
+    <svg viewBox="0 0 640 300" id="prof" role="img" aria-label="Perfil orientativo del Tarahumara Trail: unos 22 km con unos 850 m de desnivel positivo y techo cerca de 950 m. Recórrelo para ver la altitud aproximada.">
       <defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd400" stop-opacity=".45"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/></linearGradient></defs>
       <g id="grid"></g>
       <path id="area" fill="url(#pg)"/>
@@ -372,16 +372,16 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
       <circle id="pc" r="10" fill="#fff" stroke="#000" stroke-width="2"/>
     </svg>
   </div>
-  <p class="note">Track real de un corredor en la edición de 2024, sacado de <a href="https://es.wikiloc.com/rutas-carrera-por-montana/tarahumara-2024-163432243" target="_blank" rel="noopener">Wikiloc</a>. El recorrido de 2027 puede cambiar algo.</p>
+  <p class="note">Perfil orientativo, suavizado a partir del recorrido de 2024. El de 2027 todavía no está publicado y puede cambiar.</p>
 </div></section>
 
 <section id="lineup" class="s-yellow"><div class="in">
   <div class="sign"><span class="g">E5</span><h2>Line-up</h2></div>
   <div class="poster">
     <span class="ed">FONTANARS DELS ALFORINS · 11ª EDICIÓN · 10 Y 11 DE ABRIL</span>
-    <div class="t1">Tarahumara Trail<small>22 KM · DOMINGO 11 · 09:00</small></div>
+    <div class="t1">Tarahumara Trail<small>DOMINGO 11 · 09:00</small></div>
     <hr>
-    <div class="t2"><span class="i">Sprintrail 14K<sup>DOM</sup></span><span class="i">BTT<sup>SÁB</sup></span><span class="i">E-bike<sup>SÁB</sup></span></div>
+    <div class="t2"><span class="i">Trail 22K<sup>DOM</sup></span><span class="i">Sprintrail 14K<sup>DOM</sup></span><span class="i">BTT<sup>SÁB</sup></span><span class="i">E-bike<sup>SÁB</sup></span></div>
     <div class="t3"><span class="i">Grupo Siete<sup>DOM</sup></span><span class="i">Peligro Zero<sup>SÁB</sup></span><span class="i">Xaranga Xeqfort<sup>DOM</sup></span></div>
     <div class="t4"><span class="i">Marcha senderista</span><span class="i">Senda del Moro</span><span class="i">Cortafuegos del Ponsalet</span><span class="i">Gran avituallamiento</span><span class="i">Fiesta en meta</span><span class="i">Fisio</span><span class="i">Box vigilado</span><span class="i">Taller y lavado de bici</span><span class="i">Vino en la bolsa</span><span class="i">Camiseta técnica</span></div>
     <div class="links"><a href="https://tarahumara.es/galeria/" target="_blank" rel="noopener">FOTOS 2026 ↗</a><a href="https://www.instagram.com/tarahumara_trail_btt/" target="_blank" rel="noopener">INSTAGRAM ↗</a></div>
@@ -399,7 +399,7 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   <div class="phone">
     <div class="hd">🏁 Tarahumara 27<small>Elena, tú y el resto</small></div>
     <div class="log" id="log" aria-live="polite"></div>
-    <div class="bar"><button type="button" id="chatb">Siguiente mensaje</button></div>
+    <div class="bar"><div class="inp ph" id="chatin" aria-hidden="true">Mensaje</div><button type="button" id="chatb" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
   </div>
 </div></section>
 
@@ -442,48 +442,80 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   $('embark').addEventListener('click',()=>embark(true));
   if(location.hash && location.hash!=='#top'){embark(false);const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50);}
   $('back').addEventListener('click',e=>{e.preventDefault();document.body.classList.add('at-cover');window.scrollTo(0,0);});
-  // Reloj
+  // Panel de salidas: una letra por casilla, centrada
+  const sb=$('sb'),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const ROWS=[
+    {d:'VIE 9', h:'17:30',p:'LPA → VLC',       t:'VALENCIA',      s:'A TIEMPO',  c:'ok'},
+    {d:'SAB 10',h:'09:00',p:'BTT + E-BIKE',    t:'SENDA DEL MORO',s:'EN HORA',   c:'ok'},
+    {d:'SAB 10',h:'22:00',p:'FIESTA',          t:'LA PLAZA',      s:'RETRASO',   c:''},
+    {d:'DOM 11',h:'09:00',p:'TARAHUMARA TRAIL',t:'META',          s:'EMBARQUE',  c:'',hl:1},
+    {d:'DOM 11',h:'12:00',p:'FIESTA EN META',  t:'GRUPO SIETE',   s:'ULT AVISO', c:''},
+    {d:'LUN 12',h:'06:50',p:'VLC → LPA',       t:'GRAN CANARIA',  s:'AGUJETAS',  c:'bad'}];
+  const mq=matchMedia('(max-width:700px)');let tiles=[];
+  const mkCol=(txt,n,cls,lab)=>{const col=document.createElement('div');col.className='sbcol'+(cls?' '+cls:'');col.setAttribute('role','cell');col.setAttribute('aria-label',lab);
+    [...txt.padEnd(n).slice(0,n)].forEach(ch=>{const t=document.createElement('span');t.className='tile';t.setAttribute('aria-hidden','true');t.dataset.c=ch;t.textContent=ch;col.appendChild(t);tiles.push(t);});return col;};
+  const mkHead=cols=>{const hr=document.createElement('div');hr.className='sbrow sbhead';hr.setAttribute('role','row');cols.forEach(c=>{const e=document.createElement('div');e.className='sbcol';e.setAttribute('role','columnheader');e.style.setProperty('--n',c[3]);e.innerHTML=c[0]+'<small>'+c[1]+'</small>';hr.appendChild(e);});return hr;};
+  function build(){const m=mq.matches;sb.textContent='';tiles=[];
+    if(m){const L1=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['ESTADO','REMARKS','s',9]],N=20,tg=1,cg=7;
+      const tw=Math.floor((sb.clientWidth-(N-3)*tg-2*cg)/N);[sb,$('cd')].forEach(e=>{e.style.setProperty('--tw',Math.min(tw,30)+'px');e.style.setProperty('--tg',tg+'px');e.style.setProperty('--cg',cg+'px');});
+      sb.classList.add('two');sb.appendChild(mkHead(L1));
+      ROWS.forEach(r=>{const g=document.createElement('div');g.className='sbpair'+(r.hl?' hl':'');
+        const a=document.createElement('div');a.className='sbrow';a.setAttribute('role','row');a.appendChild(mkCol(r.d,6,'',r.d));a.appendChild(mkCol(r.h,5,'',r.h));a.appendChild(mkCol(r.s,9,'st '+r.c,r.s));
+        const b=document.createElement('div');b.className='sbrow';b.setAttribute('role','row');b.appendChild(mkCol(r.p,N,'pl',r.p));
+        g.appendChild(a);g.appendChild(b);sb.appendChild(g);});
+    }else{const cols=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['VUELO / PRUEBA','FLIGHT / EVENT','p',16],['DESTINO','DESTINATION','t',14],['ESTADO','REMARKS','s',9]];
+      const n=cols.reduce((a,c)=>a+c[3],0),tg=3,cg=10;const tw=Math.floor((sb.clientWidth-(n-cols.length)*tg-(cols.length-1)*cg)/n);
+      [sb,$('cd')].forEach(e=>{e.style.setProperty('--tw',Math.min(tw,30)+'px');e.style.setProperty('--tg',tg+'px');e.style.setProperty('--cg',cg+'px');});
+      sb.classList.remove('two');sb.appendChild(mkHead(cols));
+      ROWS.forEach(r=>{const row=document.createElement('div');row.className='sbrow'+(r.hl?' hl':'');row.setAttribute('role','row');cols.forEach(c=>row.appendChild(mkCol(r[c[2]],c[3],c[2]==='s'?'st '+r.c:'',r[c[2]])));sb.appendChild(row);});}
+  }
+  function flap(){if(reduce)return;tiles.forEach((t,k)=>{const c=t.dataset.c;if(c===' ')return;let n=0;const N=4+(k%7);const iv=setInterval(()=>{n++;t.textContent=n>=N?c:CH[Math.floor(Math.random()*CH.length)];if(n>=N)clearInterval(iv);},55);});}
+  build();flap();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();cdTick();},120);});
+  setInterval(()=>{if(document.body.classList.contains('at-cover'))flap();},10000);
   const tc=()=>{const d=new Date();$('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes());};tc();setInterval(tc,15000);
-  // Panel split-flap
-  const rows=[['VIE 9','17:30','LPA→VLC','FONTANARS','A TIEMPO','ok'],['SÁB 10','09:00','BTT + E-BIKE','SENDA DEL MORO','EN HORA','ok'],['SÁB 10','TARDE','FIESTA','LA PLAZA','RETRASO',''],['DOM 11','09:00','TARAHUMARA TRAIL','META','EMBARQUE','ok','hl'],['DOM 11','12:00','FIESTA EN META','GRUPO SIETE','ÚLT. AVISO',''],['LUN 12','06:50','VLC→LPA','GRAN CANARIA','AGUJETAS','bad']];
-  const tb=document.querySelector('#flap tbody'), CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  rows.forEach(r=>{const tr=document.createElement('tr');if(r[6])tr.className='hl';r.slice(0,5).forEach((t,i)=>{const td=document.createElement('td');td.dataset.t=t;td.textContent=t;if(i===4){td.className=(r[5]?'st-'+r[5]:'')+(r[4]==='EMBARQUE'?' blink':'');}tr.appendChild(td);});tb.appendChild(tr);});
-  function flap(){tb.querySelectorAll('td').forEach((td,k)=>{const t=td.dataset.t;let n=0;const iv=setInterval(()=>{n++;td.textContent=t.split('').map((c,j)=>j<n-3||c===' '?c:CH[Math.floor(Math.random()*CH.length)]).join('');if(n>t.length+3){clearInterval(iv);td.textContent=t;}},35+(k%5)*6);});}
-  if(!reduce){flap();setInterval(()=>{if(document.body.classList.contains('at-cover'))flap();},9000);}
-  // Cuenta atrás
-  const cd=$('cd');
-  function tick(){let s=Math.floor((Date.parse(cd.dataset.target)-Date.now())/1000);if(s<=0){cd.hidden=true;return;}const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};cd.querySelectorAll('b').forEach(b=>b.textContent=v[b.dataset.u]);}
-  tick();setInterval(tick,1000);
+  // Cuenta atrás en casillas
+  const cd=$('cd'),cdt=$('cdt');
+  function cdTick(){let s=Math.floor((Date.parse(cd.dataset.target)-Date.now())/1000);if(s<=0){cd.hidden=true;return;}
+    const txt=Math.floor(s/86400)+'D '+pad(Math.floor(s%86400/3600))+'H '+pad(Math.floor(s%3600/60))+'M '+pad(s%60)+'S';
+    if(cdt.children.length!==txt.length){cdt.textContent='';[...txt].forEach(()=>{const t=document.createElement('span');t.className='tile';cdt.appendChild(t);});}
+    [...txt].forEach((ch,i)=>{if(cdt.children[i].textContent!==ch)cdt.children[i].textContent=ch;});cdt.setAttribute('aria-label',txt);}
+  cdTick();setInterval(cdTick,1000);
   // Plan: 4 columnas, la elegida abierta
   const days=[...document.querySelectorAll('.day')],grid=$('days');
-  function openDay(i){days.forEach((d,j)=>{d.classList.toggle('on',i===j);d.querySelector('button').setAttribute('aria-expanded',i===j);});grid.style.setProperty('--cols',days.map((_,j)=>j===i?'minmax(0,1fr)':'var(--k)').join(' '));}
-  days.forEach((d,i)=>d.querySelector('button').addEventListener('click',()=>openDay(i)));openDay(0);
+  function sizeDays(){const k=days[1].getBoundingClientRect().width&&parseFloat(getComputedStyle(grid).getPropertyValue('--k'))||54;const kw=days.find(d=>!d.classList.contains('on')).getBoundingClientRect().width;grid.style.setProperty('--ow',Math.max(180,grid.clientWidth-3*kw-18)+'px');}
+  function openDay(i){days.forEach((d,j)=>{d.classList.toggle('on',i===j);d.querySelector('button').setAttribute('aria-expanded',i===j);});}
+  addEventListener('resize',sizeDays);
+  days.forEach((d,i)=>d.querySelector('button').addEventListener('click',()=>openDay(i)));openDay(0);sizeDays();$('embark').addEventListener('click',()=>setTimeout(sizeDays,30));
   // Altimetría (track real 2024, 161 puntos)
-  const ALT=[616, 617, 620, 621, 618, 622, 626, 629, 634, 641, 648, 659, 667, 670, 672, 676, 685, 694, 704, 715, 723, 726, 728, 757, 790, 816, 837, 862, 898, 912, 921, 917, 911, 900, 883, 867, 853, 834, 825, 802, 777, 740, 715, 700, 691, 680, 675, 663, 658, 652, 692, 718, 745, 771, 807, 827, 823, 814, 821, 822, 825, 822, 813, 802, 791, 778, 765, 755, 741, 720, 705, 687, 685, 689, 682, 690, 697, 708, 716, 733, 751, 757, 767, 780, 793, 802, 813, 823, 836, 846, 837, 810, 790, 781, 778, 796, 819, 829, 846, 871, 882, 884, 887, 887, 882, 894, 896, 895, 915, 933, 936, 936, 931, 916, 917, 930, 933, 932, 938, 937, 931, 945, 950, 955, 956, 953, 951, 949, 945, 946, 944, 923, 896, 867, 845, 819, 793, 770, 753, 743, 730, 721, 731, 739, 721, 711, 696, 682, 672, 665, 660, 650, 643, 635, 628, 624, 622, 620, 617, 614, 611],KM=23.74,X0=62,X1=628,Y0=30,Y1=262,A0=580,A1=980;
+  const RAW=[616, 617, 620, 621, 618, 622, 626, 629, 634, 641, 648, 659, 667, 670, 672, 676, 685, 694, 704, 715, 723, 726, 728, 757, 790, 816, 837, 862, 898, 912, 921, 917, 911, 900, 883, 867, 853, 834, 825, 802, 777, 740, 715, 700, 691, 680, 675, 663, 658, 652, 692, 718, 745, 771, 807, 827, 823, 814, 821, 822, 825, 822, 813, 802, 791, 778, 765, 755, 741, 720, 705, 687, 685, 689, 682, 690, 697, 708, 716, 733, 751, 757, 767, 780, 793, 802, 813, 823, 836, 846, 837, 810, 790, 781, 778, 796, 819, 829, 846, 871, 882, 884, 887, 887, 882, 894, 896, 895, 915, 933, 936, 936, 931, 916, 917, 930, 933, 932, 938, 937, 931, 945, 950, 955, 956, 953, 951, 949, 945, 946, 944, 923, 896, 867, 845, 819, 793, 770, 753, 743, 730, 721, 731, 739, 721, 711, 696, 682, 672, 665, 660, 650, 643, 635, 628, 624, 622, 620, 617, 614, 611];const ALT=RAW.map((_,i)=>{let s=0,n=0;for(let j=i-5;j<=i+5;j++){if(j>=0&&j<RAW.length){s+=RAW[j];n++;}}return s/n;}),KM=22,X0=46,X1=628,Y0=30,Y1=262,A0=580,A1=980;
   const X=k=>X0+k/KM*(X1-X0),Y=a=>Y0+(A1-a)/(A1-A0)*(Y1-Y0),NS='http://www.w3.org/2000/svg';
   const kmOf=i=>i/(ALT.length-1)*KM;
   let d='';ALT.forEach((a,i)=>{d+=(i?'L':'M')+X(kmOf(i)).toFixed(1)+','+Y(a).toFixed(1);});
   $('curve').setAttribute('d',d);$('area').setAttribute('d',d+'L'+X1+','+Y1+'L'+X0+','+Y1+'Z');
   const el=(n,at,t)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);if(t)e.textContent=t;return e;};
-  const gr=$('grid');[600,700,800,900].forEach(a=>{gr.appendChild(el('line',{x1:X0,x2:X1,y1:Y(a),y2:Y(a),stroke:'#2a2a2e'}));gr.appendChild(el('text',{x:X0-8,y:Y(a)+7,'text-anchor':'end',class:'ax'},a));});
-  [0,5,10,15,20].forEach(k=>gr.appendChild(el('text',{x:X(k),y:296,'text-anchor':k?'middle':'start',class:'ax'},k+(k===20?' km':''))));
-  const WPS=[[13.5,'Refugio de Castelló'],[16.7,'Albergue de Rita'],[20.0,'Cisterna del Moro']];
+  const gr=$('grid');[600,700,800,900].forEach(a=>{gr.appendChild(el('line',{x1:X0,x2:X1,y1:Y(a),y2:Y(a),stroke:'#2a2a2e'}));gr.appendChild(el('text',{x:X0-8,y:Y(a)+5,'text-anchor':'end',class:'ax'},a));});
+  [0,5,10,15,20].forEach(k=>gr.appendChild(el('text',{x:X(k),y:288,'text-anchor':k?'middle':'start',class:'ax'},k+(k===20?' km':''))));
   const altAt=k=>{const f=k/KM*(ALT.length-1),i=Math.floor(f),t=f-i;return ALT[i]+(ALT[Math.min(i+1,ALT.length-1)]-ALT[i])*t;};
-  WPS.forEach(([k])=>$('wps').appendChild(el('circle',{cx:X(k),cy:Y(altAt(k)),r:5,fill:'#000',stroke:'#ffd400','stroke-width':2})));
-  const imax=ALT.indexOf(Math.max(...ALT));$('wps').appendChild(el('text',{x:X(kmOf(imax)),y:Y(ALT[imax])-10,'text-anchor':'middle',class:'wp'},'958 m'));
-  const moods=[[0,'Salida. Todo es ilusión y música.'],[2.5,'Empieza la primera subida. ¿Quién ha elegido esto?'],[4.3,'Primer techo. Las vistas compensan. Un poco.'],[5.3,'Bajada larga. Tus rodillas tienen opiniones.'],[7.6,'Otra vez para arriba. Ya no hablas, solo respiras.'],[10.3,'Respiro corto. No te acostumbres.'],[13.2,'Refugio de Castelló. Te quedarías a vivir aquí.'],[16.5,'Albergue de Rita. Sigues subiendo, sí.'],[18.2,'El techo de la carrera. Lloras, pero de emoción.'],[19.8,'Cisterna del Moro. A partir de aquí todo baja.'],[22.3,'Ya se oye la xaranga. Haz como que vas sobrado.'],[23.5,'META. Vino, fiesta y nadie te quita lo bailado.']];
+  const imax=ALT.indexOf(Math.max(...ALT));$('wps').appendChild(el('text',{x:X(kmOf(imax)),y:Y(ALT[imax])-12,'text-anchor':'middle',class:'wp'},'≈950 m'));
+  const moods=[[0,'Salida. Todo es ilusión y música.'],[2.3,'Empieza la primera subida. ¿Quién ha elegido esto?'],[4,'Primer techo. Las vistas compensan. Un poco.'],[5,'Bajada larga. Tus rodillas tienen opiniones.'],[7.2,'Otra vez para arriba. Ya no hablas, solo respiras.'],[9.8,'Respiro corto. No te acostumbres.'],[12.5,'Avituallamiento. Te quedarías a vivir aquí.'],[15.6,'Sigues subiendo, sí. Nadie te lo había dicho.'],[17.2,'El techo de la carrera. Lloras, pero de emoción.'],[18.8,'A partir de aquí todo baja.'],[21,'Ya se oye la xaranga. Haz como que vas sobrado.'],[21.8,'META. Vino, fiesta y nadie te quita lo bailado.']];
   const prof=$('prof'),pl=$('pl'),pc=$('pc');
-  function show(x){x=Math.max(X0,Math.min(X1,x));const k=(x-X0)/(X1-X0)*KM,a=altAt(k);pl.setAttribute('x1',x);pl.setAttribute('x2',x);pc.setAttribute('cx',x);pc.setAttribute('cy',Y(a));let m=moods[0][1];moods.forEach(o=>{if(k>=o[0])m=o[1];});$('rdk').textContent='km '+k.toFixed(1).replace('.',',')+' · '+Math.round(a)+' m';$('rdm').textContent=m;}
+  function show(x){x=Math.max(X0,Math.min(X1,x));const k=(x-X0)/(X1-X0)*KM,a=altAt(k);pl.setAttribute('x1',x);pl.setAttribute('x2',x);pc.setAttribute('cx',x);pc.setAttribute('cy',Y(a));let m=moods[0][1];moods.forEach(o=>{if(k>=o[0])m=o[1];});$('rdk').textContent='km '+Math.round(k)+' · ≈'+Math.round(a/10)*10+' m';$('rdm').textContent=m;}
   const px=e=>{const r=prof.getBoundingClientRect();return (e.clientX-r.left)/r.width*640;};
   prof.addEventListener('pointerdown',e=>{show(px(e));try{prof.setPointerCapture(e.pointerId);}catch(_){}});
   prof.addEventListener('pointermove',e=>show(px(e)));
   show(X0);$('rdm').textContent='Arrastra el dedo por el perfil.';
-  // Furgo
-  function drive(car,paths,ms,btn){const lens=paths.map(p=>p.getTotalLength()),total=lens.reduce((a,b)=>a+b,0);btn.disabled=true;car.classList.add('on');const t0=performance.now();
-    function f(now){let k=reduce?1:Math.min(1,(now-t0)/ms);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;let d=k*total,i=0;while(i<lens.length-1&&d>lens[i]){d-=lens[i];i++;}const pt=paths[i].getPointAtLength(Math.min(d,lens[i]));car.setAttribute('transform','translate('+pt.x+' '+pt.y+')');if(k<1)requestAnimationFrame(f);else{btn.disabled=false;btn.textContent='↺ OTRA VEZ';}}requestAnimationFrame(f);}
-  const bi=$('go-ida'),bv=$('go-vuelta');
-  bi.addEventListener('click',()=>drive($('car-ida'),[$('r-ida')],5000,bi));
-  bv.addEventListener('click',()=>drive($('car-vuelta'),[$('r-vuelta'),$('r-lunes')],6000,bv));
+  // Furgo en bucle constante (solo anima cuando el mapa está a la vista)
+  function loop(car,paths,ms){const lens=paths.map(p=>p.getTotalLength()),total=lens.reduce((a,b)=>a+b,0);let vis=false,t0=null;car.classList.add('on');
+    const place=k=>{let d=k*total,i=0;while(i<lens.length-1&&d>lens[i]){d-=lens[i];i++;}const pt=paths[i].getPointAtLength(Math.min(d,lens[i]));car.setAttribute('transform','translate('+pt.x+' '+pt.y+')');};
+    place(0);if(reduce){place(.5);return;}
+    function f(now){if(!vis){t0=null;return;}if(t0===null)t0=now;let k=((now-t0)%(ms+1200))/ms;k=Math.min(1,k);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;place(k);requestAnimationFrame(f);}
+    new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v&&!vis){vis=true;requestAnimationFrame(f);}else if(!v)vis=false;}).observe(car.ownerSVGElement);}
+  loop($('car-ida'),[$('r-ida')],7000);
+  loop($('car-vuelta'),[$('r-vuelta'),$('r-lunes')],8000);
+  // Puntos del line-up solo entre elementos de la misma línea
+  const t4=[...document.querySelectorAll('.t4 .i')];
+  function dots(){t4.forEach(i=>i.classList.remove('ls'));for(let pass=0;pass<2;pass++){let prev=null;t4.forEach(i=>{const t=i.offsetTop;if(prev===null||t>prev+2)i.classList.add('ls');else i.classList.remove('ls');prev=t;});}}
+  dots();addEventListener('resize',dots);if(document.fonts)document.fonts.ready.then(dots);$('embark').addEventListener('click',()=>setTimeout(dots,60));
   // Diccionario
   const words=[
     ['Ànim!','¡Ánimo!','Te lo gritarán en cada cuesta. Sonríe aunque por dentro estés en modo avión.'],
@@ -495,7 +527,7 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
     ['Mare meua','Madre mía','Para cuando veas el cortafuegos del Ponsalet desde abajo.'],
     ['Pujada / baixada','Subida / bajada','Son dos palabras. Tus cuádriceps las cuentan como veinte.'],
     ['Aigua','Agua','Lo que pides en el avituallamiento. El vino va después, tranqui.'],
-    ['Ni de conya','Ni de broma','Respuesta oficial el domingo a "¿repetimos?". El lunes ya es un sí.'],
+    ['Anem de farra','Nos vamos de fiesta','El plan oficial del sábado. Y del domingo. El viernes, según aguantes.'],
     ['Bon profit','Buen provecho','Se dice antes de comer. Lo de la foto al plato va aparte.'],
     ['Me\'n vaig a gitar','Me voy a la cama','Nadie la ha dicho antes de las 3 en fiestas. No seas tú.']
   ];
@@ -507,7 +539,8 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   const msgs=[['sys','Elena ha creado el grupo "Tarahumara 27"'],['Elena','Os venís al Tarahumara. No es una pregunta 🏁'],['Elena','10 y 11 de abril, Fontanars dels Alforins'],['me','¿y eso dónde está?'],['Elena','Valencia. Montaña, viñas y fiesta los dos días'],['me','¿cuánto es?'],['Elena','Vuelo de residente ida y vuelta unos 35 €. Inscripción 28 €. Dormir y coche, resueltos'],['me','vale pero yo no corro 22 km'],['Elena','Hay Sprintrail de 14. O BTT el sábado'],['me','¿y si no entreno?'],['Elena','Pues sufres. Pero con música en directo'],['sys','Elena ha fijado un mensaje: INSCRIPCIONES 12 DE DICIEMBRE'],['me','dentro 🙋']];
   let mi=0,busy=false,started=false;const cb=$('chatb');
   function add(w,t){const d=document.createElement('div');if(w==='sys'){d.className='sys';d.textContent=t;}else{d.className='msg'+(w==='me'?' me':'');if(w!=='me'){const i=document.createElement('i');i.textContent=w;d.appendChild(i);}d.appendChild(document.createTextNode(t));}log.appendChild(d);log.scrollTop=log.scrollHeight;}
-  function setBtn(){if(mi>=msgs.length){cb.disabled=false;cb.textContent='↺ Empezar otra vez';return;}const [w,t]=msgs[mi];if(w==='me'&&!busy){cb.disabled=false;cb.textContent='Enviar: '+t;}else{cb.disabled=true;cb.textContent='Elena está escribiendo…';}}
+  const ci=$('chatin'),SEND=cb.innerHTML,AGAIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></svg>';
+  function setBtn(){if(mi>=msgs.length){cb.disabled=false;cb.innerHTML=AGAIN;cb.setAttribute('aria-label','Empezar otra vez');ci.textContent='Fin del chat';ci.classList.add('ph');return;}cb.innerHTML=SEND;cb.setAttribute('aria-label','Enviar mensaje');const [w,t]=msgs[mi];if(w==='me'&&!busy){cb.disabled=false;ci.textContent=t;ci.classList.remove('ph');}else{cb.disabled=true;ci.textContent='Mensaje';ci.classList.add('ph');}}
   function play(){busy=true;setBtn();if(mi>=msgs.length||msgs[mi][0]==='me'){busy=false;setBtn();return;}const [w,t]=msgs[mi++];
     if(w==='sys'||reduce){setTimeout(()=>{add(w,t);play();},reduce?0:500);return;}
     const ty=document.createElement('div');ty.className='typing';ty.textContent='Elena está escribiendo…';
