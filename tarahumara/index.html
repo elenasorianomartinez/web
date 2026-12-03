@@ -112,10 +112,10 @@ nav .logo{font:800 18px var(--display);letter-spacing:.04em;margin-right:6px;pad
 /* ---------- Secciones ---------- */
 section{padding-block:44px;scroll-margin-top:calc(46px + env(safe-area-inset-top,0px))}
 section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.sign{display:flex;align-items:stretch;gap:0;justify-self:start;border-radius:6px;overflow:hidden}
-.sign .g{background:#000;color:var(--y);font:800 22px var(--display);padding:6px 12px;display:flex;align-items:center;letter-spacing:.04em}
-.sign h2{background:var(--y);color:#000;font-size:clamp(28px,6vw,48px);padding:6px 14px 4px}
-.sign .ar{background:var(--y);color:#000;font:800 clamp(28px,6vw,48px)/1 var(--display);padding:6px 12px 0 0;display:flex;align-items:center}
+.sign{display:flex;justify-self:start;max-width:100%}
+.sign .g{display:none}
+.sign h2{background:var(--y);color:#000;font:800 clamp(19px,5.4vw,24px)/1 var(--display);letter-spacing:.07em;text-transform:uppercase;padding:9px 18px 7px;border-radius:99px;white-space:nowrap}
+.sign .ar{display:none}
 .note{color:var(--muted);font-size:13px;margin:0}
 .s-dark{background:var(--bg)}
 .s-panel{background:var(--bg)}
