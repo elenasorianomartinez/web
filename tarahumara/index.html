@@ -42,7 +42,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .brd .sb{width:100%}
 .brdh{font:700 13px/1 var(--display);letter-spacing:.18em;color:var(--muted);animation:bl 1.6s steps(1) infinite}
 body.brd-on{overflow:hidden}
-.who{position:fixed;left:0;right:0;top:-120px;bottom:-120px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(120px + env(safe-area-inset-top,0px)) 16px calc(120px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
+.who{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(200px + env(safe-area-inset-top,0px)) 16px calc(200px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
 .who[hidden]{display:none}.who.out{opacity:0;pointer-events:none}
 .who .wi{width:100%;max-width:520px;display:grid;gap:22px}
 .who .sign{justify-self:center}
@@ -534,8 +534,8 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const WHO={jorge:['Jorge','r'],gabri:['Gabri','r'],carla:['Carla','r'],victor:['Víctor','v'],nande:['Nande','a'],elena:['Elena','a'],pipe:['Pipe','a'],lea:['Lea','l']};
   let who=null;try{who=localStorage.getItem('fda-who');}catch(_){}if(!WHO[who])who=null;
   const whoEl=$('who');let whoThen=null;
-  function openWho(then){requestAnimationFrame(fitAll);whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('brd-on');}
-  function closeWho(){whoEl.classList.add('out');setTimeout(()=>{whoEl.hidden=true;},reduce?0:320);if(!whoThen)document.body.classList.remove('brd-on');const t=whoThen;whoThen=null;t&&t();}
+  let whoY=0;function openWho(then){whoY=scrollY;window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(fitAll);whoThen=then||null;document.querySelectorAll('.wp').forEach(b=>b.classList.toggle('sel',b.dataset.w===who));whoEl.classList.remove('out');whoEl.hidden=false;document.body.classList.add('brd-on');}
+  function closeWho(){whoEl.classList.add('out');setTimeout(()=>{whoEl.hidden=true;},reduce?0:320);if(!whoThen){document.body.classList.remove('brd-on');window.scrollTo({top:whoY,left:0,behavior:'instant'});}const t=whoThen;whoThen=null;t&&t();}
   document.querySelectorAll('.wp').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();who=b.dataset.w;try{localStorage.setItem('fda-who',who);}catch(_){}document.querySelectorAll('.wp').forEach(x=>x.classList.toggle('sel',x===b));applyWho();setTimeout(closeWho,reduce?0:380);}));
   function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;if(whoEl.hidden){openWho(goPlan);return;}goPlan();}
   function goPlan(){if(brd.hidden||brd.classList.contains('out'))return;requestAnimationFrame(()=>{fitMaps();fitAll();});document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
