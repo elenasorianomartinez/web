@@ -448,7 +448,10 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // Portada / embarque
   function embark(scroll){document.body.classList.remove('at-cover');if(scroll)requestAnimationFrame(()=>$('inside').scrollIntoView({behavior:reduce?'auto':'smooth'}));}
   $('embark').addEventListener('click',()=>embark(true));
-  if(location.hash && location.hash!=='#top'){embark(false);const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50);}
+  // Al recargar siempre se vuelve a la portada
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo(0,0);
   $('back').addEventListener('click',e=>{e.preventDefault();document.body.classList.add('at-cover');window.scrollTo(0,0);});
   // Índice: negro hasta que el panel queda atrás, entonces amarillo
   const nav=document.querySelector('nav'),brd=document.querySelector('.brd');
