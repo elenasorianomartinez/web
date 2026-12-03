@@ -108,18 +108,18 @@ section .in{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 
 /* Plan: 4 columnas siempre, la elegida se abre */
 .days{display:flex;gap:6px;min-height:330px;--k:clamp(54px,13.5vw,150px)}
-.day{cursor:pointer;flex:0 0 var(--k);min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:flex-grow .5s cubic-bezier(.25,.8,.25,1),background-color .3s,border-color .3s}
+.day{cursor:pointer;flex:0 0 var(--k);min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:flex-grow .26s cubic-bezier(.3,.7,.2,1),background-color .2s,border-color .2s}
 .day.on{flex-grow:1;border-color:#3a3a3e}
 .day>button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:14px 4px 12px;text-align:center}
 .day>button:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
 .day .dn{font:700 clamp(16px,4vw,20px)/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .day .dd{font:800 clamp(38px,9vw,52px)/1 var(--display);color:var(--y)}
-.day .tg{font:700 14px/1 var(--display);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;max-height:0;opacity:0;overflow:hidden;transition:opacity .3s,max-height .3s}
+.day .tg{font:700 14px/1 var(--display);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;max-height:0;opacity:0;overflow:hidden;transition:opacity .2s,max-height .2s}
 .day.on .tg{max-height:20px;opacity:1;margin-top:4px}
 .day.race{background:var(--y);border-color:var(--y)}
 .day.race .dn,.day.race .dd,.day.race .tg{color:#000}
-.day ul{list-style:none;margin:0;padding:6px 14px 16px;display:grid;gap:14px;align-content:start;width:var(--ow,260px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
-.day.on ul{opacity:1;visibility:visible;transition:opacity .35s ease .22s,visibility 0s}
+.day ul{list-style:none;margin:0;padding:6px 14px 16px;display:grid;gap:14px;align-content:start;width:var(--ow,260px);opacity:0;visibility:hidden;transition:opacity .12s ease,visibility 0s linear .12s}
+.day.on ul{opacity:1;visibility:visible;transition:opacity .2s ease .12s,visibility 0s}
 .day li{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}
 .day.race li{border-color:rgba(0,0,0,.2)}
 .day li time{justify-self:start;font:700 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;background:var(--y);color:#000;padding:4px 8px 3px;border-radius:4px;margin-bottom:4px}
@@ -167,7 +167,7 @@ details.alt[open] summary i{background:var(--y);color:#000}
 @media (max-width:760px){.maps{grid-template-columns:minmax(0,1fr)}}
 .map{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .map header{padding:12px 14px;display:grid;gap:6px;border-bottom:1px solid var(--line)}
-.map header h3{font-size:26px}
+.map header h3{font-size:clamp(16px,5vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .map header .k{font:700 11px var(--mono);color:var(--y);letter-spacing:.12em}
 .map svg{display:block;width:100%;height:auto}
 .map .legs{list-style:none;margin:0;padding:10px 14px 14px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
