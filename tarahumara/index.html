@@ -45,10 +45,8 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .brd[hidden]{display:none}.brd.out{opacity:0;pointer-events:none}
 .brd .in{display:grid;gap:26px;justify-items:center;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
 .brd .sb{width:100%}
-.tap{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:100%;max-width:560px;margin:16px auto 0;height:56px;border-radius:999px;background:var(--y);color:#000;font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.08em;text-box:trim-both cap alphabetic;animation:tapp 1.8s ease-in-out infinite}
-.tap:active{transform:scale(.97)}
-.brd .tap{width:auto;padding:0 34px;margin:0}
-@keyframes tapp{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.55)}60%{box-shadow:0 0 0 12px rgba(255,212,0,0)}}
+.brdh{font:700 13px/1 var(--display);letter-spacing:.18em;color:var(--muted);animation:bl 1.6s steps(1) infinite}
+.tap{all:unset;cursor:pointer;display:block;margin:18px auto 0;padding:10px 16px;font:700 clamp(12px,3.2vw,15px)/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);animation:bl 1.6s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){.tap{animation:none}}
 body.brd-on{overflow:hidden}
 .who{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(200px + env(safe-area-inset-top,0px)) 16px calc(200px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
@@ -399,7 +397,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 </div></header>
 
 <div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"><img src="caras/jorge-t.webp?v=4" alt="" decoding="async"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"><img src="caras/gabri-t.webp?v=4" alt="" decoding="async"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"><img src="caras/carla-t.webp?v=4" alt="" decoding="async"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"><img src="caras/victor-t.webp?v=4" alt="" decoding="async"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"><img src="caras/nande-t.webp?v=4" alt="" decoding="async"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"><img src="caras/elena-t.webp?v=4" alt="" decoding="async"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"><img src="caras/pipe-t.webp?v=4" alt="" decoding="async"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"><img src="caras/lea-t.webp?v=4" alt="" decoding="async"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
-<div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="tap">Ver el plan</span></div></div>
+<div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="brdh">TOCA PARA CONTINUAR</span></div></div>
 
 <div id="inside">
 <div class="peek" id="peek" aria-hidden="true"><div class="in"><span class="pkl">PARA LA SALIDA <em>·</em> DOM 11 <em>·</em> 9:00</span><div class="pk"><div class="u"><div class="flg" data-u="d" data-n="3"></div><span>DÍAS</span></div><div class="u"><div class="flg" data-u="h" data-n="2"></div><span>HORAS</span></div><div class="u"><div class="flg" data-u="m" data-n="2"></div><span>MIN</span></div><div class="u"><div class="flg" data-u="s" data-n="2"></div><span>SEG</span></div></div></div></div>
@@ -438,7 +436,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
       <div class="top"><span>IDA · RYANAIR</span><b>RECOMENDADO</b></div>
       <div class="route"><div class="c">LPA<small>Gran Canaria</small></div><div class="pl"></div><div class="c">VLC<small>Valencia</small></div></div>
       <div class="meta"><span>FECHA<b>VIE 9 ABR</b></span><span>SALE<b>17:30</b></span><span>LLEGA<b>21:20</b></span></div>
-    </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈15 €</span><s>31 € normal</s></div></div><div class="face back"><div class="top"><span>IDA · CARA B</span><b>TOCA PARA VOLVER</b></div><dl><div><dt>PASAJERO</dt><dd data-p1>Tú. Sí, tú.</dd></div><div><dt>ASIENTO</dt><dd>Ventanilla, por despedirte del Teide</dd></div><div><dt>A BORDO</dt><dd>Último rato de cobertura sin agujetas</dd></div><div><dt>AL LLEGAR</dt><dd>Te recogen en coche. Cena por el camino</dd></div></dl><div class="bars" aria-hidden="true"></div></div></div></article>
+    </div><div class="stub"><small>RESIDENTE</small><span class="pr">≈15 €</span><s>31 € normal</s></div></div><div class="face back"><div class="top"><span>IDA · CARA B</span><b>TOCA PARA VOLVER</b></div><dl><div><dt>PASAJERO</dt><dd data-p1>Tú. Sí, tú.</dd></div><div><dt>ASIENTO</dt><dd>Ventanilla, por despedirte del Roque Nublo</dd></div><div><dt>A BORDO</dt><dd>Último rato de cobertura sin agujetas</dd></div><div><dt>AL LLEGAR</dt><dd>Te recogen en coche. Cena por el camino</dd></div></dl><div class="bars" aria-hidden="true"></div></div></div></article>
     <article class="pass" tabindex="0" role="button" aria-label="Tarjeta de vuelta. Toca para darle la vuelta"><div class="flip"><div class="face front"><div class="main">
       <div class="top"><span>VUELTA · VUELING</span><b>RECOMENDADO</b></div>
       <div class="route"><div class="c">VLC<small>Valencia</small></div><div class="pl"></div><div class="c">LPA<small>Gran Canaria</small></div></div>
@@ -588,7 +586,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // La cuenta atrás ocupa justo el ancho de TARAHUMARA
   const h1=document.querySelector('.hero h1');
   const setNavH=()=>{const n=document.querySelector('#inside nav')||document.querySelector('nav');if(n&&n.offsetHeight)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');};setNavH();addEventListener('resize',setNavH);
-  function alignGate(){const l=document.querySelector('.hero h1'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w){g.style.maxWidth=Math.round(w)+'px';$('embark2').style.maxWidth=Math.round(w)+'px';}}
+  function alignGate(){const l=document.querySelector('.hero h1'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w)g.style.maxWidth=Math.round(w)+'px';}
   addEventListener('resize',alignGate);if(document.fonts)document.fonts.ready.then(alignGate);setTimeout(alignGate,0);
   function alignCd(){const rg=document.createRange();rg.selectNodeContents(h1);const w=rg.getBoundingClientRect().width;if(w){cd.style.width=Math.round(w)+'px';cd.style.maxWidth='none';cd.style.setProperty('--tw',Math.min(64,Math.floor((w-3*12-5*3)/9))+'px');}}
   alignCd();addEventListener('resize',alignCd);if(document.fonts)document.fonts.ready.then(alignCd);
