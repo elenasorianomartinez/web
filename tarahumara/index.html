@@ -229,14 +229,15 @@ details.alt .note{color:#3d3500}
 .rd span{display:block;font:700 17px/1.3 var(--display);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Line-up póster */
 .poster{background:var(--y);color:#000;text-align:center;display:grid;gap:clamp(14px,3vw,24px);padding:clamp(24px,5vw,44px) clamp(18px,4vw,40px);border:0;border-radius:18px}
-.poster .ed{font:700 clamp(14px,3vw,18px)/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.poster .ed{font:700 clamp(14px,3vw,18px)/1.25 var(--display);letter-spacing:.12em;text-transform:uppercase}
 .t1{font:800 clamp(46px,12.5vw,140px)/.88 var(--display);text-transform:uppercase;letter-spacing:-.01em}
 .t1 small{display:block;font:700 clamp(18px,4vw,26px)/1 var(--display);letter-spacing:.06em;margin-top:10px}
-.t2{font:800 clamp(28px,7vw,64px)/1 var(--display);text-transform:uppercase}
+.t2{font:800 clamp(28px,7vw,64px)/.98 var(--display);text-transform:uppercase}
 .t3{font:800 clamp(19px,4.4vw,34px)/1 var(--display);text-transform:uppercase}
 .t4{font:700 clamp(14px,3.2vw,19px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.03em;max-width:40ch;justify-self:center}
 .poster .i{white-space:nowrap}.t2 .br{flex-basis:100%;height:0}
-.t2,.t3,.t4{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.55em;row-gap:.1em}.t3{column-gap:.45em;row-gap:0;margin-top:-6px}.t4{row-gap:.1em;margin-top:-6px}.t4{column-gap:0;max-width:none}.t4 .i::before{content:"·";padding:0 .45em;opacity:.55}.t4 .i.ls::before{content:none}
+.t2,.t3{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.55em;row-gap:0}.t3{column-gap:.45em;margin-top:-6px}
+.t4{display:grid;gap:.15em;margin-top:-6px;max-width:none}.t4>div{display:flex;justify-content:center;flex-wrap:wrap}.t4 .i+.i::before{content:"·";padding:0 .45em;opacity:.55}
 .poster .dot{opacity:.45;padding:0 .2em}
 .poster sup{font:700 .32em var(--mono);letter-spacing:.08em;vertical-align:super;margin-left:.2em;background:#000;color:var(--y);padding:1px 4px;border-radius:2px}
 .poster hr{border:0;border-top:2px solid #000;width:60px;margin:0 auto}
@@ -244,14 +245,14 @@ details.alt .note{color:#3d3500}
 .poster .links a{color:var(--y);background:#000;border-radius:99px;padding:9px 16px;font:700 16px var(--display);letter-spacing:.06em;text-decoration:none}
 
 /* Diccionario */
-.dict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
-@media (min-width:640px){.dict{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:960px){.dict{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.wd{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;height:100%}
+.dict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:108px;gap:6px}
+@media (min-width:640px){.dict{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:116px}}
+@media (min-width:960px){.dict{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.wd{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;height:100%}
 .wd:focus-visible{outline:2px solid var(--y)}
-.wd .va{font:800 26px/1 var(--display);text-transform:uppercase;color:var(--y)}
-.wd .es{font:600 17px/1.15 var(--display);color:var(--muted)}
-.wd .use{position:absolute;inset:0;padding:14px;background:var(--y);border-radius:12px;display:flex;align-items:center;font:700 18px/1.2 var(--display);color:#000;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.wd .va{font:800 clamp(16px,4.6vw,20px)/1 var(--display);text-transform:uppercase;color:var(--y)}
+.wd .es{font:600 13px/1.1 var(--display);color:var(--muted)}
+.wd .use{position:absolute;inset:0;padding:9px;background:var(--y);border-radius:10px;display:flex;align-items:center;font:700 13px/1.15 var(--display);color:#000;opacity:0;transition:opacity .3s ease;pointer-events:none}
 .wd.open{border-color:var(--y)}
 .wd.open .use{opacity:1}
 .dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -418,12 +419,12 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
 <section id="lineup" class="s-dark"><div class="in">
   <div class="sign"><span class="g">E5</span><h2>Line-up</h2></div>
   <div class="poster">
-    <span class="ed">FONTANARS DELS ALFORINS · 11ª EDICIÓN · 10 Y 11 DE ABRIL</span>
-    <div class="t1">Tarahumara Trail<small>DOMINGO 11 · 09:00</small></div>
+    <span class="ed">FONTANARS DELS ALFORINS<br>11ª EDICIÓN · 10 Y 11 DE ABRIL</span>
+    <div class="t1">Tarahumara Trail</div>
     <hr>
-    <div class="t2"><span class="i">Trail 22K<sup>DOM</sup></span><span class="i">BTT<sup>SÁB</sup></span><span class="br"></span><span class="i">Sprintrail 14K<sup>DOM</sup></span><span class="i">E-bike<sup>SÁB</sup></span></div>
+    <div class="t2"><span class="i">Trail 22K<sup>DOM</sup></span><span class="i">BTT<sup>SÁB</sup></span><span class="br"></span><span class="i">E-bike<sup>SÁB</sup></span><span class="i">Sprintrail 14K<sup>DOM</sup></span><span class="br"></span><span class="i">Senderismo<sup>SÁB</sup></span></div>
     <div class="t3"><span class="i">Grupo Siete<sup>DOM</sup></span><span class="i">Peligro Zero<sup>SÁB</sup></span><span class="i">Xaranga Xeqfort<sup>DOM</sup></span></div>
-    <div class="t4"><span class="i">Marcha senderista</span><span class="i">Senda del Moro</span><span class="i">Cortafuegos del Ponsalet</span><span class="i">Gran avituallamiento</span><span class="i">Fiesta en meta</span><span class="i">Fisio</span><span class="i">Box vigilado</span><span class="i">Taller y lavado de bici</span><span class="i">Vino en la bolsa</span><span class="i">Camiseta técnica</span></div>
+    <div class="t4"><div><span class="i">Senda del Moro</span><span class="i">Cortafuegos del Ponsalet</span></div><div><span class="i">Gran avituallamiento</span><span class="i">Fiesta en meta</span><span class="i">Fisio</span></div><div><span class="i">Box vigilado</span><span class="i">Taller y lavado de bici</span></div><div><span class="i">Vino en la bolsa</span><span class="i">Camiseta técnica</span></div></div>
     <div class="links"><a href="https://tarahumara.es/galeria/" target="_blank" rel="noopener">FOTOS 2026</a><a href="https://www.instagram.com/tarahumara_trail_btt/" target="_blank" rel="noopener">INSTAGRAM</a></div>
   </div>
 </div></section>
