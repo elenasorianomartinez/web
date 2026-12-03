@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tarahumara 27</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Finde del Tarahumara Trail 2027 en Fontanars dels Alforins: vuelos desde Gran Canaria, plan, mapas y chat.">
+<meta name="description" content="Finde del Tarahumara Trail 2027 en Fontanars dels Alforins: vuelos desde Gran Canaria, plan, mapas y carrera.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
@@ -251,7 +251,7 @@ details.alt .note{color:#3d3500}
 .t2,.t3{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.55em;row-gap:0}.t3{column-gap:.45em;margin-top:-6px}
 .t4{display:grid;gap:.15em;margin-top:-6px;max-width:none}.t4>div{display:flex;justify-content:center;flex-wrap:wrap}.t4 .i+.i::before{content:"·";padding:0 .45em;opacity:.55}
 .poster .dot{opacity:.45;padding:0 .2em}
-.poster sup{font:700 .32em var(--mono);letter-spacing:.08em;vertical-align:super;margin-left:.2em;background:#000;color:var(--y);padding:1px 4px;border-radius:2px}
+.poster sup{display:inline-block;overflow:hidden;font:700 .32em/1 var(--display);letter-spacing:.08em;vertical-align:baseline;margin:0 0 .6875em .2em;height:1.5em;padding:.27em .3em 0;box-sizing:border-box;background:#000;color:var(--y);border-radius:2px;text-indent:0}
 .poster hr{border:0;border-top:2px solid #000;width:60px;margin:0 auto}
 .poster .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .poster .links a{color:var(--y);background:#000;border-radius:99px;padding:9px 16px;font:700 16px var(--display);letter-spacing:.06em;text-decoration:none}
@@ -464,15 +464,6 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   <div class="dict" id="dict"></div>
 </div></section>
 
-<section id="chat" class="s-panel"><div class="in">
-  <div class="sign"><span class="g">F6</span><h2>Mientras tanto, en el grupo…</h2></div>
-  <div class="phone">
-    <div class="hd">🏁 Tarahumara 27<small>Elena, tú y el resto</small></div>
-    <div class="log" id="log" aria-live="polite"></div>
-    <div class="bar"><div class="inp ph" id="chatin" aria-hidden="true">Mensaje</div><button type="button" id="chatb" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
-  </div>
-</div></section>
-
 <section class="s-dark"><div class="in">
   <div class="pa">
     <span class="t">◉ AVISO POR MEGAFONÍA</span>
@@ -636,21 +627,6 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const dict=$('dict');let wt;
   function openWord(b){clearTimeout(wt);const was=b.classList.contains('open');dict.querySelectorAll('.wd').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false');});if(was)return;b.classList.add('open');b.setAttribute('aria-expanded','true');wt=setTimeout(()=>{b.classList.remove('open');b.setAttribute('aria-expanded','false');},4500);}
   words.forEach(([va,es,use])=>{const b=document.createElement('button');b.type='button';b.className='wd';b.setAttribute('aria-expanded','false');b.innerHTML='<span class="va"></span><span class="es"></span><span class="use"></span>';b.querySelector('.va').textContent=va;b.querySelector('.es').textContent=es;b.querySelector('.use').textContent=use;b.addEventListener('click',()=>openWord(b));dict.appendChild(b);});
-    // Chat
-  const log=$('log');
-  const msgs=[['sys','Elena ha creado el grupo "Tarahumara 27"'],['Elena','Os venís al Tarahumara. No es una pregunta 🏁'],['Elena','10 y 11 de abril, Fontanars dels Alforins'],['me','¿y eso dónde está?'],['Elena','Valencia. Montaña, viñas y fiesta los dos días'],['me','¿cuánto es?'],['Elena','Vuelo de residente ida y vuelta unos 35 €. Inscripción 28 €. Dormir y coche, resueltos'],['me','vale pero yo no corro 22 km'],['Elena','Hay Sprintrail de 14. O BTT el sábado'],['me','¿y si no entreno?'],['Elena','Pues sufres. Pero con música en directo'],['sys','Elena ha fijado un mensaje: INSCRIPCIONES 12 DE DICIEMBRE'],['me','dentro 🙋']];
-  let mi=0,busy=false,started=false;const cb=$('chatb');
-  function add(w,t){const d=document.createElement('div');if(w==='sys'){d.className='sys';d.textContent=t;}else{d.className='msg'+(w==='me'?' me':'');if(w!=='me'){const i=document.createElement('i');i.textContent=w;d.appendChild(i);}d.appendChild(document.createTextNode(t));}log.appendChild(d);log.scrollTop=log.scrollHeight;}
-  const ci=$('chatin'),SEND=cb.innerHTML,AGAIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></svg>';
-  function setBtn(){if(mi>=msgs.length){cb.disabled=false;cb.innerHTML=AGAIN;cb.setAttribute('aria-label','Empezar otra vez');ci.textContent='Fin del chat';ci.classList.add('ph');return;}cb.innerHTML=SEND;cb.setAttribute('aria-label','Enviar mensaje');const [w,t]=msgs[mi];if(w==='me'&&!busy){cb.disabled=false;ci.textContent=t;ci.classList.remove('ph');}else{cb.disabled=true;ci.textContent='Mensaje';ci.classList.add('ph');}}
-  function play(){busy=true;setBtn();if(mi>=msgs.length||msgs[mi][0]==='me'){busy=false;setBtn();return;}const [w,t]=msgs[mi++];
-    if(w==='sys'||reduce){setTimeout(()=>{add(w,t);play();},reduce?0:500);return;}
-    const ty=document.createElement('div');ty.className='typing';ty.textContent='Elena está escribiendo…';
-    setTimeout(()=>{log.appendChild(ty);log.scrollTop=log.scrollHeight;setTimeout(()=>{ty.remove();add(w,t);play();},Math.min(1800,500+t.length*18));},450);}
-  cb.addEventListener('click',()=>{if(busy)return;if(mi>=msgs.length){log.textContent='';mi=0;play();return;}const [w,t]=msgs[mi];if(w!=='me')return;mi++;add(w,t);play();});
-  const startChat=()=>{if(started)return;started=true;play();};
-  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){startChat();o.disconnect();}},{threshold:.35}).observe(log);}else startChat();
-  setBtn();
   // Megafonía
   const avisos=['Se ruega a los pasajeros que no han entrenado que se dirijan a la puerta del Sprintrail.','Último aviso para quien dijo "este año sí entreno". Su vuelo sale sin usted.','Pasajero con batería social al 3 %: le esperamos igualmente en la fiesta de meta.','Se informa de que la bajada técnica no es un buen sitio para grabar stories.','Recordamos que el vino de la bolsa del corredor no se abre antes del km 22.','Embarque prioritario para los que traen las zapatillas ya estrenadas.','Se ha encontrado una excusa abandonada en la puerta B2. Su dueño puede pasar a recogerla.'];
   let ai=0;$('pab').addEventListener('click',()=>{ai=(ai+1)%avisos.length;$('pa').textContent=avisos[ai];});
