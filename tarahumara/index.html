@@ -34,18 +34,22 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cover .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.4vh,20px);width:100%}
 .hero{display:grid;gap:10px;text-align:center;justify-items:center}
 .hero .kick{font:700 clamp(12px,3.2vw,15px)/1.2 var(--display);letter-spacing:.16em;color:var(--muted)}
-.hero h1{font:800 clamp(60px,18.5vw,170px)/.82 var(--display);white-space:nowrap;color:var(--y);text-transform:uppercase;letter-spacing:.01em}
+.hero h1{font:800 clamp(48px,17.4vw,170px)/.82 var(--display);white-space:nowrap;color:var(--y);text-transform:uppercase;letter-spacing:.01em}
 .cdx{--tw:min(56px,calc((100vw - 32px - 42px - 15px) / 9));display:flex;justify-content:space-between;gap:8px;width:100%;max-width:560px;margin-top:10px}
 .cdx .fc{color:var(--fg)}
 .cdx>div{display:grid;gap:7px;justify-items:center}
 .cdx b{font:800 clamp(40px,12vw,72px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
 .cdx span{font:700 12px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
-.cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y);margin-bottom:8px}
+.cdl{font:700 min(13px,3.6vw)/1.2 var(--display);white-space:nowrap;letter-spacing:.12em;color:var(--y);margin-bottom:8px}
 .brd{position:fixed;left:0;right:0;top:-120px;bottom:-120px;z-index:60;background:#0b0b0c;display:grid;align-content:center;cursor:pointer;opacity:1;transition:opacity .3s ease;padding-top:calc(120px + env(safe-area-inset-top,0px));padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .brd[hidden]{display:none}.brd.out{opacity:0;pointer-events:none}
 .brd .in{display:grid;gap:26px;justify-items:center;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
 .brd .sb{width:100%}
-.brdh{font:700 13px/1 var(--display);letter-spacing:.18em;color:var(--muted);animation:bl 1.6s steps(1) infinite}
+.tap{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:100%;max-width:560px;margin:16px auto 0;height:56px;border-radius:999px;background:var(--y);color:#000;font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.08em;text-box:trim-both cap alphabetic;animation:tapp 1.8s ease-in-out infinite}
+.tap:active{transform:scale(.97)}
+.brd .tap{width:auto;padding:0 34px;margin:0}
+@keyframes tapp{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.55)}60%{box-shadow:0 0 0 12px rgba(255,212,0,0)}}
+@media (prefers-reduced-motion:reduce){.tap{animation:none}}
 body.brd-on{overflow:hidden}
 .who{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:61;background:#0b0b0c;display:grid;align-content:center;justify-items:center;padding:calc(200px + env(safe-area-inset-top,0px)) 16px calc(200px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .3s ease}
 .who[hidden]{display:none}
@@ -391,10 +395,11 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   <button class="gate" id="embark" type="button" aria-label="Embarcar: ver el plan completo">
     <span class="mon"><img src="puerta.webp" width="1120" height="618" alt="Puerta 1. FR 7201, 17:30, destino Fontanars dels Alforins. Embarcar"></span>
   </button>
+  <button class="tap" id="embark2" type="button">Toca para embarcar</button>
 </div></header>
 
 <div class="who" id="who" hidden><div class="wi"><div class="sign"><h2>Quién eres?</h2></div><p class="wh">Elige personaje. Se queda en este móvil</p><div class="wg" id="wg"><button type="button" class="wp" data-w="jorge"><span class="av" aria-hidden="true"><img src="caras/jorge-t.webp?v=4" alt="" decoding="async"></span><b>Jorge</b><small>CORRE</small></button><button type="button" class="wp" data-w="gabri"><span class="av" aria-hidden="true"><img src="caras/gabri-t.webp?v=4" alt="" decoding="async"></span><b>Gabri</b><small>CORRE</small></button><button type="button" class="wp" data-w="carla"><span class="av" aria-hidden="true"><img src="caras/carla-t.webp?v=4" alt="" decoding="async"></span><b>Carla</b><small>CORRE</small></button><button type="button" class="wp" data-w="victor"><span class="av" aria-hidden="true"><img src="caras/victor-t.webp?v=4" alt="" decoding="async"></span><b>Víctor</b><small>EN EL AIRE</small></button><button type="button" class="wp" data-w="nande"><span class="av" aria-hidden="true"><img src="caras/nande-t.webp?v=4" alt="" decoding="async"></span><b>Nande</b><small>ANIMA</small></button><button type="button" class="wp" data-w="elena"><span class="av" aria-hidden="true"><img src="caras/elena-t.webp?v=4" alt="" decoding="async"></span><b>Elena</b><small>ANIMA</small></button><button type="button" class="wp" data-w="pipe"><span class="av" aria-hidden="true"><img src="caras/pipe-t.webp?v=4" alt="" decoding="async"></span><b>Pipe</b><small>ANIMA</small></button><button type="button" class="wp" data-w="lea"><span class="av" aria-hidden="true"><img src="caras/lea-t.webp?v=4" alt="" decoding="async"></span><b>Lea</b><small>¿VIENE?</small></button></div></div></div>
-<div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="brdh">TOCA PARA CONTINUAR</span></div></div>
+<div class="brd" id="brd" role="button" tabindex="-1" aria-label="Panel de salidas. Toca para ir al plan" hidden><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div><span class="tap">Ver el plan</span></div></div>
 
 <div id="inside">
 <div class="peek" id="peek" aria-hidden="true"><div class="in"><span class="pkl">PARA LA SALIDA <em>·</em> DOM 11 <em>·</em> 9:00</span><div class="pk"><div class="u"><div class="flg" data-u="d" data-n="3"></div><span>DÍAS</span></div><div class="u"><div class="flg" data-u="h" data-n="2"></div><span>HORAS</span></div><div class="u"><div class="flg" data-u="m" data-n="2"></div><span>MIN</span></div><div class="u"><div class="flg" data-u="s" data-n="2"></div><span>SEG</span></div></div></div></div>
@@ -561,7 +566,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   document.querySelectorAll('.wp').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();who=b.dataset.w;try{localStorage.setItem('fda-who',who);}catch(_){}document.querySelectorAll('.wp').forEach(x=>x.classList.toggle('sel',x===b));applyWho();setTimeout(closeWho,reduce?0:380);}));
   function toPlan(){if(brd.hidden||brd.classList.contains('out'))return;if(whoEl.hidden){openWho(goPlan);return;}goPlan();}
   function goPlan(){if(brd.hidden||brd.classList.contains('out'))return;requestAnimationFrame(()=>{fitMaps();fitAll();});document.body.classList.remove('brd-on');document.body.classList.add('aboard');navTick();setNavH&&setNavH();window.scrollTo({top:$('inside').querySelector('nav').offsetTop,left:0,behavior:'instant'});brd.classList.add('out');setTimeout(()=>{brd.hidden=true;},reduce?0:320);}
-  $('embark').addEventListener('click',embark);brd.addEventListener('click',toPlan);
+  $('embark').addEventListener('click',embark);$('embark2').addEventListener('click',()=>$('embark').click());brd.addEventListener('click',toPlan);
   addEventListener('keydown',e=>{if(!brd.hidden&&whoEl.hidden&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();toPlan();}});
   // Al recargar siempre se vuelve a la portada
   if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -583,7 +588,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // La cuenta atrás ocupa justo el ancho de TARAHUMARA
   const h1=document.querySelector('.hero h1');
   const setNavH=()=>{const n=document.querySelector('#inside nav')||document.querySelector('nav');if(n&&n.offsetHeight)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');};setNavH();addEventListener('resize',setNavH);
-  function alignGate(){const l=document.querySelector('.hero h1'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w)g.style.maxWidth=Math.round(w)+'px';}
+  function alignGate(){const l=document.querySelector('.hero h1'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w){g.style.maxWidth=Math.round(w)+'px';$('embark2').style.maxWidth=Math.round(w)+'px';}}
   addEventListener('resize',alignGate);if(document.fonts)document.fonts.ready.then(alignGate);setTimeout(alignGate,0);
   function alignCd(){const rg=document.createRange();rg.selectNodeContents(h1);const w=rg.getBoundingClientRect().width;if(w){cd.style.width=Math.round(w)+'px';cd.style.maxWidth='none';cd.style.setProperty('--tw',Math.min(64,Math.floor((w-3*12-5*3)/9))+'px');}}
   alignCd();addEventListener('resize',alignCd);if(document.fonts)document.fonts.ready.then(alignCd);
@@ -592,9 +597,9 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   const ROWS=[
     {d:'VIE 9', p:'LPA → VLC'},
     {d:'SAB 10',p:'BTT'},
+    {d:'SAB 10',p:'SENDERISMO'},
     {d:'DOM 11',p:'TRAIL 22K',hl:1},
     {d:'DOM 11',p:'SPRINTRAIL 14K'},
-    {d:'DOM 11',p:'SENDERISMO'},
     {d:'LUN 12',p:'VLC → LPA'}];
   const mq=matchMedia('(max-width:700px)');let tiles=[];
   const mkCol=(txt,n,cls,lab)=>{const col=document.createElement('div');col.className='sbcol'+(cls?' '+cls:'');col.setAttribute('role','cell');col.setAttribute('aria-label',lab);
