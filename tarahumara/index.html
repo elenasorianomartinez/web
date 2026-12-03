@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tarahumara 27</title>
+<title>TARAHUMARA 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Finde del Tarahumara Trail 2027 en Fontanars dels Alforins: vuelos desde Gran Canaria, plan, mapas y carrera.">
+<meta property="og:title" content="TARAHUMARA 2027">
+<meta property="og:image" content="https://elenasorianomartinez.github.io/web/tarahumara/og.jpg">
+<meta property="og:image:width" content="1120">
+<meta property="og:image:height" content="618">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -676,7 +681,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     document.querySelectorAll('.map svg').forEach(sv=>{sv.style.height=H+'px';const vw=Math.min(820,W/H*1140);sv.setAttribute('viewBox',(820-vw)+' 60 '+vw+' 1140');});}
   addEventListener('resize',fitMaps);fitMaps();
   $('trf').addEventListener('submit',async e=>{e.preventDefault();const t=$('tri').value.trim(),o=$('tro');if(!t){$('tri').focus();return;}$('tri').blur();o.className='out wait';o.textContent='Traduint…';
-    try{const r=await fetch('https://www.apertium.org/apy/translate?langpair=spa|cat_valencia&markUnknown=no&q='+encodeURIComponent(t));const j=await r.json();const v=j&&j.responseData&&j.responseData.translatedText;if(!v)throw 0;o.className='out';o.textContent=v;}
+    try{let v=null;for(let k=0;k<6&&!v;k++){try{const r=await fetch('https://www.apertium.org/apy/translate?langpair=spa|cat_valencia&markUnknown=no&q='+encodeURIComponent(t));if(r.ok){const j=await r.json();v=j&&j.responseData&&j.responseData.translatedText;}}catch(_){}if(!v)await new Promise(z=>setTimeout(z,400+k*300));}if(!v)throw 0;o.className='out';o.textContent=v;}
     catch(_){o.className='out wait';o.textContent='Ara mateix no va. Torna a provar en un moment.';}});
   function chk(){const vis=cks.filter(b=>!b.closest('li').hidden),n=vis.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+vis.length+' LISTO';$('pbf').style.width=(n/vis.length*100)+'%';$('okb').hidden=n<vis.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
   cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));applyWho();
