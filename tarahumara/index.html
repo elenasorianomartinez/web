@@ -311,6 +311,7 @@ details.alt .note{color:#3d3500}
 .ck.fixed{cursor:default}
 .s{font:700 11px/1 var(--display);letter-spacing:.1em;padding:5px 7px 4px;border-radius:3px;white-space:nowrap}
 .s.r{background:var(--r);color:#fff}.s.y{background:var(--y);color:#000}.s.g{background:var(--g);color:#000}
+.ok[hidden]{display:none}
 .ok{background:var(--y);color:#000;border-radius:12px;padding:16px;display:grid;gap:4px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .ok b{font:800 30px/1 var(--display);letter-spacing:.04em}.ok span{font:700 16px/1.2 var(--display)}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
@@ -483,7 +484,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     <li><button type="button" class="ck" data-k="0" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Inscribirse</b><small>Trail, Sprintrail, BTT o combinada. 28 € y plazas limitadas</small></span><span class="s r">12 DIC</span></button></li>
     <li><button type="button" class="ck" data-k="1" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Comprar el vuelo</b><small>Con descuento de residente, antes de que suba</small></span><span class="s r">DESPUÉS</span></button></li>
     <li><button type="button" class="ck" data-k="2" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Decir "dentro" en el grupo</b><small>Sin esto no cuentas</small></span><span class="s y">YA</span></button></li>
-    <li><button type="button" class="ck" data-k="3" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Estrenar las zapatillas antes</b><small>El día de la carrera no es para probar nada</small></span><span class="s y">ABRIL</span></button></li>
+    <li><button type="button" class="ck" data-k="3" aria-pressed="false"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Cerveza sin gluten para Pipe</b><small>Sin esto Pipe no embarca</small></span><span class="s r">VITAL</span></button></li>
     <li><button type="button" class="ck on fixed" data-k="4" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span class="tx"><b>Coche y dormir</b><small>Resuelto. De nada</small></span><span class="s g">HECHO</span></button></li>
   </ul>
   <div class="ok" id="okb" hidden><b>EMBARQUE AUTORIZADO</b><span>Nos vemos en la puerta 1.</span></div></div>
@@ -584,10 +585,10 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   function pin(){nav.classList.toggle('pinned',scrollY>=nav.offsetTop-1);}pin();
   addEventListener('scroll',()=>{pin();if(!document.body.classList.contains('aboard'))return;clearTimeout(pkT);const top=nav.offsetTop;if(scrollY<top-4)pkT=setTimeout(()=>{if(scrollY<top-4)window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});},1100);},{passive:true});
   // Checklist antes de embarcar (se recuerda en este móvil)
-  const cks=[...document.querySelectorAll('#chk .ck')];let saved={};try{saved=JSON.parse(localStorage.getItem('fda-chk')||'{}');}catch(_){}
+  const cks=[...document.querySelectorAll('#chk .ck')];let saved={};try{saved=JSON.parse(localStorage.getItem('fda-chk2')||'{}');}catch(_){}
   cks.forEach(b=>{if(saved[b.dataset.k])b.classList.add('on');});
   function chk(){const n=cks.filter(b=>b.classList.contains('on')).length;$('pbt').textContent=n+'/'+cks.length+' LISTO';$('pbf').style.width=(n/cks.length*100)+'%';$('okb').hidden=n<cks.length;cks.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));}
-  cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk',JSON.stringify(o));}catch(_){}chk();}));chk();
+  cks.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('fixed'))return;b.classList.toggle('on');const o={};cks.forEach(x=>{if(x.classList.contains('on'))o[x.dataset.k]=1;});try{localStorage.setItem('fda-chk2',JSON.stringify(o));}catch(_){}chk();}));chk();
   // Ruta: botón ida / vuelta
   const maps=[...document.querySelectorAll('.maps .map')],segs=[...document.querySelectorAll('.seg button')];
   function showMap(i){maps.forEach((m,j)=>{m.classList.toggle('off',i!==j);m.setAttribute('aria-hidden',i!==j);});segs.forEach((b,j)=>b.setAttribute('aria-selected',i===j));}
