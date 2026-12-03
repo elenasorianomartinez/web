@@ -35,7 +35,8 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cdx b{font:800 clamp(40px,12vw,72px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
 .cdx span{font:700 12px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
 .cdl{font:700 13px/1.2 var(--display);letter-spacing:.12em;color:var(--y)}
-.sb{width:100%;max-width:1040px;margin:8px auto 0}
+.brd{background:#000;padding:22px 0 26px;border-bottom:1px solid var(--line)}
+.sb{width:100%;max-width:1040px;margin:0 auto}
 .sbgrid{display:grid;gap:6px;--tw:14px}
 .sbgrid.two{gap:10px}.sbpair{display:grid;gap:3px}
 .sbrow{display:flex;gap:var(--cg)}
@@ -272,7 +273,6 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
     </div>
     <div class="cdl">PARA LA SALIDA DE LA CARRERA · DOMINGO 11 · 9:00</div>
   </div>
-  <div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div>
   <button class="gate" id="embark" type="button" aria-label="Embarcar: ver el plan completo">
     <span class="gh"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M2 19h20v2H2zm1.4-6.6 1.2-1.8 3.3 1.9 3.7-1.1-5.6-4.9 2-.6 7.9 3.9 3.5-1c1-.3 2 .3 2.3 1.2.2.9-.3 1.8-1.2 2.1L5.9 15.2z"/></svg></span><span class="t">Gate<span>Puerta</span></span><span class="n">1</span></span>
     <span class="mon"><span class="scr">
@@ -289,6 +289,7 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   <a class="logo" href="#top" id="back">FDA</a>
   <a href="#plan">PLAN</a><a href="#vuelos">VUELOS</a><a href="#ruta">RUTA</a><a href="#perfil">22 KM</a><a href="#lineup">LINE-UP</a><a href="#dicc">VALENCIANO</a><a href="#chat">CHAT</a><a href="#invitar">INVITAR</a><a href="#checklist">CHECKLIST</a>
 </div></nav>
+<header class="brd"><div class="in"><div class="sb"><div class="sbgrid" id="sb" role="table" aria-label="Panel de salidas del finde"></div></div></div></header>
 
 <section id="plan" class="s-dark"><div class="in">
   <div class="sign"><span class="g">A1</span><h2>El plan</h2><span class="ar">↓</span></div>
@@ -444,7 +445,7 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   const pad = n => String(n).padStart(2,'0');
   const $ = id => document.getElementById(id);
   // Portada / embarque
-  function embark(scroll){document.body.classList.remove('at-cover');if(scroll)requestAnimationFrame(()=>$('plan').scrollIntoView({behavior:reduce?'auto':'smooth'}));}
+  function embark(scroll){document.body.classList.remove('at-cover');if(scroll)requestAnimationFrame(()=>$('inside').scrollIntoView({behavior:reduce?'auto':'smooth'}));}
   $('embark').addEventListener('click',()=>embark(true));
   if(location.hash && location.hash!=='#top'){embark(false);const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50);}
   $('back').addEventListener('click',e=>{e.preventDefault();document.body.classList.add('at-cover');window.scrollTo(0,0);});
@@ -456,33 +457,36 @@ footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:max(48px
   // Panel de salidas: una letra por casilla
   const sb=$('sb'),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const ROWS=[
-    {d:'VIE 9', h:'17:30',p:'LPA → VLC',       t:'VALENCIA',      s:'A TIEMPO',  c:'ok'},
-    {d:'SAB 10',h:'09:00',p:'BTT + E-BIKE',    t:'SENDA DEL MORO',s:'EN HORA',   c:'ok'},
-    {d:'SAB 10',h:'22:00',p:'FIESTA',          t:'LA PLAZA',      s:'RETRASO',   c:''},
-    {d:'DOM 11',h:'09:00',p:'TARAHUMARA TRAIL',t:'META',          s:'EMBARQUE',  c:'',hl:1},
-    {d:'DOM 11',h:'12:00',p:'FIESTA EN META',  t:'GRUPO SIETE',   s:'ULT AVISO', c:''},
-    {d:'LUN 12',h:'06:50',p:'VLC → LPA',       t:'GRAN CANARIA',  s:'AGUJETAS',  c:'bad'}];
+    {d:'VIE 9', h:'17:30',p:'LPA → VLC',       t:'VALENCIA',      m:'VALENCIA'},
+    {d:'SAB 10',h:'09:00',p:'BTT + E-BIKE',    t:'SENDA DEL MORO',m:'EL MORO'},
+    {d:'SAB 10',h:'22:00',p:'FIESTA',          t:'LA PLAZA',      m:'LA PLAZA'},
+    {d:'DOM 11',h:'09:00',p:'TARAHUMARA TRAIL',t:'META',          m:'META',hl:1},
+    {d:'DOM 11',h:'12:00',p:'FIESTA EN META',  t:'GRUPO SIETE',   m:'G. SIETE'},
+    {d:'LUN 12',h:'06:50',p:'VLC → LPA',       t:'GRAN CANARIA',  m:'CANARIAS'}];
   const mq=matchMedia('(max-width:700px)');let tiles=[];
   const mkCol=(txt,n,cls,lab)=>{const col=document.createElement('div');col.className='sbcol'+(cls?' '+cls:'');col.setAttribute('role','cell');col.setAttribute('aria-label',lab);
     [...txt.padEnd(n).slice(0,n)].forEach(ch=>{const t=document.createElement('span');t.className='tile'+(ch===' '?' e':'');t.setAttribute('aria-hidden','true');t.dataset.c=ch;t.textContent=ch;col.appendChild(t);tiles.push(t);});return col;};
   const mkHead=cols=>{const hr=document.createElement('div');hr.className='sbrow sbhead';hr.setAttribute('role','row');cols.forEach(c=>{const e=document.createElement('div');e.className='sbcol';e.setAttribute('role','columnheader');e.style.setProperty('--n',c[3]);e.innerHTML=c[0]+'<small>'+c[1]+'</small>';hr.appendChild(e);});return hr;};
   function build(){const m=mq.matches;sb.textContent='';tiles=[];
-    if(m){const L1=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['ESTADO','REMARKS','s',9]],N=20,tg=1,cg=7;
+    if(m){const L1=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['DESTINO','DESTINATION','m',9]],N=20,tg=1,cg=7;
       const tw=Math.floor((sb.clientWidth-(N-3)*tg-2*cg)/N);[sb].forEach(e=>{e.style.setProperty('--tw',Math.min(tw,30)+'px');e.style.setProperty('--tg',tg+'px');e.style.setProperty('--cg',cg+'px');});
       sb.classList.add('two');sb.appendChild(mkHead(L1));
       ROWS.forEach(r=>{const g=document.createElement('div');g.className='sbpair'+(r.hl?' hl':'');
-        const a=document.createElement('div');a.className='sbrow';a.setAttribute('role','row');a.appendChild(mkCol(r.d,6,'',r.d));a.appendChild(mkCol(r.h,5,'',r.h));a.appendChild(mkCol(r.s,9,'st '+r.c,r.s));
+        const a=document.createElement('div');a.className='sbrow';a.setAttribute('role','row');a.appendChild(mkCol(r.d,6,'',r.d));a.appendChild(mkCol(r.h,5,'',r.h));a.appendChild(mkCol(r.m,9,'',r.t));
         const b=document.createElement('div');b.className='sbrow';b.setAttribute('role','row');b.appendChild(mkCol(r.p,N,'pl',r.p));
         g.appendChild(a);g.appendChild(b);sb.appendChild(g);});
-    }else{const cols=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['VUELO / PRUEBA','FLIGHT / EVENT','p',16],['DESTINO','DESTINATION','t',14],['ESTADO','REMARKS','s',9]];
+    }else{const cols=[['DÍA','DAY','d',6],['HORA','TIME','h',5],['VUELO / PRUEBA','FLIGHT / EVENT','p',16],['DESTINO','DESTINATION','t',14]];
       const n=cols.reduce((a,c)=>a+c[3],0),tg=3,cg=10;const tw=Math.floor((sb.clientWidth-(n-cols.length)*tg-(cols.length-1)*cg)/n);
       [sb].forEach(e=>{e.style.setProperty('--tw',Math.min(tw,30)+'px');e.style.setProperty('--tg',tg+'px');e.style.setProperty('--cg',cg+'px');});
       sb.classList.remove('two');sb.appendChild(mkHead(cols));
-      ROWS.forEach(r=>{const row=document.createElement('div');row.className='sbrow'+(r.hl?' hl':'');row.setAttribute('role','row');cols.forEach(c=>row.appendChild(mkCol(r[c[2]],c[3],c[2]==='s'?'st '+r.c:'',r[c[2]])));sb.appendChild(row);});}
+      ROWS.forEach(r=>{const row=document.createElement('div');row.className='sbrow'+(r.hl?' hl':'');row.setAttribute('role','row');cols.forEach(c=>row.appendChild(mkCol(r[c[2]],c[3],'',r[c[2]])));sb.appendChild(row);});}
   }
   function flap(){if(reduce)return;tiles.forEach((t,k)=>{const c=t.dataset.c;if(c===' ')return;let n=0;const N=4+(k%7);const iv=setInterval(()=>{n++;t.textContent=n>=N?c:CH[Math.floor(Math.random()*CH.length)];if(n>=N)clearInterval(iv);},55);});}
-  build();flap();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120);});
-  setInterval(()=>{if(document.body.classList.contains('at-cover'))flap();},10000);
+  const inBoard=()=>!document.body.classList.contains('at-cover');
+  function showBoard(){if(inBoard()){build();flap();}}
+  showBoard();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(inBoard())build();},120);});
+  $('embark').addEventListener('click',()=>setTimeout(showBoard,0));
+  setInterval(()=>{if(inBoard()&&sb.getBoundingClientRect().bottom>0)flap();},10000);
   // Plan: 4 columnas, la elegida abierta
   const days=[...document.querySelectorAll('.day')],grid=$('days');
   function sizeDays(){const k=days[1].getBoundingClientRect().width&&parseFloat(getComputedStyle(grid).getPropertyValue('--k'))||54;const kw=days.find(d=>!d.classList.contains('on')).getBoundingClientRect().width;grid.style.setProperty('--ow',Math.max(180,grid.clientWidth-3*kw-18)+'px');}
