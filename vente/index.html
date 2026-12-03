@@ -20,6 +20,7 @@ section{padding-block:44px}
 .sign{display:flex;justify-self:start;max-width:100%}
 .sign .g{display:none}
 .sign h2{background:var(--y);color:#000;font:800 clamp(19px,5.4vw,24px)/1 var(--display);letter-spacing:.07em;text-transform:uppercase;padding:9px 18px 7px;border-radius:99px;white-space:nowrap}
+@supports (text-box:trim-both cap alphabetic){.sign h2{text-box:trim-both cap alphabetic;padding:13px 20px}}
 .sign .ar{display:none}
 .stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .lead{font:700 18px/1.3 var(--display);letter-spacing:.02em;color:var(--muted)}
