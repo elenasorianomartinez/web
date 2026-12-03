@@ -533,6 +533,8 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   cdTick();setInterval(cdTick,1000);
   // La cuenta atrás ocupa justo el ancho de TARAHUMARA
   const h1=document.querySelector('.hero h1');
+  function alignGate(){const l=document.querySelector('.hero .cdl'),g=$('embark');if(!l||!g)return;const rg=document.createRange();rg.selectNodeContents(l);const w=rg.getBoundingClientRect().width;if(w)g.style.maxWidth=Math.round(w)+'px';}
+  addEventListener('resize',alignGate);if(document.fonts)document.fonts.ready.then(alignGate);setTimeout(alignGate,0);
   function alignCd(){const rg=document.createRange();rg.selectNodeContents(h1);const w=rg.getBoundingClientRect().width;if(w){cd.style.width=Math.round(w)+'px';cd.style.maxWidth='none';cd.style.setProperty('--tw',Math.min(64,Math.floor((w-3*12-5*3)/9))+'px');}}
   alignCd();addEventListener('resize',alignCd);if(document.fonts)document.fonts.ready.then(alignCd);
   // Panel de salidas: una letra por casilla
