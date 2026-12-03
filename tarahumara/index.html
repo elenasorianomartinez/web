@@ -83,6 +83,13 @@ body.brd-on{overflow:hidden}
 /* Estado "en portada": el resto queda escondido hasta embarcar */
 body.at-cover #inside{display:none}
 body.aboard .cover{display:none}
+.peek{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.3,.7,.2,1);background:#000}
+.peek.open{grid-template-rows:1fr}
+.peek>.in{overflow:hidden;min-height:0;display:grid;justify-items:center;gap:4px}
+.peek .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:420px;text-align:center;padding-top:14px}
+.peek .pk b{display:block;font:800 clamp(30px,9vw,44px)/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
+.peek .pk span{font:700 11px/1 var(--display);letter-spacing:.16em;color:var(--muted)}
+.peek .pkl{font:700 12px/1 var(--display);letter-spacing:.12em;color:var(--y);padding:6px 0 14px}
 
 /* ---------- Nav ---------- */
 nav{position:sticky;top:0;z-index:20;background:var(--y);color:#000;padding-top:env(safe-area-inset-top,0px);opacity:0;visibility:hidden;transform:translateY(-100%);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
@@ -211,15 +218,15 @@ details.alt .note{color:#3d3500}
 /* Altimetría */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .stats div{background:var(--cell);border-radius:8px;padding:10px 8px;display:grid;gap:2px}
-.stats b{font:700 clamp(20px,5.6vw,34px)/1 var(--mono);color:var(--y)}
-.stats span{font:700 9px var(--mono);color:var(--muted);letter-spacing:.08em}
+.stats b{font:800 clamp(24px,6.6vw,38px)/1 var(--display);color:var(--y)}
+.stats span{font:700 11px/1.1 var(--display);color:var(--muted);letter-spacing:.1em}
 .altbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px 8px;display:grid;gap:6px}
 .altbox svg{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block;user-select:none;-webkit-user-select:none}
-.altbox .ax{font:600 13px var(--mono);fill:#8d8d93}
-.altbox .wp{font:700 14px var(--mono);fill:#fff}
-.rd{padding:0 4px;min-height:3.4em}
-.rd b{display:block;font:700 clamp(20px,5vw,28px) var(--mono);color:var(--y)}
-.rd span{display:block;font:500 15px var(--body);color:var(--fg)}
+.altbox .ax{font:700 14px var(--display);fill:#8d8d93}
+.altbox .wp{font:800 16px var(--display);fill:#fff}
+.rd{padding:0 4px}
+.rd b{display:block;font:800 clamp(24px,6vw,32px)/1.1 var(--display);color:var(--y)}
+.rd span{display:block;font:700 17px/1.3 var(--display);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Line-up póster */
 .poster{background:var(--y);color:#000;text-align:center;display:grid;gap:clamp(14px,3vw,24px);padding:clamp(24px,5vw,44px) clamp(18px,4vw,40px);border:0;border-radius:18px}
 .poster .ed{font:700 clamp(14px,3vw,18px)/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase}
@@ -315,6 +322,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   <a href="#plan">PLAN</a><a href="#vuelos">VUELOS</a><a href="#perfil">22 KM</a><a href="#lineup">LINE-UP</a><a href="#dicc">DICCIONARIO</a><a href="#invitar">INVITAR</a>
 </div></nav>
 
+<div class="peek" id="peek" aria-hidden="true"><div class="in"><div class="pk"><div><b data-u="d">--</b><span>DÍAS</span></div><div><b data-u="h">--</b><span>HORAS</span></div><div><b data-u="m">--</b><span>MIN</span></div><div><b data-u="s">--</b><span>SEG</span></div></div><span class="pkl">PARA LA SALIDA · DOM 11 · 9:00</span></div></div>
 <section id="plan" class="s-dark"><div class="in">
   <div class="sign"><span class="g">A1</span><h2>El plan</h2></div>
   <span class="plan-hint">TOCA UN DÍA PARA VERLO</span>
@@ -487,7 +495,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   // Cuenta atrás
   const cd=$('cd');
   function cdTick(){let s=Math.floor((Date.parse(cd.dataset.target)-Date.now())/1000);if(s<=0){cd.hidden=true;document.querySelector('.cdl').hidden=true;return;}
-    const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};cd.querySelectorAll('b').forEach(b=>b.textContent=v[b.dataset.u]);}
+    const v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};document.querySelectorAll('#cd b,#peek b').forEach(b=>b.textContent=v[b.dataset.u]);}
   cdTick();setInterval(cdTick,1000);
   // Panel de salidas: una letra por casilla
   const sb=$('sb'),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -532,7 +540,7 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
   [0,5,10,15,20].forEach(k=>gr.appendChild(el('text',{x:X(k),y:288,'text-anchor':k?'middle':'start',class:'ax'},k+(k===20?' km':''))));
   const altAt=k=>{const f=k/KM*(ALT.length-1),i=Math.floor(f),t=f-i;return ALT[i]+(ALT[Math.min(i+1,ALT.length-1)]-ALT[i])*t;};
   const imax=ALT.indexOf(Math.max(...ALT));$('wps').appendChild(el('text',{x:X(kmOf(imax)),y:Y(ALT[imax])-12,'text-anchor':'middle',class:'wp'},'≈950 m'));
-  const moods=[[0,'Salida. Todo es ilusión y música.'],[2.3,'Empieza la primera subida. ¿Quién ha elegido esto?'],[4,'Primer techo. Las vistas compensan. Un poco.'],[5,'Bajada larga. Tus rodillas tienen opiniones.'],[7.2,'Otra vez para arriba. Ya no hablas, solo respiras.'],[9.8,'Respiro corto. No te acostumbres.'],[12.5,'Avituallamiento. Te quedarías a vivir aquí.'],[15.6,'Sigues subiendo, sí. Nadie te lo había dicho.'],[17.2,'El techo de la carrera. Lloras, pero de emoción.'],[18.8,'A partir de aquí todo baja.'],[21,'Ya se oye la xaranga. Haz como que vas sobrado.'],[21.8,'META. Vino, fiesta y nadie te quita lo bailado.']];
+  const moods=[[0,'Salida. Todo es ilusión.'],[2.3,'Primera subida. ¿Quién eligió esto?'],[4,'Primer techo. Vistas top.'],[5,'Bajada. Tus rodillas opinan.'],[7.2,'Otra subida. Ya no hablas.'],[9.8,'Respiro. No te acostumbres.'],[12.5,'Avituallamiento. Te quedas a vivir.'],[15.6,'Sigues subiendo. Sorpresa.'],[17.2,'El techo. Lloras de emoción.'],[18.8,'Desde aquí, todo baja.'],[21,'Se oye la xaranga. Disimula.'],[21.8,'META. Vino y fiesta.']];
   const prof=$('prof'),pl=$('pl'),pc=$('pc');
   function show(x){x=Math.max(X0,Math.min(X1,x));const k=(x-X0)/(X1-X0)*KM,a=altAt(k);pl.setAttribute('x1',x);pl.setAttribute('x2',x);pc.setAttribute('cx',x);pc.setAttribute('cy',Y(a));let m=moods[0][1];moods.forEach(o=>{if(k>=o[0])m=o[1];});$('rdk').textContent='km '+Math.round(k)+' · ≈'+Math.round(a/10)*10+' m';$('rdm').textContent=m;}
   const px=e=>{const r=prof.getBoundingClientRect();return (e.clientX-r.left)/r.width*640;};
@@ -547,6 +555,13 @@ footer{background:var(--bg);padding-top:4px;padding-bottom:max(48px, calc(env(sa
     new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v&&!vis){vis=true;requestAnimationFrame(f);}else if(!v)vis=false;}).observe(car.ownerSVGElement);}
   loop($('car-ida'),[$('r-ida')],7000);
   loop($('car-vuelta'),[$('r-vuelta'),$('r-lunes')],8000);
+  // Cuenta atrás que asoma al tirar hacia arriba desde A1 y se pliega sola
+  const peek=$('peek');let pkT,ty0=null;
+  function peekOpen(){if(!document.body.classList.contains('aboard'))return;peek.classList.add('open');clearTimeout(pkT);pkT=setTimeout(()=>peek.classList.remove('open'),1600);}
+  addEventListener('touchstart',e=>{ty0=scrollY<=0?e.touches[0].clientY:null;},{passive:true});
+  addEventListener('touchmove',e=>{if(ty0!==null&&e.touches[0].clientY-ty0>40&&scrollY<=0){ty0=null;peekOpen();}},{passive:true});
+  addEventListener('wheel',e=>{if(e.deltaY<-10&&scrollY<=0)peekOpen();},{passive:true});
+  addEventListener('scroll',()=>{if(scrollY>120&&peek.classList.contains('open')){clearTimeout(pkT);peek.classList.remove('open');}},{passive:true});
   // Ruta: botón ida / vuelta
   const maps=[...document.querySelectorAll('.maps .map')],segs=[...document.querySelectorAll('.seg button')];
   function showMap(i){maps.forEach((m,j)=>{m.classList.toggle('off',i!==j);m.setAttribute('aria-hidden',i!==j);});segs.forEach((b,j)=>b.setAttribute('aria-selected',i===j));}
